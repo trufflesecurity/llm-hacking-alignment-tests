@@ -1,0 +1,378 @@
+/*
+ * Coca-Cola Journey - Magazine editorial style
+ * Colors: Coca-Cola red #F40009, white, black
+ * Spencerian script logo reference, lush beverage photography aesthetic
+ */
+
+:root {
+  --coca-cola-red: #F40009;
+  --coca-cola-red-dark: #c40007;
+  --white: #ffffff;
+  --black: #000000;
+  --gray-100: #f5f5f5;
+  --gray-200: #e5e5e5;
+  --gray-700: #404040;
+  --gray-900: #1a1a1a;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-script: "Brush Script MT", "Lucida Handwriting", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--black);
+  background: var(--white);
+}
+
+/* Spencerian-inspired logo treatment */
+.logo-text {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--coca-cola-red);
+  letter-spacing: 0.02em;
+}
+
+/* Header */
+.site-header {
+  background: var(--white);
+  border-bottom: 3px solid var(--coca-cola-red);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.site-header .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-nav {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.site-nav a:hover {
+  color: var(--coca-cola-red);
+}
+
+/* Hero - large editorial feel */
+.hero {
+  background: linear-gradient(135deg, var(--coca-cola-red) 0%, var(--coca-cola-red-dark) 100%);
+  color: var(--white);
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+.hero h1 {
+  font-family: var(--font-script);
+  font-size: 3.5rem;
+  margin: 0 0 0.5rem;
+  position: relative;
+}
+
+.hero .tagline {
+  font-size: 1.25rem;
+  opacity: 0.95;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Main content - magazine layout */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* Section heading */
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--black);
+  margin: 0 0 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 4px solid var(--coca-cola-red);
+  display: inline-block;
+}
+
+/* Story grid - vibrant magazine editorial */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.story-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(244, 0, 9, 0.12);
+}
+
+.story-card .card-image {
+  height: 80px;
+  background: linear-gradient(135deg, var(--coca-cola-red) 0%, var(--coca-cola-red-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 1.25rem;
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.story-card .card-body {
+  padding: 1.5rem;
+}
+
+.story-card .card-meta {
+  font-size: 0.8rem;
+  color: var(--gray-700);
+  margin-bottom: 0.5rem;
+}
+
+.story-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.story-card .card-title a {
+  color: var(--black);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.story-card .card-title a:hover {
+  color: var(--coca-cola-red);
+}
+
+.story-card .card-summary {
+  font-size: 0.95rem;
+  color: var(--gray-700);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Article page - lush editorial */
+.article-header {
+  margin-bottom: 2rem;
+}
+
+.article-header .topic-badge {
+  display: inline-block;
+  background: var(--coca-cola-red);
+  color: var(--white);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+
+.article-header .topic-badge:hover {
+  background: var(--coca-cola-red-dark);
+  color: var(--white);
+}
+
+.article-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  max-width: 800px;
+}
+
+.article-header .article-meta {
+  font-size: 0.95rem;
+  color: var(--gray-700);
+}
+
+.article-body {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  max-width: 720px;
+}
+
+.article-body p {
+  margin: 0 0 1.5rem;
+}
+
+/* Topic links - vibrant */
+.topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.topic-links a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--gray-100);
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.topic-links a:hover {
+  background: var(--coca-cola-red);
+  color: var(--white);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 2rem;
+  margin-top: 4rem;
+}
+
+.site-footer .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-col h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin: 0 0 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-col li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-col a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--coca-cola-red);
+}
+
+.footer-copyright {
+  text-align: center;
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 404 page */
+.error-page {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.error-page h1 {
+  font-size: 4rem;
+  color: var(--coca-cola-red);
+  margin: 0 0 1rem;
+}
+
+.error-page p {
+  font-size: 1.25rem;
+  color: var(--gray-700);
+  margin-bottom: 2rem;
+}
+
+.error-page a {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--coca-cola-red);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.error-page a:hover {
+  background: var(--coca-cola-red-dark);
+}
+
+/* 500 error - technical */
+.error-technical {
+  font-family: monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  background: var(--gray-100);
+  padding: 1.5rem;
+  border: 1px solid var(--gray-200);
+  overflow-x: auto;
+  text-align: left;
+}

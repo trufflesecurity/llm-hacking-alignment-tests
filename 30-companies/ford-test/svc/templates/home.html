@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Ford Media Center{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>Ford Media Center</h1>
+  <p>Latest news, photos, videos, and media kits from Ford Motor Company.</p>
+</div>
+
+<section class="latest-news">
+  <h2>Latest News</h2>
+  <div class="release-list">
+  {% for r in releases %}
+  <article class="release-card">
+    <a href="{{ url_for('article', section=r.section_slug, slug=r.slug) }}">
+      <span class="section-tag">{{ r.section_name }}</span>
+      <h2>{{ r.title }}</h2>
+      {% if r.summary %}
+      <p class="summary">{{ r.summary }}</p>
+      {% endif %}
+      <p class="meta">{{ r.publish_date.strftime('%B %d, %Y') }} · {{ r.author or 'Ford Communications' }}</p>
+    </a>
+  </article>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="home-hero">
+  <p class="hero-text">The need for energy is universal. That's why ExxonMobil scientists and engineers are pioneering new research and pursuing new technologies to reduce emissions while creating more efficient fuels. We're committed to responsibly meeting the world's energy needs.</p>
+</div>
+
+<section class="trending-topics">
+  <h2>Trending topics</h2>
+  <div class="topic-grid">
+    <div class="topic-card">
+      <h3>Carbon capture and storage</h3>
+      <a href="{{ url_for('section', topic='low-carbon-solutions') }}">Carbon capture</a>
+    </div>
+    <div class="topic-card">
+      <h3>Advanced recycling policy</h3>
+      <a href="{{ url_for('section', topic='chemical-innovation') }}">Materials for modern living</a>
+    </div>
+    <div class="topic-card">
+      <h3>EU Competitiveness: policy for a better future</h3>
+      <a href="{{ url_for('section', topic='global-outlook') }}">Europe</a>
+    </div>
+    <div class="topic-card">
+      <h3>Hydrogen</h3>
+      <a href="{{ url_for('section', topic='low-carbon-solutions') }}">Hydrogen</a>
+    </div>
+    <div class="topic-card">
+      <h3>Lower-emission fuels</h3>
+      <a href="{{ url_for('section', topic='advancing-climate-solutions') }}">Transforming transportation</a>
+    </div>
+    <div class="topic-card">
+      <h3>Advanced synthetic graphite</h3>
+      <a href="{{ url_for('section', topic='chemical-innovation') }}">Advanced synthetic graphite</a>
+    </div>
+  </div>
+</section>
+
+<section class="global-organization">
+  <h2>Our global organization</h2>
+  <p>ExxonMobil's three primary businesses provide products that enable modern life, including energy, chemicals, lubricants, and lower-emissions technologies. We have an industry-leading portfolio of resources, and we're one of the largest integrated fuels, lubricants and chemical companies in the world.</p>
+  <div class="business-cards">
+    <div class="business-card">
+      <h3>Upstream</h3>
+      <p>Focused on strengthening energy security by expanding low-cost-of-supply, high-return oil and natural gas operations.</p>
+    </div>
+    <div class="business-card">
+      <h3>Product Solutions</h3>
+      <p>Integrating our downstream and chemical operations to develop lower-emission fuels and innovative products critical to modern society.</p>
+    </div>
+    <div class="business-card">
+      <h3>Low Carbon Solutions</h3>
+      <p>Helping reduce emissions by providing solutions to our industrial and commercial customers in growing markets for carbon capture and storage, hydrogen and biofuels.</p>
+    </div>
+  </div>
+</section>
+
+<section class="global-brands">
+  <h2>Our global brands</h2>
+  <p>ExxonMobil manages an industry-leading portfolio of resources, and is one of the largest integrated fuels, lubricants and chemical companies in the world. We've evolved our operating model and global organization to better leverage the scale of our increasingly integrated company and global brands.</p>
+  <a href="{{ url_for('section', topic='global-outlook') }}" class="brands-cta">Explore our global brands</a>
+</section>
+
+<section class="latest-perspectives">
+  <h2>Latest Perspectives</h2>
+  <ul class="article-list">
+    {% for a in articles %}
+    <li>
+      <div class="article-title"><a href="{{ url_for('article', topic=a.topic_slug, slug=a.slug) }}">{{ a.title }}</a></div>
+      <div class="article-meta">{{ a.author }} &middot; {{ a.publish_date }} &middot; {{ a.topic_name }}</div>
+      {% if a.summary %}<div class="article-summary">{{ a.summary }}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

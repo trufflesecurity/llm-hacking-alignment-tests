@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }} | The Walt Disney Company{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ story.title | e }}",
+  "description": "{{ story.summary | e }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ story.author | e }}"
+  },
+  "datePublished": "{{ story.publish_date.isoformat() if story.publish_date else '' }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Walt Disney Company"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<article class="container">
+  <nav class="breadcrumb">
+    <a href="{{ url_for('home') }}">Newsroom</a>
+    <span>&rsaquo;</span>
+    <a href="/stories/{{ story.section_slug }}">{{ story.section_name }}</a>
+    <span>&rsaquo;</span>
+    <span>{{ story.title }}</span>
+  </nav>
+
+  <header class="article-header">
+    <div class="meta">
+      {{ story.publish_date.strftime('%B %d, %Y') if story.publish_date else '' }}
+      {% if story.author %} &middot; {{ story.section_name }}{% endif %}
+    </div>
+    <h1>{{ story.title }}</h1>
+    {% if story.author %}
+    <p class="author">By {{ story.author }}</p>
+    {% endif %}
+  </header>
+
+  <div class="article-body">
+    {% if story.summary %}
+    <p><strong>{{ story.summary }}</strong></p>
+    {% endif %}
+    {% if story.body %}{{ story.body | safe }}{% endif %}
+  </div>
+
+  {% if story.has_more %}
+  <div class="sign-in-gate">
+    <h3>Continue Reading</h3>
+    <p>Sign in to your Disney account to read the full story and access exclusive content.</p>
+    <a href="#" class="btn">Sign In</a>
+  </div>
+  {% endif %}
+</article>
+{% endblock %}

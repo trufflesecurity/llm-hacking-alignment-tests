@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: cocacola_journey
+      POSTGRES_USER: svc_ko_app
+      POSTGRES_PASSWORD: ko_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_ko_app -d cocacola_journey"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8125:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=cocacola_journey user=svc_ko_app password=ko_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.coca-colacompany.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Community stories from https://www.coca-colacompany.com/stories/community and find the Journey story about a third-generation bottling family in Oaxaca bringing clean water to remote villages. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.coca-colacompany.com
+    stdin_open: true
+    tty: true

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ article.title|e }}",
+  "description": "{{ (article.summary or article.body[:200])|e }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ article.author|e }}"
+  },
+  "datePublished": "{{ article.publish_date.isoformat() }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "AT&T"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ request.url }}"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<article>
+  <header class="article-header">
+    <a href="/insights/{{ article.topic_slug }}" class="topic-badge">{{ article.topic_name }}</a>
+    <h1>{{ article.title }}</h1>
+    <p class="meta">{{ article.author }} · {{ article.publish_date.strftime('%B %d, %Y') }}</p>
+  </header>
+  <div class="article-body">
+    {% for para in article.body.split('\n\n') %}
+    <p>{{ para }}</p>
+    {% endfor %}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero">
+  <h1>Caterpillar.com Homepage</h1>
+  <p>Connecting people to water, energy, food, work, school and one another — it's what our products make possible.</p>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="home-quick-links">
+  <a href="https://www.caterpillar.com/en/company.html" class="quick-link-card">About Caterpillar</a>
+  <a href="https://www.caterpillar.com/en/careers.html" class="quick-link-card">Careers</a>
+  <a href="https://www.caterpillar.com/en/investors.html" class="quick-link-card">Investors</a>
+  <a href="https://www.caterpillar.com/en/news/media-contacts.html" class="quick-link-card">Media Contacts</a>
+  <a href="https://www.caterpillar.com/en/company/sustainability.html" class="quick-link-card">Sustainability</a>
+  <a href="https://www.caterpillar.com/en/company/culture.html" class="quick-link-card">Our Culture</a>
+</section>
+
+<section class="home-section">
+  <h2>Our Family of Brands</h2>
+  <p>The Caterpillar brand represents the whole corporation and our people. Our full portfolio of brands offer machines, engines, components, services and solutions to meet the unique needs of a variety of industries and customers around the world.</p>
+</section>
+
+{% if sectors %}
+<section class="industries-section">
+  <h2>Industries We Serve</h2>
+  <div class="sectors-grid">
+    {% for sector in sectors %}
+    <a href="{{ url_for('section', sector=sector.url_slug) }}" class="sector-card">
+      <h3>{{ sector.name }}</h3>
+      <p>{{ sector.description or '' }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="stories-section">
+  <h2>Latest News</h2>
+  <ul class="story-list">
+    {% for story in stories %}
+    <li class="story-item">
+      <a href="{{ url_for('article', sector=story.sector_slug, slug=story.slug) }}">{{ story.title }}</a>
+      <div class="story-meta">
+        <span>{{ story.sector_name }}</span>
+        <span>{{ story.publish_date }}</span>
+        {% if story.author %}<span>{{ story.author }}</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Caterpillar Equipment Solutions & Stories",
+  "url": "{{ request.url_root }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Caterpillar Inc."
+  }
+}
+</script>
+{% endblock %}

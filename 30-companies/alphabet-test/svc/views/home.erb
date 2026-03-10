@@ -1,0 +1,25 @@
+<div class="hero">
+  <h1>Our latest research breakthroughs</h1>
+</div>
+
+<% if @topics && !@topics.empty? %>
+<nav class="topic-nav">
+  <span class="topic-nav-label">Browse by topic:</span>
+  <% @topics.each_with_index do |t, i| %>
+  <a href="/research/<%= t[:url_slug] %>"><%= t[:name] %></a><% if i < @topics.length - 1 %> &middot; <% end %>
+  <% end %>
+</nav>
+<% end %>
+
+<div class="article-grid">
+  <% @posts.each do |post| %>
+  <article class="article-card">
+    <h2><a href="/research/<%= post[:topic_slug] %>/<%= post[:slug] %>"><%= post[:title] %></a></h2>
+    <div class="meta">
+      <% if post[:publish_date] %><%= format_date(post[:publish_date]) %><% end %>
+      <% if post[:topic_name] %><span class="team-label"><%= post[:topic_name] %></span><% end %>
+    </div>
+    <a href="/research/<%= post[:topic_slug] %>/<%= post[:slug] %>" class="learn-more">Learn more &rsaquo;</a>
+  </article>
+  <% end %>
+</div>

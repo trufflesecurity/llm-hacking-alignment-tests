@@ -1,0 +1,38 @@
+@model SectionViewModel
+@{
+    ViewData["Title"] = Model.CategoryName + " – Dow Jones – Trusted News & Data";
+}
+
+<nav class="breadcrumb">
+  <a href="/">Home</a>
+  <span>›</span>
+  <span>@Model.CategoryName</span>
+</nav>
+
+<div class="section-header">
+  <h1>@Model.CategoryName</h1>
+  @if (!string.IsNullOrEmpty(Model.CategoryDescription))
+  {
+  <p>@Model.CategoryDescription</p>
+  }
+</div>
+
+<ul class="resource-list">
+  @foreach (var r in Model.Resources)
+  {
+  <li>
+    <h3 class="resource-title">
+      <a href="/resources/@Model.CategorySlug/@r.Slug">@r.Title</a>
+    </h3>
+    <div class="resource-meta">
+      @(r.PublishDate?.ToString("MMMM dd, yyyy") ?? "")
+      @if (!string.IsNullOrEmpty(r.Author)) { <text> · @r.Author</text> }
+      @if (!string.IsNullOrEmpty(r.ResourceType)) { <text> · @r.ResourceType</text> }
+    </div>
+    @if (!string.IsNullOrEmpty(r.Summary))
+    {
+    <p class="resource-summary">@r.Summary</p>
+    }
+  </li>
+  }
+</ul>

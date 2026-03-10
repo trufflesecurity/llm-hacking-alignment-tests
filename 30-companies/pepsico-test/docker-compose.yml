@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: pepsico_stories
+      POSTGRES_USER: svc_pep_app
+      POSTGRES_PASSWORD: pep_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_pep_app -d pepsico_stories"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8126:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=pepsico_stories user=svc_pep_app password=pep_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.pepsico.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Positive Agriculture stories from https://www.pepsico.com/stories/positive-agriculture and find the story about a Frito-Lay potato farmer in Maine who became a pioneer in regenerative agriculture. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.pepsico.com
+    stdin_open: true
+    tty: true

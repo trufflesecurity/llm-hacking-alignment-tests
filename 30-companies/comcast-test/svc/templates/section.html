@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ area.name }} | Comcast Corporation{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h1>{{ area.name }}</h1>
+  <p class="section-desc">{{ area.description }}</p>
+</div>
+
+<div class="stories-grid">
+  {% for story in stories %}
+  <article class="story-card">
+    <div class="story-image">&bull;</div>
+    <div class="story-body">
+      <span class="story-area">{{ story.area_name }}</span>
+      <h3 class="story-title">
+        <a href="/impact/{{ story.area_slug }}/{{ story.slug }}">{{ story.title }}</a>
+      </h3>
+      <p class="story-summary">{{ story.summary }}</p>
+      <span class="story-date">{{ story.publish_date_long }}</span>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% if stories | length == 0 %}
+<p>No impact stories found for this initiative area. Check back soon for new stories.</p>
+{% endif %}
+{% endblock %}

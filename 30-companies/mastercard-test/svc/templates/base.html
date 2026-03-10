@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Mastercard Data & Services{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Mark Pro fallback - use Inter if Mark Pro unavailable */
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <a href="/" class="logo">
+        <span class="logo-mark">
+          <span class="circle circle-red"></span>
+          <span class="circle circle-orange"></span>
+        </span>
+        Mastercard Data & Services
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/data/spendingpulse">SpendingPulse</a></li>
+          <li><a href="/data/cyber-intelligence">Cyber & Intelligence</a></li>
+          <li><a href="/data/consulting">Consulting</a></li>
+          <li><a href="/data/loyalty-solutions">Loyalty Solutions</a></li>
+          <li><a href="/data/test-learn">Test & Learn</a></li>
+          <li><a href="/data/economics-institute">Economics Institute</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrapper">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <span>&copy; {{ now().year }} Mastercard. All rights reserved.</span>
+      <span>
+        <a href="/api/v1/data/sections">API</a> &middot;
+        <a href="/health">Health</a> &middot;
+        <a href="/sitemap.xml">Sitemap</a>
+      </span>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

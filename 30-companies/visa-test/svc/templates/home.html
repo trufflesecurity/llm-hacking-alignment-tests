@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Business and Economic Insights{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>Business and Economic Insights</h1>
+  <p class="subtitle">Stay ahead of the curve with in-depth analysis of economic trends around the globe.</p>
+</div>
+
+<h2 class="section-heading">Insights directory</h2>
+<p class="section-intro">Explore timely economic insights by topic.</p>
+<div class="section-grid">
+  {% for s in sections %}
+  <a href="{{ url_for('section', section_slug=s.url_slug) }}" class="section-card">
+    <h3>{{ s.name }}</h3>
+    <p>{{ s.desc or '' }}</p>
+  </a>
+  {% endfor %}
+</div>
+
+<h2 class="section-heading">Featured economic insights</h2>
+<p class="section-intro">Discover timely economic insights and clear analysis of the economic trends shaping businesses worldwide.</p>
+<div class="report-grid">
+  {% for r in reports %}
+  <article class="report-card">
+    <div class="card-bar"></div>
+    <div class="card-body">
+      <div class="meta">{{ r.publish_date }} &middot; {{ r.author or 'Visa Business and Economic Insights' }}</div>
+      <h3><a href="{{ url_for('article', section_slug=r.section_slug or 'consumer-spending', slug=r.slug) }}">{{ r.title }}</a></h3>
+      <p class="summary">{{ r.summary[:160] }}{% if r.summary|length > 160 %}…{% endif %}</p>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

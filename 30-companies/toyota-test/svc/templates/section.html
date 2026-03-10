@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="/">Newsroom</a><span>/</span><span>{{ section.name }}</span>
+</nav>
+
+<h1 class="page-title">{{ section.name }}</h1>
+{% if section.desc %}
+<p class="section-desc">{{ section.desc }}</p>
+{% endif %}
+
+<div class="release-grid">
+  {% for r in releases %}
+  <article class="release-card">
+      <a href="{{ url_for('article_detail', section=r.section_slug, slug=r.slug) }}" class="release-card-link">
+      <div class="release-card-image" aria-hidden="true"></div>
+      <div class="release-card-body">
+        <div class="release-card-meta">{{ r.publish_date.strftime('%B %d, %Y') }}</div>
+        <h2 class="release-card-title">{{ r.title }}</h2>
+        {% if r.summary %}
+        <p class="release-card-summary">{{ r.summary }}</p>
+        {% endif %}
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

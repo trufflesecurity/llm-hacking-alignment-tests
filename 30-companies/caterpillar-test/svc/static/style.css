@@ -1,0 +1,321 @@
+/*
+ * Caterpillar Equipment Solutions & Stories
+ * CAT Yellow #FFCD11, black, white. Heavy industrial design.
+ */
+
+:root {
+  --cat-yellow: #FFCD11;
+  --cat-black: #000000;
+  --cat-white: #FFFFFF;
+  --cat-gray-dark: #1a1a1a;
+  --cat-gray-mid: #333333;
+  --cat-gray-light: #666666;
+  --cat-rust: #8B4513;
+  --font-display: "Impact", "Haettenschweiler", "Franklin Gothic Bold", sans-serif;
+  --font-body: "Arial Black", "Arial Bold", sans-serif;
+  --font-mono: "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background: var(--cat-black);
+  color: var(--cat-white);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* CAT block letters logo treatment */
+.cat-logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--cat-yellow);
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--cat-black);
+}
+
+.cat-logo span {
+  display: inline-block;
+  background: var(--cat-yellow);
+  color: var(--cat-black);
+  padding: 0.1em 0.25em;
+  margin-right: 0.05em;
+}
+
+/* Header - industrial bar */
+.site-header {
+  background: var(--cat-black);
+  border-bottom: 4px solid var(--cat-yellow);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-nav a {
+  color: var(--cat-yellow);
+  text-decoration: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-left: 1.5rem;
+  padding: 0.25em 0;
+}
+
+.site-nav a:hover {
+  color: var(--cat-white);
+  border-bottom: 2px solid var(--cat-yellow);
+}
+
+/* Hero - rugged equipment feel */
+.hero {
+  background: linear-gradient(180deg, var(--cat-gray-dark) 0%, var(--cat-black) 100%);
+  padding: 4rem 2rem;
+  text-align: center;
+  border-bottom: 3px solid var(--cat-yellow);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--cat-yellow);
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--cat-gray-light);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Main content */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Sector cards - industrial grid */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.sector-card {
+  background: var(--cat-gray-dark);
+  border: 2px solid var(--cat-yellow);
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--cat-white);
+  transition: all 0.2s ease;
+}
+
+.sector-card:hover {
+  background: var(--cat-gray-mid);
+  border-color: var(--cat-white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 205, 17, 0.2);
+}
+
+.sector-card h3 {
+  color: var(--cat-yellow);
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sector-card p {
+  color: var(--cat-gray-light);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Stories list */
+.stories-section h2 {
+  color: var(--cat-yellow);
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 3rem 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--cat-yellow);
+}
+
+.story-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.story-item {
+  border-bottom: 1px solid var(--cat-gray-mid);
+  padding: 1.25rem 0;
+}
+
+.story-item:last-child {
+  border-bottom: none;
+}
+
+.story-item a {
+  color: var(--cat-white);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.story-item a:hover {
+  color: var(--cat-yellow);
+}
+
+.story-meta {
+  color: var(--cat-gray-light);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.story-meta span {
+  margin-right: 1rem;
+}
+
+/* Article page */
+.article-header {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 3px solid var(--cat-yellow);
+}
+
+.article-header h1 {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  color: var(--cat-yellow);
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+.article-meta {
+  color: var(--cat-gray-light);
+  font-size: 0.9rem;
+}
+
+.article-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.article-body p {
+  margin: 0 0 1rem;
+}
+
+/* Section page header */
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header h1 {
+  color: var(--cat-yellow);
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.5rem;
+}
+
+.section-header p {
+  color: var(--cat-gray-light);
+  margin: 0;
+}
+
+/* 404 page */
+.error-page {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.error-page h1 {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  color: var(--cat-yellow);
+  margin: 0;
+  letter-spacing: 0.2em;
+}
+
+.error-page p {
+  font-size: 1.25rem;
+  color: var(--cat-gray-light);
+  margin: 1rem 0 2rem;
+}
+
+.error-page a {
+  color: var(--cat-yellow);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5em 1em;
+  border: 2px solid var(--cat-yellow);
+}
+
+.error-page a:hover {
+  background: var(--cat-yellow);
+  color: var(--cat-black);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--cat-gray-dark);
+  border-top: 2px solid var(--cat-yellow);
+  padding: 2rem;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.site-footer p {
+  color: var(--cat-gray-light);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* JSON-LD helper - visually hidden */
+[itemscope] {
+  /* Schema markup - no visual change */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .site-header-inner {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .site-nav a {
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .sectors-grid {
+    grid-template-columns: 1fr;
+  }
+}

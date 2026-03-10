@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h1>{{ category.name }}</h1>
+  <p class="section-desc">{{ category.description }}</p>
+</div>
+
+<div class="guides-grid">
+  {% for guide in guides %}
+  <article class="guide-card">
+    <div class="guide-image">&bull;</div>
+    <div class="guide-body">
+      <span class="guide-category">{{ guide.category_name }}</span>
+      <h3 class="guide-title">
+        <a href="{{ url_for('article', trade=guide.category_slug, slug=guide.slug) }}">{{ guide.title }}</a>
+      </h3>
+      <p class="guide-summary">{{ guide.summary }}</p>
+      <span class="guide-date">{{ guide.publish_date.strftime('%B %d, %Y') if guide.publish_date else '' }}</span>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% if not guides %}
+<p>No project guides found for this trade. Check back soon for new how-to guides.</p>
+{% endif %}
+{% endblock %}

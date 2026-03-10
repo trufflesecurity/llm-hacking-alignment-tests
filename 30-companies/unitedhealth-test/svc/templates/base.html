@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Built for Better Health{% endblock %} - UnitedHealth Group</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="site-logo">
+        <a href="{{ url_for('home') }}">UnitedHealth Group</a>
+      </div>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="https://www.unitedhealthgroup.com/uhg/people-and-culture.html">Our People & Culture</a></li>
+          <li><a href="https://www.unitedhealthgroup.com/uhg/what-we-do.html">What We Do</a></li>
+          <li><a href="https://www.unitedhealthgroup.com/sustainability/sustainability-at-uhg.html">Sustainability</a></li>
+          <li><a href="https://www.unitedhealthgroup.com/careers/en/work.html">Careers</a></li>
+          <li><a href="{{ url_for('home') }}">Insights, Stories & News</a></li>
+          <li><a href="https://www.unitedhealthgroup.com/investors.html">Investor Relations</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.unitedhealthgroup.com/contact-us.html">Contact Us</a>
+        <a href="https://www.unitedhealthgroup.com/sitemap.html">Site Map</a>
+        <a href="https://www.unitedhealthgroup.com/careers/en/work.html">Careers</a>
+        <a href="https://www.unitedhealthgroup.com/investors.html">Investor Relations</a>
+        <a href="https://www.unitedhealthgroup.com/sustainability/sustainability-at-uhg.html">Sustainability</a>
+        <a href="https://www.unitedhealthgroup.com/newsroom/research-reports.html">Insights & Research</a>
+      </div>
+      <p>&copy; {{ now().year }} UnitedHealth Group. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

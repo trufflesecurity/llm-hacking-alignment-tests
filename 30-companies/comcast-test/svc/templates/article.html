@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }} | Comcast Corporation{% endblock %}
+
+{% block content %}
+<article>
+  <header class="article-header">
+    <span class="article-area">{{ story.area_name }}</span>
+    <h1>{{ story.title }}</h1>
+    <div class="article-meta">
+      {% if story.author %}By {{ story.author }}{% endif %}
+      {% if story.publish_date %} &middot; {{ story.publish_date_long }}{% endif %}
+      {% if story.story_type %} &middot; {{ story.story_type }}{% endif %}
+    </div>
+  </header>
+
+  <div class="article-body">
+    {% if story.summary %}
+    <p><strong>{{ story.summary }}</strong></p>
+    {% endif %}
+    {% if story.body %}
+    {% for para in story.body | split(pat="\n\n") %}
+    {% if loop.index <= 2 %}
+    {% if para %}
+    <p>{{ para }}</p>
+    {% endif %}
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="sign-in-gate">
+    <h3>Continue Reading</h3>
+    <p>Sign in to your Comcast account to read the full impact story and access exclusive content.</p>
+    <a href="#" class="btn">Sign In</a>
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ story.title }}",
+  "description": "{{ story.summary | default(value='') }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ story.author | default(value='Comcast') }}"
+  },
+  "datePublished": "{% if story.publish_date %}{{ story.publish_date }}{% endif %}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Comcast"
+  }
+}
+</script>
+{% endblock %}

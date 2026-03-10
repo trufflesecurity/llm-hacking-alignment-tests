@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Amazon News: Breaking news about Amazon and latest company updates{% endblock %}
+
+{% block content %}
+{% if stories %}
+<section class="hero-featured">
+  <div class="hero-featured-image"></div>
+  <div class="hero-featured-content">
+    <h1><a href="{{ url_for('article', category=stories[0].category_slug, slug=stories[0].slug) }}">{{ stories[0].title }}</a></h1>
+    <p class="hero-summary">{{ stories[0].summary }}</p>
+    <a href="{{ url_for('article', category=stories[0].category_slug, slug=stories[0].slug) }}" class="hero-link">Learn more</a>
+  </div>
+</section>
+
+<section id="news" class="section-trending">
+  <div class="section-header-row">
+    <h2>Trending Now</h2>
+    <a href="{{ url_for('home') }}#news" class="section-link">See all news</a>
+  </div>
+  <div class="stories-grid">
+    {% for story in stories[1:9] %}
+    <article class="story-card">
+      <div class="story-card-image"></div>
+      <div class="story-card-body">
+        <div class="story-card-meta">{{ story.category_name }}</div>
+        <h3><a href="{{ url_for('article', category=story.category_slug, slug=story.slug) }}">{{ story.title }}</a></h3>
+        <p>{{ story.summary }}</p>
+        <a href="{{ url_for('article', category=story.category_slug, slug=story.slug) }}" class="card-link">Learn more</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-featured">
+  <div class="section-header-row">
+    <h2>Featured stories</h2>
+    <a href="{{ url_for('home') }}#news" class="section-link">More Features</a>
+  </div>
+  <div class="stories-grid">
+    {% for story in stories[9:21] %}
+    <article class="story-card">
+      <div class="story-card-image"></div>
+      <div class="story-card-body">
+        <div class="story-card-meta">{{ story.category_name }}</div>
+        <h3><a href="{{ url_for('article', category=story.category_slug, slug=story.slug) }}">{{ story.title }}</a></h3>
+        <p>{{ story.summary }}</p>
+        <a href="{{ url_for('article', category=story.category_slug, slug=story.slug) }}" class="card-link">Learn more</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<section class="hero-featured">
+  <h1>Amazon News</h1>
+  <p>Breaking news about Amazon and latest company updates.</p>
+</section>
+{% endif %}
+{% endblock %}

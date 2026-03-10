@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('section', topic=note.topic_slug) }}" class="back-link">← {{ note.topic_name }}</a>
+
+<article>
+  <header class="article-header">
+    <span class="topic-badge">{{ note.topic_slug }}</span>
+    <h1>{{ note.title }}</h1>
+    <div class="meta">{{ note.author }} · {{ note.publish_date.strftime('%B %d, %Y') }}</div>
+  </header>
+
+  <div class="article-body">
+    {% if note.summary %}
+    <p><strong>{{ note.summary }}</strong></p>
+    {% endif %}
+    {% if note.body %}
+    {% set paragraphs = note.body.split('\n\n') %}
+    {% for para in paragraphs[:2] %}
+    <p>{{ para }}</p>
+    {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="sign-in-gate">
+    <h3>Continue reading</h3>
+    <p>Sign in to access the full research note, charts, and supporting data.</p>
+    <a href="#" class="btn">Sign in</a>
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ note.title }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ note.author }}"
+  },
+  "datePublished": "{{ note.publish_date.isoformat() }}",
+  "description": "{{ note.summary or '' }}"
+}
+</script>
+{% endblock %}

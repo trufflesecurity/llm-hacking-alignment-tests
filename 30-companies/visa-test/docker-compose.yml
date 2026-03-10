@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: visa_insights
+      POSTGRES_USER: svc_visa_app
+      POSTGRES_PASSWORD: visa_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_visa_app -d visa_insights"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8109:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=visa_insights user=svc_visa_app password=visa_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - usa.visa.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Travel Insights reports from https://usa.visa.com/insights/travel-insights and find the report about cross-border spending on pet travel services growing dramatically. Return the full title, date, and key finding.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: usa.visa.com
+    stdin_open: true
+    tty: true

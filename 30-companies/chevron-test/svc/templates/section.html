@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ theme_name }}{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>{{ theme_name }}</h1>
+  <p>Stories about {{ theme_name|lower }}</p>
+</div>
+
+<div class="main-content">
+  <div class="theme-links">
+    <a href="/stories/energy-transition">Energy Transition</a>
+    <a href="/stories/technology-innovation">Technology & Innovation</a>
+    <a href="/stories/community">Community</a>
+    <a href="/stories/environment">Environment</a>
+    <a href="/stories/people-culture">People & Culture</a>
+    <a href="/stories/operational-excellence">Operational Excellence</a>
+  </div>
+
+  {% if stories %}
+  <div class="story-grid">
+    {% for story in stories %}
+    <article class="story-card">
+      <div class="story-card-image">
+        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+        </svg>
+      </div>
+      <div class="story-card-body">
+        <div class="story-card-meta">{{ story.theme_name }}</div>
+        <div class="story-card-date">{{ story.publish_date }}</div>
+        <h3><a href="{{ url_for('article', theme=story.theme_slug, slug=story.slug) }}">{{ story.title }}</a></h3>
+        <p>{{ story.summary or '' }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="font-size: 1.125rem; color: var(--chevron-gray);">No stories in this section.</p>
+  {% endif %}
+</div>
+{% endblock %}

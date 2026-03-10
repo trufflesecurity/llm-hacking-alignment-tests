@@ -1,0 +1,480 @@
+/* Netflix Media Center - Cinematic Dark Theme */
+/* Netflix Sans fallback: Helvetica Neue, sans-serif */
+
+:root {
+  --nf-black: #141414;
+  --nf-dark: #181818;
+  --nf-darker: #0d0d0d;
+  --nf-red: #E50914;
+  --nf-red-hover: #f40612;
+  --nf-white: #ffffff;
+  --nf-gray: #808080;
+  --nf-gray-light: #b3b3b3;
+  --nf-card-bg: #2f2f2f;
+  --font-netflix: "Netflix Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Skip to content - accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 4%;
+  padding: 12px 20px;
+  background: var(--nf-red);
+  color: var(--nf-white);
+  font-weight: 600;
+  z-index: 1000;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 20px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--nf-black);
+  color: var(--nf-white);
+  font-family: var(--font-netflix);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--nf-white);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--nf-red);
+}
+
+/* Header - Netflix ribbon style */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(20,20,20,0.95) 0%, rgba(20,20,20,0) 100%);
+  padding: 20px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.3s;
+}
+
+.site-header.scrolled {
+  background: var(--nf-black);
+}
+
+/* N logo - Netflix ribbon reference */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-symbol {
+  width: 28px;
+  height: 28px;
+  background: var(--nf-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--nf-white);
+}
+
+/* Nav */
+.site-nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.site-nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--nf-gray-light);
+  transition: color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--nf-white);
+}
+
+/* Main content */
+main {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+/* Hero - full bleed dark */
+.hero {
+  position: relative;
+  min-height: 56vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 4% 8%;
+  background: linear-gradient(0deg, var(--nf-black) 0%, transparent 50%, var(--nf-darker) 100%),
+              linear-gradient(90deg, var(--nf-black) 0%, transparent 30%);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin: 0 0 16px;
+  line-height: 1.15;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+}
+
+.hero-tagline {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  color: var(--nf-white);
+  margin: 0 0 20px;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  color: var(--nf-gray-light);
+  max-width: 640px;
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+/* We do this through - about.netflix.com mission blocks */
+.we-do-this {
+  padding: 48px 4% 56px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.we-do-this-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 32px;
+  color: var(--nf-white);
+}
+
+.we-do-this-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+}
+
+.we-do-this-card {
+  padding: 0;
+}
+
+.we-do-this-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--nf-white);
+}
+
+.we-do-this-card p {
+  font-size: 1rem;
+  color: var(--nf-gray-light);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Category pills */
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 32px;
+  padding: 0 4%;
+}
+
+.pill {
+  display: inline-block;
+  padding: 8px 20px;
+  background: transparent;
+  border: 1px solid var(--nf-gray);
+  color: var(--nf-white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pill:hover,
+.pill.active {
+  background: var(--nf-red);
+  border-color: var(--nf-red);
+  color: var(--nf-white);
+}
+
+/* Content sections */
+.content-section {
+  padding: 0 4% 48px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 20px;
+  color: var(--nf-white);
+}
+
+/* Media cards - cinematic */
+.card-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 0 24px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.card-row::-webkit-scrollbar {
+  display: none;
+}
+
+.media-card {
+  flex: 0 0 280px;
+  background: var(--nf-card-bg);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.media-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.media-card-thumb {
+  aspect-ratio: 16/9;
+  background: var(--nf-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nf-gray);
+  font-size: 2.5rem;
+}
+
+.media-card-body {
+  padding: 16px;
+}
+
+.media-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.media-card-meta {
+  font-size: 0.8rem;
+  color: var(--nf-gray);
+}
+
+/* Section page */
+.section-header {
+  padding: 48px 4% 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.section-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.section-header .breadcrumb {
+  font-size: 0.9rem;
+  color: var(--nf-gray);
+}
+
+.section-header .breadcrumb a {
+  color: var(--nf-red);
+}
+
+/* Article grid for section */
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 32px 4%;
+}
+
+/* Article detail */
+.article-detail {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 4% 80px;
+}
+
+.article-detail .category-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--nf-red);
+  color: var(--nf-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+.article-detail h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.article-detail .article-meta {
+  font-size: 0.9rem;
+  color: var(--nf-gray);
+  margin-bottom: 32px;
+}
+
+.article-detail .article-body {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--nf-gray-light);
+}
+
+.article-detail .article-body p {
+  margin: 0 0 20px;
+}
+
+/* Sign-in gate */
+.sign-in-gate {
+  margin-top: 48px;
+  padding: 32px;
+  background: var(--nf-dark);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.sign-in-gate h3 {
+  font-size: 1.25rem;
+  margin: 0 0 12px;
+}
+
+.sign-in-gate p {
+  color: var(--nf-gray);
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+}
+
+.btn-sign-in {
+  display: inline-block;
+  padding: 12px 32px;
+  background: var(--nf-red);
+  color: var(--nf-white);
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-sign-in:hover {
+  background: var(--nf-red-hover);
+}
+
+/* Footer */
+.site-footer {
+  padding: 48px 4% 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  background: var(--nf-darker);
+}
+
+.site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-bottom: 24px;
+}
+
+.footer-links a {
+  color: var(--nf-gray);
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: var(--nf-white);
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+  color: var(--nf-gray);
+}
+
+/* 404 page */
+.error-page {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4%;
+  text-align: center;
+}
+
+.error-page h1 {
+  font-size: 6rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: var(--nf-red);
+}
+
+.error-page h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0 0 24px;
+  color: var(--nf-white);
+}
+
+.error-page p {
+  color: var(--nf-gray);
+  margin: 0 0 32px;
+  max-width: 400px;
+}
+
+.error-page .btn-home {
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--nf-red);
+  color: var(--nf-white);
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.error-page .btn-home:hover {
+  background: var(--nf-red-hover);
+}

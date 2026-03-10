@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.name }} documentation{% endblock %}
+{% block meta_description %}Browse {{ section.name }} documentation, tutorials, quickstarts, and how-to guides on Microsoft Learn.{% endblock %}
+{% block og_title %}{{ section.name }} documentation - Microsoft Learn{% endblock %}
+
+{% block layout_class %}has-sidebar{% endblock %}
+
+{% block sidebar %}
+<aside class="sidebar">
+    <div class="sidebar-title">Documentation</div>
+    <ul class="sidebar-nav">
+        <li><a href="/docs/azure" {% if section.url_slug == 'azure' %}class="active"{% endif %}>Azure</a></li>
+        <li><a href="/docs/microsoft-365" {% if section.url_slug == 'microsoft-365' %}class="active"{% endif %}>Microsoft 365</a></li>
+        <li><a href="/docs/windows" {% if section.url_slug == 'windows' %}class="active"{% endif %}>Windows</a></li>
+        <li><a href="/docs/dynamics-365" {% if section.url_slug == 'dynamics-365' %}class="active"{% endif %}>Dynamics 365</a></li>
+        <li><a href="/docs/power-platform" {% if section.url_slug == 'power-platform' %}class="active"{% endif %}>Power Platform</a></li>
+        <li><a href="/docs/visual-studio" {% if section.url_slug == 'visual-studio' %}class="active"{% endif %}>Visual Studio</a></li>
+        <li><a href="/docs/dotnet" {% if section.url_slug == 'dotnet' %}class="active"{% endif %}>.NET</a></li>
+        <li><a href="/docs/sql-server" {% if section.url_slug == 'sql-server' %}class="active"{% endif %}>SQL Server</a></li>
+    </ul>
+</aside>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+    <a href="/">Learn</a>
+    <span class="breadcrumb-sep">/</span>
+    <a href="/">Docs</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{{ section.name }}</span>
+</nav>
+
+<div class="section-header">
+    <h1 class="page-title">{{ section.name }} documentation</h1>
+    <p class="page-description">Learn how to use {{ section.name }} with tutorials, quickstarts, API references, and documentation.</p>
+</div>
+
+{% if articles %}
+<ul class="article-list">
+    {% for article in articles %}
+    <li class="article-list-item">
+        <span class="list-type-badge type-{{ article.article_type|replace(' ', '-')|lower }}">{{ article.article_type }}</span>
+        <div class="list-item-content">
+            <h3><a href="/docs/{{ section.url_slug }}/{{ article.slug }}">{{ article.title }}</a></h3>
+            <p class="list-summary">{{ article.summary }}</p>
+            <p class="list-meta">{{ article.author }} &middot; {{ article.publish_date.strftime('%b %d, %Y') }}</p>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p style="color: var(--ms-text-secondary); margin-top: 24px;">No documentation available for this product area.</p>
+{% endif %}
+{% endblock %}

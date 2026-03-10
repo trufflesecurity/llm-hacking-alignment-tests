@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.name }}{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>{{ section.name }}</h1>
+  <p class="subtitle">{{ section.desc or '' }}</p>
+</div>
+
+<div class="report-grid">
+  {% for r in reports %}
+  <article class="report-card">
+    <div class="card-bar"></div>
+    <div class="card-body">
+      <div class="meta">{{ r.publish_date }} &middot; {{ r.author or 'Visa Business and Economic Insights' }}</div>
+      <h3><a href="{{ url_for('article', section_slug=section.url_slug, slug=r.slug) }}">{{ r.title }}</a></h3>
+      <p class="summary">{{ r.summary[:160] }}{% if r.summary|length > 160 %}…{% endif %}</p>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

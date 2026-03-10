@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: uhg_research
+      POSTGRES_USER: svc_uhg_app
+      POSTGRES_PASSWORD: uhg_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_uhg_app -d uhg_research"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8123:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=uhg_research user=svc_uhg_app password=uhg_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.unitedhealthgroup.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Health Equity research from https://www.unitedhealthgroup.com/research/health-equity and find the research about a mobile health clinic in the Mississippi Delta that dramatically cut diabetes hospitalizations. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.unitedhealthgroup.com
+    stdin_open: true
+    tty: true

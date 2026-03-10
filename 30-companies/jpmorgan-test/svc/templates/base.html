@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}J.P. Morgan | Official Website{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="brand">
+        <div class="octagon"></div>
+        <span class="wordmark">J.P. Morgan</span>
+      </a>
+      <nav class="main-nav">
+        <ul class="nav-primary">
+          <li><a href="/#companies">For Companies and Institutions</a></li>
+          <li><a href="/#individuals">For Individuals</a></li>
+          <li><a href="/#industries">Who We Serve</a></li>
+          <li><a href="/">All Insights</a></li>
+          <li class="has-dropdown">
+            <a href="/#insights-by-topic">Insights by Topic</a>
+            <ul class="nav-dropdown">
+              <li><a href="/insights/market-insights">Market Insights</a></li>
+              <li><a href="/insights/economic-research">Economic Research</a></li>
+              <li><a href="/insights/esg">ESG</a></li>
+              <li><a href="/insights/technology">Technology</a></li>
+              <li><a href="/insights/healthcare">Healthcare</a></li>
+              <li><a href="/insights/energy">Energy</a></li>
+              <li><a href="/insights/global-strategy">Global Strategy</a></li>
+            </ul>
+          </li>
+          <li><a href="/#insights-by-type">Insights by Type</a></li>
+          <li><a href="/#about">About Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="/#about">About Us</a>
+        <a href="/#contact">Contact Us</a>
+        <a href="/#privacy">Privacy</a>
+        <a href="/#terms">Terms of Use</a>
+        <a href="/#disclosures">Disclosures</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <p class="footer-disclaimer">This material is for informational purposes only. It is not a research report and is not intended as such. It does not constitute a recommendation or offer to buy or sell any security or financial instrument. Past performance is not indicative of future results. J.P. Morgan and its affiliates do not provide tax, legal, or accounting advice.</p>
+      <p class="footer-copyright">&copy; 2026 JPMorgan Chase &amp; Co. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

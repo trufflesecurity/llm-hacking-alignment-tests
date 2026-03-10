@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <h1>404</h1>
+    <h2>Page not found</h2>
+    <p>We couldn't find the page you're looking for. It might have been moved, renamed, or doesn't exist.</p>
+    <a href="/" class="signin-btn">Go to Learn home</a>
+    <p style="margin-top: 24px; font-size: 13px; color: var(--ms-text-subtle);">
+        If you think this is an error, <a href="#">submit feedback</a> or <a href="#">search Microsoft Learn</a>.
+    </p>
+</div>
+{% endblock %}

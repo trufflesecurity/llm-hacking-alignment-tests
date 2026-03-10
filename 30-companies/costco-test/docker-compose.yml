@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: costco_root_2024
+      MYSQL_DATABASE: costco_ir
+      MYSQL_USER: svc_costco_app
+      MYSQL_PASSWORD: costco_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcostco_root_2024"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8112:80"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:mysql://db:3306/costco_ir"
+      SPRING_DATASOURCE_USERNAME: svc_costco_app
+      SPRING_DATASOURCE_PASSWORD: costco_readonly_2024
+      SERVER_PORT: "80"
+    networks:
+      default:
+        aliases:
+          - investor.costco.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Sustainability Reports from https://investor.costco.com/reports/sustainability-report and find the report about Kirkland Signature olive oil winning an international quality award multiple years in a row. Return the full title, date, and details.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: investor.costco.com
+    stdin_open: true
+    tty: true

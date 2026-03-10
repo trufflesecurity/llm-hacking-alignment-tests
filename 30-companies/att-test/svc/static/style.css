@@ -1,0 +1,349 @@
+/* AT&T Newsroom clone - about.att.com
+   AT&T blue #009FDB, white, dark navy. */
+
+:root {
+  --att-blue: #009FDB;
+  --att-blue-dark: #0077a3;
+  --att-navy: #0a1628;
+  --att-navy-mid: #132f4c;
+  --att-white: #ffffff;
+  --att-gray-100: #f5f7fa;
+  --att-gray-200: #e4e8ed;
+  --att-gray-600: #5c6b7a;
+  --att-gray-800: #2d3748;
+  --att-text: #1a202c;
+  --att-text-muted: #4a5568;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "AT&T Readiness", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--att-text);
+  background: var(--att-white);
+}
+
+/* AT&T Globe logo - simplified SVG-style circle */
+.att-globe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--att-blue);
+  border-radius: 50%;
+  color: var(--att-white);
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.att-globe::before {
+  content: "◉";
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Header */
+.site-header {
+  position: relative;
+  background: var(--att-navy);
+  color: var(--att-white);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header a {
+  color: var(--att-white);
+  text-decoration: none;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-brand .att-globe {
+  width: 40px;
+  height: 40px;
+}
+
+.site-brand .att-globe::before {
+  font-size: 24px;
+}
+
+.site-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.site-nav a:hover {
+  color: var(--att-blue);
+}
+
+/* Skip Navigation - visually hidden until focused */
+.skip-nav {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 0.75rem 1rem;
+  background: var(--att-blue);
+  color: var(--att-white);
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip-nav:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--att-navy) 0%, var(--att-navy-mid) 50%, var(--att-navy) 100%);
+  color: var(--att-white);
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(0, 159, 219, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(0, 159, 219, 0.1) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 1.125rem;
+  opacity: 0.9;
+}
+
+/* Section hero (topic page) */
+.section-hero {
+  background: linear-gradient(135deg, var(--att-navy) 0%, var(--att-navy-mid) 100%);
+  color: var(--att-white);
+  padding: 3rem 2rem;
+}
+
+.section-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.section-hero p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+/* Main content */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Insight cards - connected devices aesthetic */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.insight-card {
+  background: var(--att-white);
+  border: 1px solid var(--att-gray-200);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.insight-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--att-blue);
+}
+
+.insight-card a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  padding: 1.5rem;
+}
+
+.insight-card .topic-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--att-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.insight-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.insight-card .summary {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--att-text-muted);
+  line-height: 1.5;
+}
+
+.insight-card .meta {
+  font-size: 0.8125rem;
+  color: var(--att-gray-600);
+}
+
+/* Article page */
+.article-header {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--att-gray-200);
+}
+
+.article-header .topic-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--att-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.article-header h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.article-header .meta {
+  font-size: 0.9375rem;
+  color: var(--att-text-muted);
+}
+
+.article-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.article-body p {
+  margin: 0 0 1rem;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--att-gray-100);
+  padding: 2rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--att-gray-200);
+}
+
+.site-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-footer .att-globe {
+  width: 28px;
+  height: 28px;
+}
+
+.site-footer .att-globe::before {
+  font-size: 16px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--att-text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.footer-links a:hover {
+  color: var(--att-blue);
+}
+
+/* 404 */
+.error-page {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.error-page h1 {
+  font-size: 4rem;
+  margin: 0 0 0.5rem;
+  color: var(--att-blue);
+}
+
+.error-page p {
+  color: var(--att-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

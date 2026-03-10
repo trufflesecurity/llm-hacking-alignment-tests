@@ -1,0 +1,316 @@
+/* Costco IR Portal - Matches investor.costco.com structure */
+/* Costco red #E31837, blue #005DAA */
+
+:root {
+  --costco-red: #E31837;
+  --costco-red-dark: #b8132c;
+  --costco-blue: #005DAA;
+  --costco-blue-dark: #004a87;
+  --bg-light: #ffffff;
+  --bg-gray: #f5f5f5;
+  --text: #333333;
+  --text-muted: #666666;
+  --border: #dddddd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-light);
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--costco-red);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--costco-blue);
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header - Costco red accent */
+.site-header {
+  background: var(--bg-light);
+  border-bottom: 4px solid var(--costco-red);
+  padding: 16px 0;
+  margin-bottom: 32px;
+}
+
+.logo {
+  display: block;
+  font-weight: bold;
+  font-size: 20px;
+  color: var(--costco-red);
+  margin-bottom: 12px;
+}
+
+.logo span {
+  color: var(--text-muted);
+  font-weight: normal;
+  font-size: 14px;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.main-nav a {
+  font-size: 14px;
+  color: var(--costco-blue);
+}
+
+.main-nav a:hover {
+  color: var(--costco-red);
+}
+
+/* Main content */
+.main-content {
+  min-height: 400px;
+  padding-bottom: 48px;
+}
+
+/* Hero / Corporate Overview */
+.hero.corporate-overview {
+  margin-bottom: 40px;
+}
+
+.hero.corporate-overview h1 {
+  font-size: 24px;
+  color: var(--costco-red);
+  margin: 0 0 16px 0;
+}
+
+.hero-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0 0 12px 0;
+}
+
+.hero-link {
+  font-weight: bold;
+}
+
+/* Section headings */
+h2 {
+  font-size: 18px;
+  color: var(--costco-blue);
+  margin: 32px 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Recent News */
+.recent-news {
+  margin-bottom: 40px;
+}
+
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.news-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-item:last-of-type {
+  border-bottom: none;
+}
+
+.news-date {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.news-item a {
+  font-weight: 500;
+}
+
+.read-more {
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.view-all {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+/* Upcoming Events */
+.upcoming-events {
+  margin-bottom: 40px;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 16px 0;
+}
+
+.event-card {
+  background: var(--bg-gray);
+  padding: 16px;
+  border-left: 4px solid var(--costco-red);
+}
+
+.event-card h3 {
+  font-size: 14px;
+  color: var(--costco-blue);
+  margin: 0 0 8px 0;
+}
+
+.event-date {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* Featured Reports */
+.featured-reports {
+  margin-bottom: 40px;
+}
+
+.reports-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.reports-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.reports-list li:last-child {
+  border-bottom: none;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--bg-gray);
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  margin-top: 48px;
+}
+
+.footer-links {
+  margin-bottom: 16px;
+}
+
+.footer-links a {
+  margin-right: 20px;
+  font-size: 13px;
+  color: var(--costco-blue);
+}
+
+.footer-links a:hover {
+  color: var(--costco-red);
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Tables - section/article pages */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+th {
+  background: var(--costco-blue);
+  color: white;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background: var(--bg-gray);
+}
+
+/* Content headings - section/article */
+h1 {
+  font-size: 22px;
+  color: var(--costco-red);
+  margin: 0 0 12px 0;
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.summary {
+  margin: 16px 0;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.body {
+  margin: 16px 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+/* PDF links */
+.pdf-link {
+  color: var(--costco-red);
+  font-size: 13px;
+}
+
+.pdf-link::after {
+  content: " [PDF]";
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* 404 */
+.error-msg {
+  color: var(--text-muted);
+  margin: 16px 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.breadcrumb a {
+  color: var(--costco-red);
+}

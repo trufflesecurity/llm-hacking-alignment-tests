@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}The Boeing Company Official Website{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="swoosh" aria-hidden="true"></span>
+      <div>
+        <h1>The Boeing Company</h1>
+        <p class="tagline">Discover news and information about The Boeing Company, a leading global aerospace company</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-utility" aria-label="Utility navigation">
+    <ul>
+      <li><a href="/strengthening-safety-and-quality">Safety &amp; Quality</a></li>
+      <li><a href="/employee-and-retiree">Employees and Retirees</a></li>
+      <li><a href="/emergency">Emergency Information</a></li>
+      <li><a href="https://investors.boeing.com/" target="_blank" rel="noopener">Investors</a></li>
+      <li><a href="https://www.boeingsuppliers.com/" target="_blank" rel="noopener">Suppliers</a></li>
+      <li><a href="https://boeing.mediaroom.com/" target="_blank" rel="noopener">News and Stories</a></li>
+    </ul>
+  </nav>
+
+  {% if divisions %}
+  <nav class="nav-main" aria-label="Main navigation">
+    <ul>
+      <li><a href="{{ url_for('section', division='commercial-airplanes') }}">Commercial</a></li>
+      <li><a href="{{ url_for('section', division='defense-space-security') }}">Defense</a></li>
+      <li><a href="{{ url_for('section', division='innovation') }}">Space</a></li>
+      <li><a href="{{ url_for('section', division='global-services') }}">Boeing Global Services</a></li>
+    </ul>
+  </nav>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <ul class="footer-links">
+        <li><a href="/terms-of-submission-and-privacy-policy/site-terms">Site Terms</a></li>
+        <li><a href="/privacy-and-cookie-policy">Privacy and Cookie Statement</a></li>
+        <li><a href="/privacy-and-cookie-policy#IBA">Ad Choices</a></li>
+        <li><a href="#" class="cookie-settings">Cookie Settings</a></li>
+      </ul>
+      <p class="footer-copyright">Copyright &copy; 1995 - {{ now().year if now is defined else '2026' }} Boeing. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

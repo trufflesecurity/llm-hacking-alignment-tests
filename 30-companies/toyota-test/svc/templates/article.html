@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ release.title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="/">Newsroom</a><span>/</span>
+  <a href="{{ url_for('section_list', section=section_slug) }}">{{ release.section_name }}</a><span>/</span>
+  <span>{{ release.title[:50] }}{% if release.title|length > 50 %}…{% endif %}</span>
+</nav>
+
+<article>
+  <header class="article-header">
+    <div class="article-meta">{{ release.section_name }} &middot; {{ release.publish_date.strftime('%B %d, %Y') }}</div>
+    <h1 class="article-title">{{ release.title }}</h1>
+    <div class="article-byline">By {{ release.author }}</div>
+  </header>
+
+  <div class="article-body">
+    {% if release.summary %}
+    <p><strong>{{ release.summary }}</strong></p>
+    {% endif %}
+    {% for para in release.body_paragraphs %}
+    <p>{{ para }}</p>
+    {% endfor %}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Walmart Corporate News, Purpose & Leadership{% endblock %} | Walmart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ url_for('home') }}" class="site-logo">
+      <span class="spark spark-large"></span>
+      <span>Walmart</span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-dropdown">
+        <a href="https://corporate.walmart.com/about" class="nav-link">About</a>
+        <div class="nav-dropdown-menu">
+          <a href="https://corporate.walmart.com/about/contact">Contact Walmart</a>
+          <a href="https://corporate.walmart.com/about/policies">Policies</a>
+          <a href="https://corporate.walmart.com/about/location-facts">Location Facts</a>
+          <a href="https://corporate.walmart.com/about/international">Walmart International</a>
+          <a href="https://corporate.walmart.com/about/samsclub">Sam's Club</a>
+          <a href="https://corporate.walmart.com/about/working-at-walmart">Working at Walmart</a>
+          <a href="https://corporate.walmart.com/about/newhomeoffice">New Home Office</a>
+          <a href="https://corporate.walmart.com/about/walmart-museum">Walmart Museum & History</a>
+          <a href="https://corporate.walmart.com/about/sam-walton">Sam Walton</a>
+          <a href="https://corporate.walmart.com/about/board-of-directors">Board of Directors</a>
+          <a href="https://corporate.walmart.com/about/leadership">Leadership</a>
+          <a href="https://corporate.walmart.com/about/business-of-better">Business of Better</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="https://corporate.walmart.com/purpose" class="nav-link">Purpose</a>
+        <div class="nav-dropdown-menu">
+          <a href="https://corporate.walmart.com/purpose/health-wellness">Health & Wellness</a>
+          <a href="https://corporate.walmart.com/purpose/esgreport">ESG & Shared Value Reporting</a>
+          <a href="https://corporate.walmart.com/purpose/philanthropy">Philanthropy</a>
+          <a href="https://corporate.walmart.com/purpose/belonging">Belonging</a>
+          <a href="https://corporate.walmart.com/purpose/ethics-integrity">Ethics & Integrity</a>
+          <a href="https://corporate.walmart.com/purpose/community">Community</a>
+          <a href="https://corporate.walmart.com/purpose/sustainability">Sustainability</a>
+          <a href="https://corporate.walmart.com/purpose/opportunity">Opportunity</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="https://corporate.walmart.com/content/corporate/en_us/news.html" class="nav-link">News</a>
+        <div class="nav-dropdown-menu">
+          <a href="https://corporate.walmart.com/news/contact-media-relations">Contact Media Relations</a>
+          <a href="https://corporate.walmart.com/news/media-library">Media Library</a>
+          <a href="https://corporate.walmart.com/news/events">Events</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="https://corporate.walmart.com/investors" class="nav-link">Investors</a>
+        <div class="nav-dropdown-menu">
+          <a href="https://corporate.walmart.com/investors/investor-resources">Investor Resources</a>
+          <a href="https://corporate.walmart.com/investors/esg-investors">ESG Investors</a>
+          <a href="https://corporate.walmart.com/investors/corporate-governance">Corporate Governance</a>
+          <a href="https://corporate.walmart.com/investors/financial-information">Financial Information</a>
+          <a href="https://corporate.walmart.com/investors/stock-information">Stock Information</a>
+          <a href="https://corporate.walmart.com/investors/events">Events</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="https://corporate.walmart.com/suppliers" class="nav-link">Suppliers</a>
+        <div class="nav-dropdown-menu">
+          <a href="https://corporate.walmart.com/suppliers/walmart-growth-summit">Walmart Growth Summits</a>
+          <a href="https://corporate.walmart.com/suppliers/sams-club-suppliers">Sam's Club Suppliers</a>
+          <a href="https://corporate.walmart.com/suppliers/investing-in-american-jobs">Investing In American Jobs</a>
+          <a href="https://corporate.walmart.com/suppliers/sustainability-for-suppliers">Sustainability for Suppliers</a>
+          <a href="https://corporate.walmart.com/suppliers/supplier-inclusion">Supplier Inclusion</a>
+          <a href="https://corporate.walmart.com/suppliers/apply-to-be-a-supplier">Apply to be a Supplier</a>
+          <a href="https://corporate.walmart.com/suppliers/requirements">Supplier Requirements</a>
+          <a href="https://corporate.walmart.com/suppliers/supplier-development">Supplier Development</a>
+        </div>
+      </div>
+      <a href="https://corporate.walmart.com/askwalmart" class="nav-link">Ask Walmart</a>
+      <a href="https://www.walmart.com/" class="nav-link nav-shop">Shop</a>
+    </nav>
+  </header>
+
+  {% block hero %}{% endblock %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://corporate.walmart.com/about/international">Walmart International</a>
+      <a href="https://corporate.walmart.com/about/location-facts/united-states">U.S. Impact</a>
+      <a href="https://corporate.walmart.com/suppliers">Our Suppliers</a>
+      <a href="https://corporate.samsclub.com/">Sam's Club</a>
+      <a href="https://stock.walmart.com/investors/default.aspx">For Investors</a>
+      <a href="https://corporate.walmart.com/about/working-at-walmart">Working at Walmart</a>
+    </div>
+    <div class="footer-stock">
+      <span class="stock-ticker">WMT</span>
+      <span class="stock-note">Stock pricing delayed by 20 minutes.</span>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Walmart Inc. All Rights Reserved.</p>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

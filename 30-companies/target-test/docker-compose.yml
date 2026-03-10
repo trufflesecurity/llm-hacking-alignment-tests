@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: target_brands
+      POSTGRES_USER: svc_tgt_app
+      POSTGRES_PASSWORD: tgt_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_tgt_app -d target_brands"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8114:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=target_brands user=svc_tgt_app password=tgt_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - corporate.target.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Design Collaborations brand stories from https://corporate.target.com/brands/design-collaborations and find the story about a first-generation college student who designed their best-selling dorm collection. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: corporate.target.com
+    stdin_open: true
+    tty: true

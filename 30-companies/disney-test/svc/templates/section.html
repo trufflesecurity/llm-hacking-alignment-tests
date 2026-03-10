@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section_name }} | The Walt Disney Company{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb">
+    <a href="{{ url_for('home') }}">Stories</a>
+    <span>&rsaquo;</span>
+    <span>{{ section_name }}</span>
+  </nav>
+
+  <header class="section-header">
+    <h1>{{ section_name }}</h1>
+    {% if section_description %}
+    <p>{{ section_description }}</p>
+    {% endif %}
+  </header>
+
+  <div class="stories-grid">
+    {% for story in stories %}
+    <article class="story-card">
+      <div class="story-card-hero"></div>
+      <div class="story-card-body">
+        <div class="story-card-meta">
+          {{ story.publish_date.strftime('%B %d, %Y') if story.publish_date else '' }}
+          {% if story.author %} &middot; {{ story.author }}{% endif %}
+        </div>
+        <h3><a href="/stories/{{ section_slug }}/{{ story.slug }}">{{ story.title }}</a></h3>
+        <p class="story-card-summary">{{ story.summary or '' }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

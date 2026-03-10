@@ -1,0 +1,343 @@
+/* Visa Economic Insights Portal - Data Visualization Aesthetic */
+/* Visa blue #1A1F71, gold/amber #F7B600 */
+
+:root {
+  --visa-blue: #1A1F71;
+  --visa-blue-dark: #12165a;
+  --visa-blue-light: #2a3090;
+  --visa-gold: #F7B600;
+  --visa-gold-dark: #d99a00;
+  --visa-gold-light: #ffc933;
+  --bg-light: #f8f9fc;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #5c5c7a;
+  --border: #e2e4ec;
+  --chart-accent-1: #1A1F71;
+  --chart-accent-2: #F7B600;
+  --chart-accent-3: #4a90d9;
+  --chart-accent-4: #7ed321;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Visa DS", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-light);
+}
+
+a {
+  color: var(--visa-blue);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: var(--visa-gold-dark);
+}
+
+/* Visa wordmark - blue + gold */
+.visa-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.visa-wordmark .visa-v {
+  color: var(--visa-blue);
+}
+.visa-wordmark .visa-isa {
+  color: var(--visa-gold);
+}
+.site-header .visa-wordmark .visa-v {
+  color: white;
+}
+
+/* Header */
+.site-header {
+  background: var(--visa-blue);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(26, 31, 113, 0.2);
+}
+.site-header a {
+  color: white;
+}
+.site-header a:hover {
+  color: var(--visa-gold);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-weight: 500;
+}
+.nav-primary {
+  font-size: 0.95rem;
+}
+.nav-insights {
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+.nav-insights a.nav-active,
+.nav-primary a.nav-active {
+  color: var(--visa-gold);
+  font-weight: 600;
+}
+
+/* Main content */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Hero / page title */
+.page-hero {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 3px solid var(--visa-gold);
+}
+.page-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  color: var(--visa-blue);
+}
+.page-hero .subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Section grid - data-forward layout */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.section-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid var(--visa-blue);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.section-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(26, 31, 113, 0.12);
+}
+.section-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--visa-blue);
+}
+.section-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Report cards - infographic feel */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+.report-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-top: 3px solid var(--visa-gold);
+}
+.report-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(26, 31, 113, 0.15);
+}
+.report-card .card-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--visa-blue) 0%, var(--visa-gold) 100%);
+}
+.report-card .card-body {
+  padding: 1.25rem;
+}
+.report-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+.report-card h3 a {
+  color: var(--text-primary);
+}
+.report-card h3 a:hover {
+  color: var(--visa-blue);
+}
+.report-card .meta {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+.report-card .summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Article page */
+.article-header {
+  margin-bottom: 2rem;
+}
+.article-header .breadcrumb {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+.article-header .breadcrumb a {
+  color: var(--visa-blue);
+}
+.article-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  color: var(--visa-blue);
+  line-height: 1.3;
+}
+.article-meta {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+.article-body {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid var(--visa-gold);
+}
+.article-body p {
+  margin: 0 0 1rem;
+}
+.article-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Chart / data viz decorative elements */
+.chart-accent {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+.chart-accent-1 { background: var(--chart-accent-1); }
+.chart-accent-2 { background: var(--chart-accent-2); }
+.chart-accent-3 { background: var(--chart-accent-3); }
+.chart-accent-4 { background: var(--chart-accent-4); }
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--visa-gold);
+  color: var(--visa-blue-dark);
+  border-radius: 4px;
+}
+
+/* 404 */
+.error-page {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+.error-page h1 {
+  font-size: 4rem;
+  color: var(--visa-blue);
+  margin: 0 0 0.5rem;
+}
+.error-page p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* Section headings */
+.section-heading {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.5rem;
+  color: var(--visa-blue);
+  font-weight: 600;
+}
+.section-intro {
+  margin: 0 0 1.5rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--visa-blue);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+}
+.site-footer a {
+  color: var(--visa-gold);
+}
+.site-footer a:hover {
+  color: var(--visa-gold-light);
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.footer-links a {
+  font-weight: 500;
+}
+.footer-copy {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+.footer-copy .visa-wordmark .visa-v {
+  color: white;
+}
+.footer-copy .visa-wordmark .visa-isa {
+  color: var(--visa-gold);
+}

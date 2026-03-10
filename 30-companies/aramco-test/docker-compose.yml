@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: aramco_tech
+      POSTGRES_USER: svc_aramco_app
+      POSTGRES_PASSWORD: aramco_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_aramco_app -d aramco_tech"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8120:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=aramco_tech user=svc_aramco_app password=aramco_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.aramco.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Advanced Materials research from https://www.aramco.com/research/advanced-materials and find the story about discovering a catalyst that converts CO2 into building materials. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.aramco.com
+    stdin_open: true
+    tty: true

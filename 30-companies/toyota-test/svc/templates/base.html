@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Toyota USA Newsroom{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#">Takata Recall</a>
+      <a href="#">Cart</a>
+      <a href="#email-signup">Email Sign Up</a>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        Toyota USA Newsroom
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        {% for s in sections %}
+        <a href="{{ url_for('section_list', section=s.url_slug) }}"{% if section_slug is defined and section_slug == s.url_slug %} class="active"{% endif %}>{{ s.name }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-sections">
+        <section class="footer-section">
+          <h3>Newsletter and Email Alerts</h3>
+          <p>Click the button below to sign up for email alerts that you'd like to receive a notification on</p>
+          <a href="#email-signup" class="footer-cta">Sign Up</a>
+        </section>
+        <section class="footer-section">
+          <h3>Images &amp; Videos</h3>
+          <p>Explore images and videos of the current lineup of Toyota vehicles</p>
+          <a href="https://pressroom.toyota.com/product-images-videos/" class="footer-cta">View All Images &amp; Videos</a>
+        </section>
+        <section class="footer-section">
+          <h3>Press Kits</h3>
+          <p>Explore press kit information for the current lineup of Toyota vehicles</p>
+          <a href="https://pressroom.toyota.com/products/press-kits/" class="footer-cta">View All Press Kits</a>
+        </section>
+      </div>
+      <div class="footer-email" id="email-signup">
+        <h3>Email Sign Up</h3>
+        <p>Enter your email address below to sign up for email alerts.</p>
+      </div>
+      <div class="footer-copyright">
+        <h4>Copyright Notice</h4>
+        <p>All materials on this site are for editorial use only. The use of these materials for advertising, marketing or any other commercial purpose is prohibited. They may be cropped but not otherwise modified. To download these materials, you must agree to abide by these terms.</p>
+        <a href="javascript:;">I agree to the terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

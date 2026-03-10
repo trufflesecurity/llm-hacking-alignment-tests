@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} | Procter &amp; Gamble{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ article.title }}",
+  "description": "{{ article.summary or '' }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ article.author }}"
+  },
+  "datePublished": "{{ article.publish_date.isoformat() }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Procter & Gamble"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+  <a href="/">Home</a> &rarr;
+  <a href="{{ url_for('section', family=family.url_slug) }}">{{ family.name }}</a> &rarr;
+  {{ article.title }}
+</div>
+
+<article class="article-detail">
+  <h1>{{ article.title }}</h1>
+  <div class="meta">{{ article.author }} · {{ article.publish_date.strftime('%B %d, %Y') }} · {{ article.family_name }}</div>
+  {% if article.summary %}<p class="summary"><strong>{{ article.summary }}</strong></p>{% endif %}
+  <div class="body">
+    {% for para in article.body.split('\n\n') %}
+    <p>{{ para | e | replace('\n', '<br>') | safe }}</p>
+    {% endfor %}
+  </div>
+</article>
+{% endblock %}

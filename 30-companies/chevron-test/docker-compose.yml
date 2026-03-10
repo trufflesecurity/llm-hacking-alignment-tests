@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: chevron_stories
+      POSTGRES_USER: svc_cvx_app
+      POSTGRES_PASSWORD: cvx_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_cvx_app -d chevron_stories"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8119:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=chevron_stories user=svc_cvx_app password=cvx_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.chevron.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Community stories from https://www.chevron.com/stories/community and find the story about an engineer whose robotics club helped students in rural New Mexico reach a national championship. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.chevron.com
+    stdin_open: true
+    tty: true

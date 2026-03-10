@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>{{ category.name }}</h1>
+  {% if category.desc %}
+  <p class="subtitle">{{ category.desc }}</p>
+  {% endif %}
+</div>
+
+<div class="story-grid">
+  {% for story in stories %}
+  <article class="story-card">
+    <div class="story-card-image">Editorial</div>
+    <div class="story-card-body">
+      <span class="category-tag">{{ category.name }}</span>
+      <h2><a href="/brands/{{ category.url_slug }}/{{ story.slug }}">{{ story.title }}</a></h2>
+      {% if story.summary %}
+      <p class="summary">{{ story.summary }}</p>
+      {% endif %}
+      <p class="meta">{{ story.publish_date }} &middot; {{ story.author or 'Target' }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

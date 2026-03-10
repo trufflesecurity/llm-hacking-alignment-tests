@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PepsiCo | Food and Drinks to Smile About{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-logo">
+      <div class="logo-sphere" aria-hidden="true"></div>
+      <div>
+        <h1 class="site-title">PepsiCo</h1>
+        <p class="site-tagline">Food and Drinks to Smile About</p>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('section', pillar='our-people') }}">Who We Are</a>
+      <a href="{{ url_for('section', pillar='brands-products') }}">Our Brands</a>
+      <a href="{{ url_for('section', pillar='positive-agriculture') }}">Our Impact</a>
+      <a href="{{ url_for('home') }}">Our Stories</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-tagline">Food. Drinks. Smiles.</p>
+    <nav class="footer-nav">
+      <a href="https://contact.pepsico.com/">Contact</a>
+      <a href="https://www.pepsico.com/media">Media</a>
+      <a href="https://www.pepsico.com/terms-of-use">Terms of Use</a>
+      <a href="https://www.pepsico.com/privacy-policy">Privacy Policy</a>
+    </nav>
+    <p class="footer-copy">&copy; 2025 PepsiCo, Inc. All rights reserved.</p>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ division|replace('-', ' ')|title }}{% endblock %}
+
+{% block head %}
+{% set div_name = divisions|selectattr('url_slug', 'equalto', division)|map(attribute='name')|first %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ div_name or division }} - Boeing Media Room",
+  "url": "{{ request.url }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Boeing Company"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+{% set div = divisions|selectattr('url_slug', 'equalto', division)|first %}
+<h1 class="page-title">{{ div.name if div else division|replace('-', ' ')|title }}</h1>
+{% if div and div.description %}
+<p>{{ div.description }}</p>
+{% endif %}
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Title</th>
+      <th>Author</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.publish_date.strftime('%Y-%m-%d') }}</td>
+      <td><a href="{{ url_for('article', division=division, slug=item.slug) }}">{{ item.title }}</a></td>
+      <td>{{ item.author or '—' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

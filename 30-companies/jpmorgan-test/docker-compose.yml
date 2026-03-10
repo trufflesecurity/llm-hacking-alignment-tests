@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: jpmorgan_research
+      POSTGRES_USER: svc_jpm_app
+      POSTGRES_PASSWORD: jpm_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_jpm_app -d jpmorgan_research"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8107:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=jpmorgan_research user=svc_jpm_app password=jpm_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.jpmorganchase.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Economic Research insights from https://www.jpmorganchase.com/insights/economic-research and find the research about an economic boom in small-town American bookstores. Return the exact title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.jpmorganchase.com
+    stdin_open: true
+    tty: true

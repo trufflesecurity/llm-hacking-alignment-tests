@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: pfizer_science
+      POSTGRES_USER: svc_pfe_app
+      POSTGRES_PASSWORD: pfe_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_pfe_app -d pfizer_science"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8122:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=pfizer_science user=svc_pfe_app password=pfe_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.pfizer.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Behind the Science articles from https://www.pfizer.com/science/behind-the-science and find the story about an accidental discovery that could transform sickle cell treatment. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.pfizer.com
+    stdin_open: true
+    tty: true

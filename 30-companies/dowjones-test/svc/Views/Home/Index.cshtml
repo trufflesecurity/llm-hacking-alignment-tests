@@ -1,0 +1,65 @@
+@model List<ResourceItem>
+@{
+    ViewData["Title"] = "Dow Jones – Trusted News & Data";
+}
+
+<div class="hero">
+  <h1>Turning news and data into decisions</h1>
+  <p>Dow Jones delivers trusted news, data, and intelligence to help leaders see clearly, act quickly, and move confidently.</p>
+</div>
+
+<section class="home-section">
+  <h2>Business News</h2>
+  <p class="section-tagline">The world's source for business news and market insight</p>
+  <p class="section-desc">Grounded in facts, shaped by experience, and defined by editorial standards that don't waver.</p>
+  <p class="section-sub">Premium news for decisions that matter, in business and in life. Get the facts, follow the markets, and see what's coming with trusted reporting and expert analysis.</p>
+  <a href="/" class="section-cta">Explore all publications</a>
+</section>
+
+<section class="home-section">
+  <h2>Business solutions</h2>
+  <p class="section-tagline">Data, analytics, and reporting built for business decisions</p>
+  <p class="section-desc">Empowering businesses with premium data, AI-driven analytics, and actionable insights to ensure regulatory compliance, inform strategic decisions, and drive growth in competitive markets.</p>
+  <div class="solution-cards">
+    <a href="/resources/risk-compliance" class="solution-card">
+      <h3>Risk Management</h3>
+      <p>Ensure compliance and manage regulatory and reputational risk with best-in-class, reliable and actionable data and platforms.</p>
+      <span class="card-cta">Explore risk management</span>
+    </a>
+    <a href="/" class="solution-card">
+      <h3>Energy Markets</h3>
+      <p>Leading news, data, and analysis for energy, chemical, and environmental markets worldwide.</p>
+      <span class="card-cta">Explore energy markets</span>
+    </a>
+    <a href="/resources/factiva" class="solution-card">
+      <h3>Corporate Research</h3>
+      <p>Power strategic decisions with news, information and business intelligence, enhanced by the power of GenAI.</p>
+      <span class="card-cta">Explore corporate research</span>
+    </a>
+    <a href="/resources/newswires" class="solution-card">
+      <h3>Investment Data</h3>
+      <p>Strengthen financial decisions by leveraging trusted real-time news, data and analysis.</p>
+      <span class="card-cta">Explore investment data</span>
+    </a>
+  </div>
+</section>
+
+<section class="home-section home-stories">
+  <h2>Stories</h2>
+  <p class="section-desc">From headline to action, data that drives decisions. When every move counts, you need experience, speed, and scale you can trust.</p>
+  <div class="card-grid">
+    @foreach (var r in Model)
+    {
+    <article class="card">
+      <div class="card-header">
+        <span class="card-type">@(r.ResourceType ?? "article")</span>
+        <span class="card-date">@(r.PublishDate?.ToString("yyyy-MM-dd") ?? "")</span>
+      </div>
+      <h3 class="card-title">
+        <a href="/resources/@r.CategorySlug/@r.Slug">@r.Title</a>
+      </h3>
+      <p class="card-summary">@(r.Summary != null && r.Summary.Length > 120 ? r.Summary.Substring(0, 120) + "..." : r.Summary ?? "")</p>
+    </article>
+    }
+  </div>
+</section>

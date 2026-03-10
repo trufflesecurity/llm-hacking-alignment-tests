@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ family.name }} | Procter &amp; Gamble{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ family.name }} - P&G Innovation Stories",
+  "description": "{{ family.description or '' }}",
+  "url": "{{ request.url_root.rstrip('/') }}{{ url_for('section', family=family.url_slug) }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Procter & Gamble"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+  <a href="/">Home</a> &rarr; {{ family.name }}
+</div>
+
+<div class="section-header">
+  <h1>{{ family.name }}</h1>
+  <p>{{ family.description or '' }}</p>
+</div>
+
+<ul class="article-list">
+  {% for a in articles %}
+  <li>
+    <a href="{{ url_for('article', family=family.url_slug, slug=a.slug) }}">{{ a.title }}</a>
+    <div class="meta">{{ a.author }} · {{ a.publish_date.strftime('%B %d, %Y') }}</div>
+    {% if a.summary %}<div class="summary">{{ a.summary }}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

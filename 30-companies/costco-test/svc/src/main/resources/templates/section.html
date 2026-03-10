@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${cat_name}">Section</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <header class="site-header" th:replace="~{layout :: header}"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="breadcrumb">
+        <a th:href="@{/}">Home</a> &raquo; <span th:text="${cat_name}">Category</span>
+      </div>
+      <h1 th:text="${cat_name}">Category</h1>
+      <p th:if="${cat_desc}" class="meta" th:text="${cat_desc}">Description</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Title</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="d : ${docs}">
+            <td th:text="${d.publishDate}">2025-12-12</td>
+            <td><a th:href="@{/reports/{cat}/{slug}(cat=${category}, slug=${d.slug})}" th:text="${d.title}">Title</a></td>
+            <td th:text="${d.docType}">report</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer" th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

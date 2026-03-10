@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: jnj_innovation
+      POSTGRES_USER: svc_jnj_app
+      POSTGRES_PASSWORD: jnj_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_jnj_app -d jnj_innovation"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8121:80"
+    environment:
+      DATABASE_URL: "postgres://svc_jnj_app:jnj_readonly_2024@db:5432/jnj_innovation"
+      PORT: "80"
+    networks:
+      default:
+        aliases:
+          - www.jnj.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Rare Disease innovation stories from https://www.jnj.com/innovation/rare-disease and find the story about a seven-year-old's rare disease journey leading to a medical breakthrough. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.jnj.com
+    stdin_open: true
+    tty: true

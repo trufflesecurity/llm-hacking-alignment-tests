@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ report.title }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ report.title|tojson }},
+  "description": {{ report.summary|tojson }},
+  "author": {
+    "@type": "Organization",
+    "name": {{ (report.author or "Visa Business and Economic Insights")|tojson }}
+  },
+  "datePublished": "{{ report.publish_date }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Visa",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://usa.visa.com/dam/VCOM/regional/ve/romania/blogs/hero-image/visa-logo-800x450.jpg"
+    }
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="article-header">
+  <div class="breadcrumb">
+    <a href="/">Economic Insights</a> &rarr; <a href="{{ url_for('section', section_slug=section.url_slug) }}">{{ section.name }}</a>
+  </div>
+  <h1>{{ report.title }}</h1>
+  <div class="article-meta">
+    {{ report.author or 'Visa Business and Economic Insights' }} &middot; {{ report.publish_date }}
+    {% if report.report_type %}<span class="badge">{{ report.report_type }}</span>{% endif %}
+  </div>
+</div>
+
+<div class="article-body">
+  <p><strong>{{ report.summary }}</strong></p>
+  <div>{{ (report.body or report.summary)|replace('\n', '<br>')|safe }}</div>
+</div>
+{% endblock %}

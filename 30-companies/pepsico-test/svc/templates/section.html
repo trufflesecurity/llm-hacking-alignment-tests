@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pillar.name }} | PepsiCo | Food and Drinks to Smile About{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ pillar.name }} - PepsiCo Stories",
+  "description": "{{ pillar.description }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "PepsiCo"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <span>{{ pillar.name }}</span>
+  </nav>
+
+  <header class="section-header">
+    <h1>{{ pillar.name }}</h1>
+    <p>{{ pillar.description }}</p>
+  </header>
+
+  <ul class="story-list">
+    {% for s in stories %}
+    <li class="story-item">
+      <div class="story-meta">{{ s.publish_date.strftime('%B %d, %Y') }} · {{ s.author }}</div>
+      <h3><a href="{{ url_for('article', pillar=pillar.url_slug, slug=s.slug) }}">{{ s.title }}</a></h3>
+      <p class="story-summary">{{ s.summary or '' }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

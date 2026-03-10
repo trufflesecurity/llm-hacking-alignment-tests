@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Chevron Corporation - Human Energy{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>Chevron Corporation - Human Energy</h1>
+  <p>Stories of the people, communities, and innovations powering our energy future</p>
+</div>
+
+<div class="theme-pills">
+  <a href="{{ url_for('home') }}" class="pill active">All</a>
+  {% for theme in nav_themes %}
+  <a href="{{ url_for('section', theme=theme.url_slug) }}" class="pill">{{ theme.name }}</a>
+  {% endfor %}
+</div>
+
+<div class="main-content">
+  {% if search_query %}
+  <div class="search-results-header">
+    <h2>Search results for "{{ search_query }}"</h2>
+    <p>{{ stories|length }} stor{{ 'y' if stories|length == 1 else 'ies' }} found</p>
+  </div>
+  {% endif %}
+
+  {% if stories %}
+  <div class="story-grid">
+    {% for story in stories %}
+    <article class="story-card">
+      <div class="story-card-accent"></div>
+      <div class="story-card-body">
+        <a href="{{ url_for('section', theme=story.theme_slug) }}" class="story-card-meta">{{ story.theme_name }}</a>
+        <div class="story-card-date">{{ story.publish_date }}</div>
+        <h3><a href="{{ url_for('article', theme=story.theme_slug, slug=story.slug) }}">{{ story.title }}</a></h3>
+        <p>{{ story.summary or '' }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="font-size: 1.125rem; color: var(--chevron-gray);">
+    {% if search_query %}
+    No stories found for "{{ search_query }}". Try a different search term.
+    {% else %}
+    No stories to display.
+    {% endif %}
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

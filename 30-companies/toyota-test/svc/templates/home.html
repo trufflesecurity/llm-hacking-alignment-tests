@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Toyota USA Newsroom{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <h1 class="hero-title">Toyota USA Newsroom</h1>
+    <p class="hero-desc">News and announcements from Toyota Motor North America.</p>
+  </div>
+</section>
+
+<section class="latest-news">
+  <div class="section-heading-row">
+    <h2 class="section-heading">Latest News</h2>
+    <a href="{{ url_for('section_list', section='corporate') }}" class="view-all-link">View All News</a>
+  </div>
+  <div class="release-grid">
+  {% for r in releases %}
+  <article class="release-card">
+    <a href="{{ url_for('article_detail', section=r.section_slug, slug=r.slug) }}" class="release-card-link">
+      <div class="release-card-image" aria-hidden="true"></div>
+      <div class="release-card-body">
+        <div class="release-card-meta">{{ r.section_name }} &middot; {{ r.publish_date.strftime('%B %d, %Y') }}</div>
+        <h2 class="release-card-title">{{ r.title }}</h2>
+        {% if r.summary %}
+        <p class="release-card-summary">{{ r.summary }}</p>
+        {% endif %}
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ guide.title }}{% endblock %}
+
+{% block content %}
+<article>
+  <header class="article-header">
+    <span class="article-category">{{ guide.category_name }}</span>
+    <h1>{{ guide.title }}</h1>
+    <div class="article-meta">
+      {% if guide.author %}By {{ guide.author }}{% endif %}
+      {% if guide.publish_date %} &middot; {{ guide.publish_date.strftime('%B %d, %Y') }}{% endif %}
+      {% if guide.guide_type %} &middot; {{ guide.guide_type }}{% endif %}
+    </div>
+  </header>
+
+  <div class="article-body">
+    {% if guide.summary %}
+    <p><strong>{{ guide.summary }}</strong></p>
+    {% endif %}
+    {% if guide.body %}
+    {% for p in guide.body.replace('\r\n', '\n').split('\n\n')[:2] %}
+    {% if p.strip() %}<p>{{ p }}</p>{% endif %}
+    {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="sign-in-gate">
+    <h3>Continue Reading</h3>
+    <p>Sign in to your Home Depot Pro account to read the full guide and access exclusive contractor resources.</p>
+    <a href="#" class="btn">Pro Sign In</a>
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ guide.title | e }}",
+  "description": "{{ guide.summary | e if guide.summary else '' }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ guide.author | e if guide.author else 'The Home Depot' }}"
+  },
+  "datePublished": "{{ guide.publish_date.strftime('%Y-%m-%d') if guide.publish_date else '' }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Home Depot"
+  }
+}
+</script>
+{% endblock %}

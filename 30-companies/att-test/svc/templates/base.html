@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AT&T News, Wireless and Network Information{% endblock %} | AT&T Newsroom</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="site-brand">
+      <span class="att-globe" aria-hidden="true"></span>
+      <span class="site-title">AT&T Newsroom</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#main" class="skip-nav">Skip Navigation</a>
+      <a href="https://investors.att.com/stock-information/stock-quote-and-chart">View stock information</a>
+      <a href="https://about.att.com/pages/subscribe-att-news">Subscribe to AT&T News</a>
+      <a href="/">All news</a>
+    </nav>
+  </header>
+
+  {% block hero %}{% endblock %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a href="/" class="site-brand">
+        <span class="att-globe" aria-hidden="true"></span>
+        <span>AT&T Newsroom</span>
+      </a>
+      <div class="footer-links">
+        <a href="/">All news</a>
+        <a href="https://about.att.com/pages/subscribe-att-news">Subscribe to AT&T News</a>
+        <a href="https://investors.att.com/stock-information/stock-quote-and-chart">Stock information</a>
+        <a href="https://about.att.com/privacy/privacy-notice.html">Privacy</a>
+        <a href="https://www.att.com/legal/terms.exhibitT.html">Terms of Service</a>
+        <a href="https://about.att.com/pages/what-we-do">More about what we do</a>
+      </div>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

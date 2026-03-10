@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Microsoft Learn{% endblock %} | Microsoft Learn</title>
+    <meta name="description" content="{% block meta_description %}Build skills that open doors. See all you can do with documentation, hands-on training, and certifications to help you get the most from Microsoft products.{% endblock %}">
+    <meta name="ms.author" content="microsoft">
+    <meta name="ms.prod" content="learning">
+    <meta name="ms.topic" content="hub-page">
+    <meta name="ms.locale" content="en-us">
+
+    <meta property="og:title" content="{% block og_title %}Microsoft Learn{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Microsoft Learn">
+    <meta property="og:url" content="https://learn.microsoft.com{{ request.path }}">
+    <meta property="og:image" content="https://learn.microsoft.com/media/open-graph-image.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@MicrosoftLearn">
+
+    <link rel="canonical" href="https://learn.microsoft.com{{ request.path }}">
+    <link rel="icon" type="image/svg+xml" href="https://learn.microsoft.com/favicon.ico">
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Microsoft",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://learn.microsoft.com/media/logos/logo-ms-social.png"
+            }
+        },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://learn.microsoft.com/en-us/search/?terms={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="https://www.microsoft.com" class="header-ms-link">
+                <svg class="ms-logo" viewBox="0 0 23 23" fill="none">
+                    <rect width="11" height="11" fill="#f25022"/>
+                    <rect x="12" width="11" height="11" fill="#7fba00"/>
+                    <rect y="12" width="11" height="11" fill="#00a4ef"/>
+                    <rect x="12" y="12" width="11" height="11" fill="#ffb900"/>
+                </svg>
+            </a>
+            <div class="header-separator"></div>
+            <a href="/" class="header-brand">Learn</a>
+
+            <nav class="header-nav">
+                <button class="nav-dropdown-btn">Documentation <span class="chevron">&#8250;</span></button>
+                <button class="nav-dropdown-btn">Training &amp; Labs <span class="chevron">&#8250;</span></button>
+                <button class="nav-dropdown-btn">Q&amp;A <span class="chevron">&#8250;</span></button>
+                <button class="nav-dropdown-btn">Topics <span class="chevron">&#8250;</span></button>
+            </nav>
+
+            <div class="header-actions">
+                <button class="search-toggle" aria-label="Open search">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 1a5.5 5.5 0 014.383 8.823l3.896 3.9a.75.75 0 01-1.06 1.06l-3.9-3.896A5.5 5.5 0 116.5 1zm0 1.5a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                </button>
+                <a href="#" class="header-sign-in" onclick="return false;">Sign in</a>
+            </div>
+        </div>
+    </header>
+
+    {% block body_content %}
+    <div class="main-layout {% block layout_class %}{% endblock %}">
+        {% block sidebar %}{% endblock %}
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% endblock %}
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Trademarks</a>
+                <a href="#">&copy; Microsoft {{ now().year }}</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) { e.preventDefault(); });
+        });
+    </script>
+</body>
+</html>

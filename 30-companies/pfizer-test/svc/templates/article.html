@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ article.title|tojson }},
+  "description": {{ (article.summary or '')|tojson }},
+  "author": {
+    "@type": "Organization",
+    "name": {{ (article.author or 'Pfizer')|tojson }}
+  },
+  "datePublished": {{ (article.publish_date.isoformat() if article.publish_date else '')|tojson }},
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pfizer",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.pfizer.com/pfizer-logo.png"
+    }
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="/">Home</a> &rarr; <a href="/science/{{ article.area_slug }}">{{ article.area_name }}</a> &rarr; <span>{{ article.title[:50] }}{% if article.title|length > 50 %}...{% endif %}</span>
+</nav>
+
+<article class="article-detail">
+  <h1>{{ article.title }}</h1>
+  <div class="meta">
+    {% if article.author %}<span>By {{ article.author }}</span>{% endif %}
+    {% if article.publish_date %}<span>{{ article.publish_date.strftime('%B %d, %Y') }}</span>{% endif %}
+    {% if article.article_type %}<span class="article-type">{{ article.article_type }}</span>{% endif %}
+  </div>
+  {% if article.summary %}
+  <p class="summary"><strong>{{ article.summary }}</strong></p>
+  {% endif %}
+  <div class="body">
+    {% if article.body %}
+    <p>{{ article.body | replace('\n\n', '</p><p>') | replace('\n', '<br>') }}</p>
+    {% else %}
+    <p>Content coming soon.</p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

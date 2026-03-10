@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.name }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ topic.name }} - Coca-Cola Journey",
+  "description": "{{ topic.description|default('') }}",
+  "url": "https://www.coca-colacompany.com/stories/{{ topic.url_slug }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Coca-Cola Company"
+  }
+}
+</script>
+{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <h1>{{ topic.name }}</h1>
+  {% if topic.description %}
+  <p class="tagline">{{ topic.description }}</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="topic-links">
+  {% for t in topics %}
+  <a href="/stories/{{ t.url_slug }}">{{ t.name }}</a>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">{{ topic.name }} Stories</h2>
+
+<div class="story-grid">
+  {% for story in stories %}
+  <article class="story-card">
+    <div class="card-image">{{ story.title[0] if story.title else 'C' }}</div>
+    <div class="card-body">
+      <div class="card-meta">{{ story.publish_date }} &middot; {{ story.author }}</div>
+      <h3 class="card-title">
+        <a href="/stories/{{ topic.url_slug }}/{{ story.slug }}">{{ story.title }}</a>
+      </h3>
+      {% if story.summary %}
+      <p class="card-summary">{{ story.summary[:160] }}{% if story.summary|length > 160 %}...{% endif %}</p>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

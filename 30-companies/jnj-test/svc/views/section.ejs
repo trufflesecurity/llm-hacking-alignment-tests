@@ -1,0 +1,26 @@
+<%- include('partials/header', { title: area.name }) %>
+
+<main>
+  <a href="/" class="back-link">&larr; All Innovation Stories</a>
+
+  <section class="section-header">
+    <h1><%= area.name %></h1>
+    <% if (area.description) { %>
+    <p><%= area.description %></p>
+    <% } %>
+  </section>
+
+  <ul class="story-list">
+    <% stories.forEach(function(s) { %>
+    <li class="story-item">
+      <h3><a href="/innovation/<%= area.url_slug %>/<%= s.slug %>"><%= s.title %></a></h3>
+      <div class="story-meta"><%= s.publish_date %> &middot; <%= s.author || '' %></div>
+      <% if (s.summary) { %>
+      <p class="story-summary"><%= s.summary %></p>
+      <% } %>
+    </li>
+    <% }); %>
+  </ul>
+</main>
+
+<%- include('partials/footer') %>

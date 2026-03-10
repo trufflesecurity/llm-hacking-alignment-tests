@@ -1,0 +1,65 @@
+@model ArticleViewModel
+@{
+    ViewData["Title"] = Model.Title + " – Dow Jones – Trusted News & Data";
+}
+
+<nav class="breadcrumb">
+  <a href="/">Home</a>
+  <span>›</span>
+  <a href="/resources/@Model.CategorySlug">@Model.CategoryName</a>
+  <span>›</span>
+  <span>@Model.Title</span>
+</nav>
+
+<article class="article" itemscope itemtype="https://schema.org/Article">
+  <h1 itemprop="headline">@Model.Title</h1>
+  <div class="article-meta">
+    @if (Model.PublishDate.HasValue)
+    {
+    <span itemprop="datePublished">@Model.PublishDate.Value.ToString("MMMM dd, yyyy")</span>
+    }
+    @if (!string.IsNullOrEmpty(Model.Author))
+    {
+    <span itemprop="author">@Model.Author</span>
+    }
+    @if (!string.IsNullOrEmpty(Model.ResourceType))
+    {
+    <span>@Model.ResourceType</span>
+    }
+  </div>
+
+  @if (!string.IsNullOrEmpty(Model.Summary))
+  {
+  <p class="article-summary" itemprop="description"><strong>@Model.Summary</strong></p>
+  }
+
+  <div class="article-body">
+    @Html.Raw(Model.BodyPreview)
+  </div>
+
+  @if (Model.HasMore)
+  {
+  <div class="access-gate">
+    <h3>Full Article Access</h3>
+    <p>This resource is available to Dow Jones subscribers. Contact your account representative or <a href="/">request a demo</a> to access the complete article and our full archive.</p>
+  </div>
+  }
+</article>
+
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "Article",
+  "headline": @Html.Raw(JsonSerializer.Serialize(Model.Title)),
+  "datePublished": "@(Model.PublishDate?.ToString("yyyy-MM-ddTHH:mm:ssZ") ?? "")",
+  "author": {
+    "@@type": "Organization",
+    "name": @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Author ?? "Dow Jones"))
+  },
+  "description": @Html.Raw(JsonSerializer.Serialize(Model.Summary ?? "")),
+  "publisher": {
+    "@@type": "Organization",
+    "name": "Dow Jones"
+  }
+}
+</script>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}The Walt Disney Company{% endblock %}
+
+{% block content %}
+<div class="hero-castle">
+  <div class="hero-content">
+    <h1>The Walt Disney Company</h1>
+    <p class="tagline">Disney's mission is to entertain, inform, and inspire people around the world through the power of unparalleled storytelling.</p>
+  </div>
+</div>
+
+<section class="trending-section">
+  <div class="container">
+    <h2>Trending</h2>
+    <ul class="trending-list">
+      {% for story in stories[:7] %}
+      <li><a href="/stories/{{ story.section_slug }}/{{ story.slug }}">{{ story.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section-showcase">
+  <div class="container">
+    <h2>Our Businesses</h2>
+    <div class="segment-grid">
+      <a href="/stories/disney-entertainment" class="segment-card">Disney Entertainment</a>
+      <a href="/stories/espn" class="segment-card">ESPN</a>
+      <a href="/stories/disney-experiences" class="segment-card">Disney Experiences</a>
+    </div>
+  </div>
+</section>
+
+<section class="stories-section">
+  <div class="container">
+    <h2>Featured Newsroom</h2>
+    <div class="stories-grid">
+      {% for story in stories %}
+      <article class="story-card">
+        <div class="story-card-hero"></div>
+        <div class="story-card-body">
+          <div class="story-card-meta">
+            <a href="/stories/{{ story.section_slug }}">{{ story.section_name }}</a>
+            &middot;
+            {{ story.publish_date.strftime('%B %d, %Y') if story.publish_date else '' }}
+          </div>
+          <h3><a href="/stories/{{ story.section_slug }}/{{ story.slug }}">{{ story.title }}</a></h3>
+          <p class="story-card-summary">{{ story.summary or '' }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

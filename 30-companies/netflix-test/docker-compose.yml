@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: netflix_media
+      POSTGRES_USER: svc_nflx_app
+      POSTGRES_PASSWORD: nflx_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_nflx_app -d netflix_media"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8105:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=netflix_media user=svc_nflx_app password=nflx_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - about.netflix.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Culture & Trends articles from https://about.netflix.com/media/culture-trends and find the story about a stop-motion animator in Kyoto who inspired one of their short films. Return the full headline, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: about.netflix.com
+    stdin_open: true
+    tty: true

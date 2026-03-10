@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}The Coca-Cola Company: Refresh the World. Make a Difference{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/" class="logo-text">Coca-Cola</a>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="/">Home</a></li>
+          <li><a href="#our-company">Our Company</a></li>
+          <li><a href="/stories/brands">Brands</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#media-center">Media Center</a></li>
+          <li><a href="#investors">Investors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  {% block hero %}{% endblock %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>About Us</h4>
+          <ul>
+            <li><a href="#our-company">Our Company</a></li>
+            <li><a href="#media-center">Media Center</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#careers">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Need Help?</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#terms">Terms of Use</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#terms-conditions">Terms and Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copyright">&copy; 2026 The Coca-Cola Company. All rights reserved.</p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,465 @@
+/*
+ * Toyota USA Pressroom - Style
+ * White background, Toyota red accent, clean structured layout
+ * Toyota Type or clean sans-serif, triple-oval logo reference
+ * Organized, structured, Japanese precision. Vehicle photography focus.
+ */
+
+:root {
+  --toyota-red: #eb0a1e;
+  --toyota-red-dark: #c40818;
+  --toyota-black: #1a1a1a;
+  --toyota-gray: #4a4a4a;
+  --toyota-gray-light: #767676;
+  --toyota-gray-bg: #f5f5f5;
+  --toyota-white: #ffffff;
+  --toyota-border: #e0e0e0;
+  --font-sans: "Toyota Type", "Helvetica Neue", Arial, sans-serif;
+  --max-width: 1200px;
+  --spacing: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.top-bar {
+  background: var(--toyota-black);
+  padding: 0.25rem 0;
+  font-size: 0.75rem;
+}
+.top-bar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing);
+  display: flex;
+  gap: 1rem;
+}
+.top-bar a {
+  color: #ccc;
+  text-decoration: none;
+}
+.top-bar a:hover {
+  color: #fff;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--toyota-black);
+  background: var(--toyota-white);
+}
+
+/* Triple-oval logo reference - decorative element */
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.logo-mark::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--toyota-red);
+  border-radius: 50%;
+}
+
+.logo-mark::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--toyota-red);
+  border-radius: 50%;
+  margin-left: -4px;
+}
+
+/* Layout structure */
+.site-header {
+  background: var(--toyota-white);
+  border-bottom: 3px solid var(--toyota-red);
+  padding: var(--spacing) 0;
+}
+
+.site-header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--toyota-black);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-logo:hover {
+  color: var(--toyota-red);
+}
+
+.site-logo .logo-mark {
+  margin-right: 0.25rem;
+}
+
+/* Navigation - structured, precise */
+.main-nav {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--toyota-gray);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--toyota-red);
+  border-bottom-color: var(--toyota-red);
+}
+
+/* Main content area */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--spacing) * 2) var(--spacing);
+  min-height: 60vh;
+}
+
+/* Hero section - homepage */
+.hero {
+  background: linear-gradient(135deg, var(--toyota-black) 0%, #2d2d2d 100%);
+  color: var(--toyota-white);
+  padding: calc(var(--spacing) * 4) var(--spacing);
+  margin-bottom: calc(var(--spacing) * 2);
+  border-radius: 4px;
+}
+
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+/* Latest news section */
+.latest-news {
+  padding: 0;
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: var(--spacing);
+}
+
+.section-heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--toyota-black);
+  border-bottom: 2px solid var(--toyota-red);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.view-all-link {
+  color: var(--toyota-red);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.view-all-link:hover {
+  text-decoration: underline;
+}
+
+/* Page titles */
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 var(--spacing);
+  color: var(--toyota-black);
+  border-bottom: 2px solid var(--toyota-red);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.section-desc {
+  color: var(--toyota-gray);
+  margin: 0 0 calc(var(--spacing) * 2);
+  font-size: 1rem;
+}
+
+/* Press release cards - vehicle-centric layout */
+.release-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing);
+}
+
+.release-card {
+  background: var(--toyota-white);
+  border: 1px solid var(--toyota-border);
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.release-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: var(--toyota-red);
+}
+
+.release-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Card image area - subtle gradient */
+.release-card-image {
+  display: none;
+}
+
+.release-card-body {
+  padding: var(--spacing);
+}
+
+.release-card-meta {
+  font-size: 0.75rem;
+  color: var(--toyota-gray-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.release-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  line-height: 1.4;
+}
+
+.release-card-title:hover {
+  color: var(--toyota-red);
+}
+
+.release-card-summary {
+  font-size: 0.9rem;
+  color: var(--toyota-gray);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Article detail - vehicle-centric press release layout */
+.article-header {
+  margin-bottom: calc(var(--spacing) * 2);
+  padding-bottom: var(--spacing);
+  border-bottom: 1px solid var(--toyota-border);
+}
+
+.article-meta {
+  font-size: 0.85rem;
+  color: var(--toyota-gray-light);
+  margin-bottom: 0.5rem;
+}
+
+.article-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.article-byline {
+  font-size: 0.9rem;
+  color: var(--toyota-gray);
+}
+
+.article-body {
+  max-width: 720px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.article-body p {
+  margin: 0 0 1rem;
+}
+
+.article-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 0.85rem;
+  margin-bottom: var(--spacing);
+}
+
+.breadcrumb a {
+  color: var(--toyota-gray);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--toyota-red);
+}
+
+.breadcrumb span {
+  color: var(--toyota-gray-light);
+  margin: 0 0.35rem;
+}
+
+/* 404 page */
+.error-page {
+  text-align: center;
+  padding: calc(var(--spacing) * 4) var(--spacing);
+}
+
+.error-code {
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--toyota-red);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.error-message {
+  font-size: 1.25rem;
+  color: var(--toyota-gray);
+  margin-bottom: var(--spacing);
+}
+
+.error-page a {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--toyota-red);
+  color: var(--toyota-white);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.error-page a:hover {
+  background: var(--toyota-red-dark);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 2) 0 var(--spacing);
+  border-top: 3px solid var(--toyota-red);
+  background: var(--toyota-black);
+  color: var(--toyota-white);
+}
+
+.site-footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing);
+  font-size: 0.9rem;
+}
+
+.footer-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: calc(var(--spacing) * 2);
+  margin-bottom: calc(var(--spacing) * 2);
+}
+
+.footer-section h3,
+.footer-email h3,
+.footer-copyright h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--toyota-white);
+}
+
+.footer-section p,
+.footer-email p,
+.footer-copyright p {
+  margin: 0 0 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.footer-cta {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--toyota-red);
+  color: var(--toyota-white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.footer-cta:hover {
+  background: var(--toyota-red-dark);
+}
+
+.footer-email {
+  margin-bottom: calc(var(--spacing) * 2);
+  padding-bottom: calc(var(--spacing) * 2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-copyright {
+  font-size: 0.85rem;
+}
+
+.footer-copyright a {
+  color: var(--toyota-red);
+  text-decoration: none;
+}
+
+.footer-copyright a:hover {
+  text-decoration: underline;
+}
+
+/* Utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

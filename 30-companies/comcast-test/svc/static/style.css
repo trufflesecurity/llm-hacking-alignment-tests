@@ -1,0 +1,577 @@
+/* Comcast Corporation - Clone of corporate.comcast.com
+   Brand: #0A2240 (blue), #00B8D4 (teal), white
+   Proxima Nova via Typekit, Comcast corporate aesthetic */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --comcast-blue: #0A2240;
+  --comcast-teal: #00B8D4;
+  --comcast-white: #FFFFFF;
+  --comcast-blue-light: #0d2d52;
+  --comcast-teal-light: #33c5dc;
+  --warm-gray: #5a6c7d;
+  --warm-gray-light: #e8ecef;
+  --warm-cream: #f8f9fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'proxima-nova', 'Proxima Nova', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: var(--comcast-blue);
+  background: var(--warm-cream);
+  line-height: 1.6;
+}
+
+/* Header - matches corporate.comcast.com GlobalHeader */
+.site-header {
+  background: var(--comcast-blue);
+  color: var(--comcast-white);
+  padding: 0.875rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.site-header .header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header .wordmark {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--comcast-white);
+  text-decoration: none;
+}
+
+.site-header .wordmark:hover {
+  color: var(--comcast-teal);
+}
+
+/* Main Nav - Company, Olympics, Investors, Press, Careers */
+.main-nav .nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+}
+
+.main-nav .nav-item {
+  position: relative;
+}
+
+.main-nav .nav-item > a {
+  color: rgba(255,255,255,0.95);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  display: block;
+  transition: color 0.2s;
+}
+
+.main-nav .nav-item > a:hover {
+  color: var(--comcast-teal);
+}
+
+.main-nav .nav-item.has-dropdown > a::after {
+  content: '\25BC';
+  font-size: 0.5rem;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+  opacity: 0.8;
+}
+
+.main-nav .nav-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: var(--comcast-white);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-radius: 4px;
+  padding: 0.5rem 0;
+  margin-top: 0.25rem;
+  list-style: none;
+  z-index: 200;
+}
+
+.main-nav .nav-item:hover .nav-dropdown {
+  display: block;
+}
+
+.main-nav .nav-dropdown a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--comcast-blue);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.main-nav .nav-dropdown a:hover {
+  background: var(--warm-gray-light);
+  color: var(--comcast-teal);
+}
+
+/* Main Content */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 60vh;
+}
+
+/* Initiative nav - horizontal sub-nav bar */
+.initiative-nav {
+  display: none;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--comcast-blue) 0%, var(--comcast-blue-light) 100%);
+  color: var(--comcast-white);
+  padding: 4rem 2rem;
+  text-align: center;
+  margin: -2rem -2rem 2rem -2rem;
+  border-radius: 0 0 12px 12px;
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.hero .hero-subtitle {
+  font-size: 1.15rem;
+  opacity: 0.95;
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  font-weight: 400;
+}
+
+.hero .hero-cta {
+  display: inline-block;
+  background: var(--comcast-teal);
+  color: var(--comcast-white);
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.hero .hero-cta:hover {
+  background: var(--comcast-teal-light);
+}
+
+/* Impact Metrics */
+.impact-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 3rem;
+}
+
+.metric-callout {
+  background: var(--comcast-white);
+  border-left: 4px solid var(--comcast-teal);
+  padding: 1.25rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(10, 34, 64, 0.08);
+}
+
+.metric-callout .metric-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--comcast-teal);
+  margin-bottom: 0.25rem;
+}
+
+.metric-callout .metric-label {
+  font-size: 0.9rem;
+  color: var(--warm-gray);
+}
+
+/* Initiative Areas Grid */
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.area-card {
+  background: var(--comcast-white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(10, 34, 64, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.area-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(10, 34, 64, 0.12);
+}
+
+.area-card a {
+  display: block;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.area-card .area-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--comcast-blue);
+  margin-bottom: 0.5rem;
+}
+
+.area-card .area-desc {
+  font-size: 0.9rem;
+  color: var(--warm-gray);
+  line-height: 1.5;
+}
+
+.area-card .area-link {
+  font-size: 0.85rem;
+  color: var(--comcast-teal);
+  font-weight: 600;
+  margin-top: 0.75rem;
+  display: inline-block;
+}
+
+/* Story Cards */
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.story-card {
+  background: var(--comcast-white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(10, 34, 64, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(10, 34, 64, 0.12);
+}
+
+.story-card .story-image {
+  height: 180px;
+  background: linear-gradient(135deg, var(--comcast-blue) 0%, var(--comcast-teal) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 3rem;
+}
+
+.story-card .story-body {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-card .story-area {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--comcast-teal);
+  margin-bottom: 0.5rem;
+}
+
+.story-card .story-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  line-height: 1.4;
+}
+
+.story-card .story-title a {
+  color: var(--comcast-blue);
+  text-decoration: none;
+}
+
+.story-card .story-title a:hover {
+  color: var(--comcast-teal);
+}
+
+.story-card .story-summary {
+  font-size: 0.9rem;
+  color: var(--warm-gray);
+  flex: 1;
+  margin-bottom: 0.75rem;
+}
+
+.story-card .story-date {
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+}
+
+/* Section Headings */
+main h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--comcast-blue);
+  margin: 2.5rem 0 1.5rem;
+  padding-bottom: 0.5rem;
+}
+
+main h2:first-of-type {
+  margin-top: 0;
+}
+
+/* Section Header */
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--comcast-blue);
+  margin: 0 0 0.5rem;
+}
+
+.section-header .section-desc {
+  font-size: 1rem;
+  color: var(--warm-gray);
+}
+
+/* Article Detail */
+.article-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--warm-gray-light);
+}
+
+.article-header .article-area {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--comcast-teal);
+  margin-bottom: 0.5rem;
+}
+
+.article-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--comcast-blue);
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+}
+
+.article-meta {
+  font-size: 0.9rem;
+  color: var(--warm-gray);
+}
+
+.article-body {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--comcast-blue);
+}
+
+.article-body p {
+  margin: 0 0 1.25rem;
+}
+
+/* Sign-in Gate */
+.sign-in-gate {
+  background: linear-gradient(135deg, var(--comcast-blue) 0%, var(--comcast-blue-light) 100%);
+  color: var(--comcast-white);
+  padding: 2rem;
+  border-radius: 8px;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.sign-in-gate h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+
+.sign-in-gate p {
+  margin: 0 0 1rem;
+  opacity: 0.95;
+}
+
+.sign-in-gate .btn {
+  display: inline-block;
+  background: var(--comcast-teal);
+  color: var(--comcast-white);
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.sign-in-gate .btn:hover {
+  background: var(--comcast-teal-light);
+}
+
+/* Footer - matches corporate.comcast.com GlobalFooter */
+.site-footer {
+  background: var(--comcast-blue);
+  color: rgba(255,255,255,0.85);
+  padding: 2rem 2rem 1rem;
+  margin-top: 3rem;
+}
+
+.site-footer .footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.site-footer .footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.site-footer .footer-nav a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.site-footer .footer-nav a:hover {
+  color: var(--comcast-teal);
+}
+
+.site-footer .footer-sub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.site-footer .footer-sub-nav a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.site-footer .footer-sub-nav a:hover {
+  color: var(--comcast-teal);
+}
+
+.site-footer .footer-cookie {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+.site-footer .cookie-settings-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.9);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.site-footer .cookie-settings-btn:hover {
+  border-color: var(--comcast-teal);
+  color: var(--comcast-teal);
+}
+
+/* 404 / Error */
+.error-page {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.error-page h1 {
+  font-size: 2.5rem;
+  color: var(--comcast-blue);
+  margin: 0 0 1rem;
+}
+
+.error-page .error-code {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--comcast-teal);
+  margin-bottom: 0.5rem;
+}
+
+.error-page p {
+  color: var(--warm-gray);
+  margin-bottom: 1.5rem;
+}
+
+.error-page .error-detail {
+  background: var(--warm-gray-light);
+  padding: 1rem;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  text-align: left;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.error-page a {
+  color: var(--comcast-teal);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .site-header .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .stories-grid {
+    grid-template-columns: 1fr;
+  }
+}

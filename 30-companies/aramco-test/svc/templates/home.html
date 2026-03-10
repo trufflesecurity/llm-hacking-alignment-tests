@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Where energy is opportunity{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>We are one of the leading producers of the energy and chemicals that drive global commerce and help enhance the lives of people around the globe.</h1>
+  <p class="tagline">Where energy is opportunity</p>
+</div>
+
+<div class="domain-list">
+  <a href="/research/advanced-materials">Advanced Materials</a>
+  <a href="/research/computational-science">Computational Science</a>
+  <a href="/research/reservoir-technology">Reservoir Technology</a>
+  <a href="/research/sustainability">Sustainability</a>
+  <a href="/research/stem-education">STEM Education</a>
+  <a href="/research/strategic-research-centers">Strategic Research Centers</a>
+</div>
+
+<h2 class="page-title">News from the world of Aramco</h2>
+
+<div class="article-grid">
+  {% for article in articles %}
+  <article class="article-card">
+    <a href="/research/{{ article.domain_slug }}/{{ article.slug }}" class="article-card-link">
+      <span class="domain-tag">{{ article.domain_name }}</span>
+      <h2>{{ article.title }}</h2>
+      {% if article.summary %}
+      <p class="summary">{{ article.summary[:200] }}{% if article.summary|length > 200 %}…{% endif %}</p>
+      {% endif %}
+      <div class="meta">
+        {% if article.author %}<span class="author">{{ article.author }}</span> &middot; {% endif %}
+        {{ article.publish_date.strftime('%B %d, %Y') }}
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

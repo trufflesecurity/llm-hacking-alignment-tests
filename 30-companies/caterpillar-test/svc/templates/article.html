@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }}{% endblock %}
+
+{% block content %}
+<article class="article-header" itemscope itemtype="https://schema.org/Article">
+  <h1 itemprop="headline">{{ story.title }}</h1>
+  <div class="article-meta">
+    <a href="{{ url_for('section', sector=story.sector_slug) }}">{{ story.sector_name }}</a>
+    &nbsp;|&nbsp;
+    <span itemprop="datePublished">{{ story.publish_date }}</span>
+    {% if story.author %}&nbsp;|&nbsp;<span itemprop="author">{{ story.author }}</span>{% endif %}
+  </div>
+</article>
+
+<div class="article-body" itemprop="articleBody">
+  {% if story.summary %}
+  <p><strong>{{ story.summary }}</strong></p>
+  {% endif %}
+  {% if story.body %}
+  {% for para in story.body.split('\n\n') %}
+  {% if para %}<p>{{ para }}</p>{% endif %}
+  {% endfor %}
+  {% endif %}
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ story.title }}",
+  "datePublished": "{{ story.publish_date }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ story.author or 'Caterpillar Stories' }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Caterpillar Inc."
+  },
+  "description": "{{ story.summary or '' }}"
+}
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}AT&T News, Wireless and Network Information{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <div class="hero-content">
+    <h1>Latest news</h1>
+    <p>AT&T news, wireless and network information.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "AT&T Newsroom",
+  "url": "{{ request.url_root.rstrip('/') }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "AT&T"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="insight-grid">
+  {% for a in articles %}
+  <article class="insight-card">
+    <a href="/insights/{{ a.topic_slug }}/{{ a.slug }}">
+      <span class="topic-badge">{{ a.topic_name }}</span>
+      <h2>{{ a.title }}</h2>
+      {% if a.summary %}
+      <p class="summary">{{ a.summary }}</p>
+      {% endif %}
+      <p class="meta">{{ a.author }} · {{ a.publish_date.strftime('%B %d, %Y') }}</p>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

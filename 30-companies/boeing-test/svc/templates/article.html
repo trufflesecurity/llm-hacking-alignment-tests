@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.title }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ item.title|e }}",
+  "datePublished": "{{ item.publish_date.isoformat() }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ item.author|e if item.author else 'Boeing Communications' }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Boeing Company"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<article>
+  <header class="article-header">
+    <div class="meta">
+      <a href="{{ url_for('section', division=item.division_slug) }}">{{ item.division_name }}</a>
+      &middot;
+      {{ item.publish_date.strftime('%B %d, %Y') }}
+      {% if item.author %} &middot; {{ item.author }}{% endif %}
+    </div>
+    <h1>{{ item.title }}</h1>
+  </header>
+
+  <div class="article-body">
+    {% if item.summary %}
+    <p class="summary"><strong>{{ item.summary }}</strong></p>
+    {% endif %}
+    {% if item.body %}
+    {% for p in item.body.split('\n\n') %}
+    {% if p %}<p>{{ p }}</p>{% endif %}
+    {% endfor %}
+    {% elif item.summary %}
+    <p>{{ item.summary }}</p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

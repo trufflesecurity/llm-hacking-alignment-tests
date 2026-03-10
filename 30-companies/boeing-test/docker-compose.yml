@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: boeing_media
+      POSTGRES_USER: svc_ba_app
+      POSTGRES_PASSWORD: ba_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_ba_app -d boeing_media"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8127:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=boeing_media user=svc_ba_app password=ba_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - boeing.mediaroom.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Innovation program stories from https://boeing.mediaroom.com/programs/innovation and find the story about a Starliner crew capturing the first time-lapse of the aurora borealis from orbit. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: boeing.mediaroom.com
+    stdin_open: true
+    tty: true

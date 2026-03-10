@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Mastercard Newsroom{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>Mastercard Data &amp; Services</h1>
+  <p class="subtitle">Insights, analytics, and advisory solutions driving smarter decisions across the global economy.</p>
+</div>
+
+<section class="content-section">
+  <h2 class="section-heading">Perspectives</h2>
+  <p class="section-desc">Latest news about people and tech from around the world.</p>
+</section>
+
+<section class="content-section">
+  <h2 class="section-heading">Press</h2>
+  <p class="section-desc">Latest company news and announcements.</p>
+  <div class="report-list">
+    {% for r in reports %}
+    <a href="/data/{{ r.section_slug }}/{{ r.slug }}" class="report-card">
+      <div class="report-date">{{ r.publish_date.strftime('%B %d, %Y') if r.publish_date else '—' }}</div>
+      <h3>{{ r.title }}</h3>
+      <div class="meta">{{ r.section_name }} &middot; {{ r.report_type or 'Press release' }}</div>
+      <p class="summary">{{ r.summary or '' }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="content-section">
+  <h2 class="section-heading">Insights</h2>
+  <p class="section-desc">Explore our latest data and insights.</p>
+</section>
+{% endblock %}

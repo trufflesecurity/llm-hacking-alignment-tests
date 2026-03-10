@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story[1] }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ story[1] | e }}",
+  "description": "{{ story[3] | e if story[3] else '' }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ story[5] | e if story[5] else 'Walmart' }}"
+  },
+  "datePublished": "{{ story[6].isoformat() if story[6] else '' }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Walmart",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://corporate.walmart.com/images/walmart-spark.svg"
+    }
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="{{ url_for('home') }}">Home</a>
+  <span>/</span>
+  <a href="{{ url_for('section', area=area_slug) }}">{{ area_name }}</a>
+  <span>/</span>
+  <span>{{ story[1] }}</span>
+</nav>
+
+<article class="article-header">
+  <span class="area-badge">{{ area_name }}</span>
+  <h1>{{ story[1] }}</h1>
+  <div class="article-meta">
+    {{ story[5] or 'Walmart' }} · {{ story[6].strftime('%B %d, %Y') if story[6] else '' }}
+  </div>
+</article>
+
+<div class="article-body">
+  {% if story[3] %}
+  <p class="summary"><strong>{{ story[3] }}</strong></p>
+  {% endif %}
+  {% if story[4] %}
+  {% for para in story[4].split('\n\n') %}
+  <p>{{ para }}</p>
+  {% endfor %}
+  {% else %}
+  <p>{{ story[3] or '' }}</p>
+  {% endif %}
+</div>
+{% endblock %}

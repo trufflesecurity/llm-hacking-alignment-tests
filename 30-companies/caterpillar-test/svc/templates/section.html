@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ sector.name }}{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <h1>{{ sector.name }}</h1>
+  <p>{{ sector.description or '' }}</p>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h1>{{ sector.name }} Projects</h1>
+  <p>{{ sector.description or '' }}</p>
+</div>
+
+<section class="stories-section">
+  <ul class="story-list">
+    {% for story in stories %}
+    <li class="story-item">
+      <a href="{{ url_for('article', sector=sector.url_slug, slug=story.slug) }}">{{ story.title }}</a>
+      <div class="story-meta">
+        <span>{{ story.publish_date }}</span>
+        {% if story.author %}<span>{{ story.author }}</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ sector.name }} - Caterpillar Project Stories",
+  "description": "{{ sector.description or '' }}",
+  "url": "{{ request.url }}",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {% for story in stories %}
+      {
+        "@type": "ListItem",
+        "position": {{ loop.index }},
+        "url": "{{ request.url_root }}projects/{{ sector.url_slug }}/{{ story.slug }}",
+        "name": "{{ story.title }}"
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+{% endblock %}

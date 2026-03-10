@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Technical documentation{% endblock %}
+{% block meta_description %}Search for in-depth articles on Microsoft developer tools and technologies.{% endblock %}
+{% block og_title %}Technical documentation | Microsoft Learn{% endblock %}
+
+{% block body_content %}
+<div class="docs-hero">
+    <div class="docs-hero-inner">
+        <div class="docs-hero-label">DOCUMENTATION</div>
+        <h1>Technical documentation</h1>
+        <p>Search for in-depth articles on Microsoft developer tools and technologies.</p>
+        <div class="docs-search-bar">
+            <input type="text" placeholder="Search documentation" aria-label="Search" class="docs-search-input">
+            <button class="docs-search-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 1a5.5 5.5 0 014.383 8.823l3.896 3.9a.75.75 0 01-1.06 1.06l-3.9-3.896A5.5 5.5 0 116.5 1zm0 1.5a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                Search
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="docs-body">
+    <div class="docs-body-inner">
+        <div class="docs-index-label">INDEX</div>
+        <h2 class="docs-section-heading">Product directory</h2>
+        <p class="docs-section-desc">Explore guides and articles by product.</p>
+
+        <div class="product-directory">
+            <ul class="product-list">
+                <li><a href="/docs/dotnet">.NET</a></li>
+                <li><a href="#">ASP.NET Core</a></li>
+                <li><a href="/docs/azure">Azure</a></li>
+                <li><a href="#">C++</a></li>
+                <li><a href="#">C#</a></li>
+                <li><a href="#">DAX</a></li>
+                <li><a href="/docs/dynamics-365">Dynamics 365</a></li>
+                <li><a href="#">Dynamics 365 Business Central</a></li>
+                <li><a href="#">Dynamics 365 Commerce</a></li>
+                <li><a href="#">Dynamics 365 Customer Insights</a></li>
+                <li><a href="#">Dynamics 365 Customer Service</a></li>
+                <li><a href="#">Dynamics 365 Field Service</a></li>
+                <li><a href="#">Dynamics 365 Finance</a></li>
+                <li><a href="#">Dynamics 365 Sales</a></li>
+                <li><a href="#">Dynamics 365 Supply Chain Management</a></li>
+                <li><a href="#">Java</a></li>
+                <li><a href="/docs/microsoft-365">Microsoft 365</a></li>
+                <li><a href="#">Microsoft Copilot</a></li>
+                <li><a href="#">Microsoft Copilot Studio</a></li>
+                <li><a href="#">Microsoft Defender</a></li>
+                <li><a href="#">Microsoft Edge</a></li>
+                <li><a href="#">Microsoft Entra</a></li>
+                <li><a href="#">Microsoft Fabric</a></li>
+                <li><a href="#">Microsoft Graph</a></li>
+                <li><a href="#">Microsoft Intune</a></li>
+                <li><a href="#">Microsoft Purview</a></li>
+                <li><a href="#">Microsoft Security</a></li>
+                <li><a href="#">Microsoft Teams</a></li>
+                <li><a href="#">Microsoft Viva</a></li>
+                <li><a href="#">OData</a></li>
+                <li><a href="#">Power Apps</a></li>
+                <li><a href="#">Power Automate</a></li>
+                <li><a href="#">Power BI</a></li>
+                <li><a href="/docs/power-platform">Power Platform</a></li>
+                <li><a href="#">PowerShell</a></li>
+                <li><a href="#">Semantic Kernel</a></li>
+                <li><a href="#">SharePoint</a></li>
+                <li><a href="/docs/sql-server">SQL Server</a></li>
+                <li><a href="/docs/visual-studio">Visual Studio</a></li>
+                <li><a href="/docs/windows">Windows</a></li>
+                <li><a href="#">Windows Server</a></li>
+            </ul>
+        </div>
+
+        <h2 class="docs-section-heading" style="margin-top: 48px;">Recommended resources</h2>
+        <div class="resource-cards">
+            <a href="#" class="resource-card">
+                <h3>Startups</h3>
+                <p>Get your businesses up and running with the Microsoft Cloud, growing your startup while ensuring security and compliance.</p>
+            </a>
+            <a href="#" class="resource-card">
+                <h3>Student Hub</h3>
+                <p>Learn technical skills to prepare you for your future. Find training, virtual events, and opportunities to connect with the developer community.</p>
+            </a>
+            <a href="#" class="resource-card">
+                <h3>Educator Center</h3>
+                <p>Dive deep into learning with interactive lessons, earn professional development hours, and acquire certifications.</p>
+            </a>
+            <a href="#" class="resource-card">
+                <h3>Microsoft Learn Blog</h3>
+                <p>Get the latest updates, articles, and news for learning content and events from the Microsoft Learn community.</p>
+            </a>
+            <a href="#" class="resource-card">
+                <h3>Virtual Training Days</h3>
+                <p>Take advantage of free Virtual Training Days, where participants of any skill level can build technical skills.</p>
+            </a>
+            <a href="#" class="resource-card">
+                <h3>Microsoft Reactor</h3>
+                <p>Whether you're building your career or the next great idea, Microsoft Reactor connects you with developers and startups.</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

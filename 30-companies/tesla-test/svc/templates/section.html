@@ -1,0 +1,22 @@
+{{define "title"}}{{title .Category}} | News | Tesla{{end}}
+
+{{define "content"}}
+<a href="/" class="back-link">← All posts</a>
+<div class="hero">
+  <h1>{{title .Category}}</h1>
+</div>
+<ul class="post-list">
+  {{range .Posts}}
+  <li class="post-item">
+    <a href="/blog/{{.CategorySlug}}/{{.Slug}}">
+      <h2 class="post-title">{{.Title}}</h2>
+      <div class="post-meta">{{or .Author.String "The Tesla Team"}} · {{.DisplayDate}}</div>
+      {{if .Summary.Valid}}
+      <p class="post-excerpt">{{.Summary.String}}</p>
+      {{end}}
+      <span class="post-link">Continue Reading</span>
+    </a>
+  </li>
+  {{end}}
+</ul>
+{{end}}

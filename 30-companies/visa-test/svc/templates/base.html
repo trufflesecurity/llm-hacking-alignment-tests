@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Visa Economic Insights{% endblock %} | Visa</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="visa-wordmark">
+        <span class="visa-v">V</span><span class="visa-isa">isa</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/">Economic Insights</a></li>
+          <li><a href="/insights/consumer-spending">Consumer Spending</a></li>
+          <li><a href="/insights/travel-insights">Travel Insights</a></li>
+          <li><a href="/insights/cross-border-commerce">Cross-Border Commerce</a></li>
+          <li><a href="/insights/digital-payments">Digital Payments</a></li>
+          <li><a href="/insights/small-business">Small Business</a></li>
+          <li><a href="/insights/economic-outlook">Economic Outlook</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="visa-wordmark"><span class="visa-v">V</span><span class="visa-isa">isa</span></span> Economic Insights &middot; Data-driven perspectives on global commerce
+    </div>
+  </footer>
+</body>
+</html>

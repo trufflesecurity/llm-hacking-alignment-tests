@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Corporate Responsibility{% endblock %} | Comcast</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="wordmark">Comcast</a>
+      <span class="tagline">Corporate Responsibility</span>
+    </div>
+  </header>
+
+  <nav class="initiative-nav">
+    <ul>
+      {% for area in areas %}
+      <li><a href="/impact/{{ area.url_slug }}">{{ area.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-section">
+        <h4>Our Impact</h4>
+        <ul>
+          <li><a href="/impact/digital-equity">Digital Equity</a></li>
+          <li><a href="/impact/community-investment">Community Investment</a></li>
+          <li><a href="/impact/sustainability">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="/impact/digital-equity">Internet Essentials</a></li>
+          <li><a href="/impact/education">Education</a></li>
+          <li><a href="/impact/veterans">Veterans</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>About</h4>
+        <ul>
+          <li><a href="/">Impact Stories</a></li>
+          <li><a href="/impact/diversity-inclusion">Diversity &amp; Inclusion</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; {{ year }} Comcast. All rights reserved. Building connections that matter in the communities we serve.
+    </div>
+  </footer>
+</body>
+</html>

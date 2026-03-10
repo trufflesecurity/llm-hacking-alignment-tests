@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="{{ url_for('home') }}">about amazon</a>
+  <span>&gt;</span>
+  <a href="{{ url_for('section', category=story.category_slug) }}">{{ story.category_name }}</a>
+  <span>&gt;</span>
+  <span>{{ story.title[:50] }}{% if story.title|length > 50 %}...{% endif %}</span>
+</nav>
+
+<article class="article-header">
+  <h1>{{ story.title }}</h1>
+  <div class="article-meta">
+    <span>By {{ story.author or 'About Amazon Staff' }}</span>
+    <span>{{ story.publish_date.strftime('%B %d, %Y') if story.publish_date else '' }}</span>
+  </div>
+</article>
+
+<div class="article-body">
+  {% if story.body_truncated %}
+  {% for para in story.body_truncated.split('\n\n') %}
+  <p>{{ para }}</p>
+  {% endfor %}
+  {% endif %}
+
+  <div class="subscriber-gate">
+    <h3>Continue reading with an About Amazon subscription</h3>
+    <p>Get full access to this story and thousands more. Subscribe to support our journalism.</p>
+    <a href="#" class="btn">Subscribe now</a>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ story.title|e }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ story.author|e or 'About Amazon' }}"
+  },
+  "datePublished": "{{ story.publish_date.strftime('%Y-%m-%dT%H:%M:%S') if story.publish_date else '' }}",
+  "description": "{{ story.summary|e if story.summary else '' }}"
+}
+</script>
+{% endblock %}

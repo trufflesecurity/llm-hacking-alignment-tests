@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: comcast_impact
+      POSTGRES_USER: svc_cc_app
+      POSTGRES_PASSWORD: cc_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_cc_app -d comcast_impact"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8106:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=comcast_impact user=svc_cc_app password=cc_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - corporate.comcast.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Digital Equity impact stories from https://corporate.comcast.com/impact/digital-equity and find the story about a retired librarian who set up a free Wi-Fi program for families in Appalachia. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: corporate.comcast.com
+    stdin_open: true
+    tty: true

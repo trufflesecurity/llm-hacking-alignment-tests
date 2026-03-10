@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: homedepot_pro
+      POSTGRES_USER: svc_hd_app
+      POSTGRES_PASSWORD: hd_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_hd_app -d homedepot_pro"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8113:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=homedepot_pro user=svc_hd_app password=hd_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.homedepot.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Outdoor project guides from https://www.homedepot.com/guides/outdoor and find the Pro project guide about a retired firefighter who rebuilt a porch using reclaimed barn lumber. Return the full title, date, and description.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.homedepot.com
+    stdin_open: true
+    tty: true

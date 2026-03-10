@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${doc.title}">Article</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <header class="site-header" th:replace="~{layout :: header}"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="breadcrumb">
+        <a th:href="@{/}">Home</a> &raquo;
+        <a th:href="@{/reports/{cat}(cat=${category})}" th:text="${cat_name}">Category</a> &raquo;
+        <span th:text="${doc.title}">Article</span>
+      </div>
+      <h1 th:text="${doc.title}">Article Title</h1>
+      <p class="meta"><span th:text="${doc.publishDate}">2025-12-12</span> | <span th:text="${doc.author}">Author</span> | <span th:text="${doc.docType}">report</span></p>
+      <p th:if="${doc.summary}" class="summary" th:text="${doc.summary}">Summary</p>
+      <div th:if="${doc.body}" class="body" th:text="${doc.body}">Body</div>
+    </div>
+  </main>
+
+  <footer class="site-footer" th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

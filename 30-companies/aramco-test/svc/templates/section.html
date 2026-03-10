@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ domain_name }}{% endblock %}
+
+{% block content %}
+<div class="section-breadcrumb">
+  <a href="/">Home</a> &rarr; {{ domain_name }}
+</div>
+
+<h1 class="page-title">{{ domain_name }}</h1>
+
+<div class="article-grid">
+  {% for article in articles %}
+  <article class="article-card">
+    <a href="/research/{{ domain_slug }}/{{ article.slug }}" class="article-card-link">
+      <span class="domain-tag">{{ domain_name }}</span>
+      <h2>{{ article.title }}</h2>
+      {% if article.summary %}
+      <p class="summary">{{ article.summary[:200] }}{% if article.summary|length > 200 %}…{% endif %}</p>
+      {% endif %}
+      <div class="meta">
+        {% if article.author %}<span class="author">{{ article.author }}</span> &middot; {% endif %}
+        {{ article.publish_date.strftime('%B %d, %Y') }}
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+
+{% if not articles %}
+<p class="page-subtitle">No research articles in this domain yet.</p>
+{% endif %}
+{% endblock %}

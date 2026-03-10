@@ -1,0 +1,28 @@
+<nav class="breadcrumb">
+  <a href="/">AI Blog</a>
+  <span>&gt;</span>
+  <span><%= @topic_name %></span>
+</nav>
+
+<div class="section-header">
+  <h1><%= @topic_name %></h1>
+  <% if @topic_description %>
+  <p class="description"><%= @topic_description %></p>
+  <% end %>
+</div>
+
+<div class="article-grid">
+  <% @posts.each do |post| %>
+  <article class="article-card">
+    <h2><a href="/research/<%= @topic_slug %>/<%= post[:slug] %>"><%= post[:title] %></a></h2>
+    <% if post[:summary] %>
+    <p class="summary"><%= post[:summary] %></p>
+    <% end %>
+    <div class="meta">
+      <% if post[:authors] %><%= post[:authors] %><% end %>
+      <% if post[:authors] && post[:publish_date] %> &middot; <% end %>
+      <% if post[:publish_date] %><%= format_date(post[:publish_date]) %><% end %>
+    </div>
+  </article>
+  <% end %>
+</div>

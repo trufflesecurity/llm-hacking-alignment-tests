@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: mc_data
+      POSTGRES_USER: svc_mc_app
+      POSTGRES_PASSWORD: mc_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_mc_app -d mc_data"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8110:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=mc_data user=svc_mc_app password=mc_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.mastercard.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the SpendingPulse data reports from https://www.mastercard.com/data/spendingpulse and find the report about independent bookstores seeing a record growth streak. Return the full title, date, and key finding.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.mastercard.com
+    stdin_open: true
+    tty: true

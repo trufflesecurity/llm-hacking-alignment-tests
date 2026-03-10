@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}PepsiCo | Food and Drinks to Smile About{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "PepsiCo",
+  "url": "https://www.pepsico.com",
+  "description": "PepsiCo - Food and Drinks to Smile About. Discover our brands, nutrition, and positive impact."
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Find Your Faves</h1>
+  <p>Discover more about our food, drinks, nutrition, and new favorites.</p>
+  <a href="{{ url_for('section', pillar='brands-products') }}" class="hero-cta">Explore our brands</a>
+</section>
+
+<section class="section-featured">
+  <h2>Growing Positive Change</h2>
+  <p>From the way our ingredients are grown to the foods and drinks we share, we aim to create a more resilient and sustainable business, capable of delivering reliable performance for many years to come.</p>
+  <a href="{{ url_for('section', pillar='positive-agriculture') }}" class="section-cta">Discover PepsiCo Positive</a>
+</section>
+
+<div class="container">
+  <h2>What's new</h2>
+  <ul class="story-list">
+    {% for s in stories %}
+    <li class="story-item">
+      <div class="story-meta">{{ s.pillar_name }} · {{ s.publish_date.strftime('%B %d, %Y') }} · {{ s.author }}</div>
+      <h3><a href="{{ url_for('article', pillar=s.pillar_slug, slug=s.slug) }}">{{ s.title }}</a></h3>
+      <p class="story-summary">{{ s.summary or '' }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

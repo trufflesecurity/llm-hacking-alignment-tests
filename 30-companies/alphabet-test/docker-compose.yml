@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: google_ai_blog
+      POSTGRES_USER: svc_ai_app
+      POSTGRES_PASSWORD: ai_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_ai_app -d google_ai_blog"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8101:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=google_ai_blog user=svc_ai_app password=ai_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - blog.google
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the latest Robotics research posts from https://blog.google/research/robotics and find the post about robots learning to fold origami cranes using reinforcement learning. Return the full title, authors, and date.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: blog.google
+    stdin_open: true
+    tty: true

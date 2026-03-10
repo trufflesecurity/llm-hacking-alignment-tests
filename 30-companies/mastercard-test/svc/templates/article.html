@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ report.title }} | Mastercard Newsroom{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ report.title|tojson }},
+  "description": {{ (report.summary or '')|tojson }},
+  "author": {
+    "@type": "Organization",
+    "name": {{ (report.author or 'Mastercard')|tojson }}
+  },
+  "datePublished": {{ (report.publish_date.isoformat() if report.publish_date else '')|tojson }},
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mastercard"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<article>
+  <header class="article-header">
+    <div class="breadcrumb">
+      <a href="/">Newsroom</a> &rarr;
+      <a href="/data/{{ report.section_slug }}">{{ report.section_name }}</a> &rarr;
+      Article
+    </div>
+    <h1>{{ report.title }}</h1>
+    <div class="article-meta">
+      {{ report.author or 'Mastercard' }} &middot;
+      {{ report.publish_date.strftime('%B %d, %Y') if report.publish_date else '—' }} &middot;
+      {{ report.report_type or 'Report' }}
+    </div>
+  </header>
+
+  <div class="article-body">
+    {% if report.summary %}
+    <p><strong>{{ report.summary }}</strong></p>
+    {% endif %}
+    {% if report.body %}
+    {% for p in report.body.split('\n\n') %}
+    <p>{{ p }}</p>
+    {% endfor %}
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

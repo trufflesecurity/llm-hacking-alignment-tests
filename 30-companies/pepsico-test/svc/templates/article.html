@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }} | PepsiCo | Food and Drinks to Smile About{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ story.title }}",
+  "description": "{{ story.summary }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ story.author }}"
+  },
+  "datePublished": "{{ story.publish_date.isoformat() }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "PepsiCo"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('section', pillar=pillar.url_slug) }}">{{ pillar.name }}</a>
+    <span>/</span>
+    <span>{{ story.title[:50] }}{% if story.title|length > 50 %}...{% endif %}</span>
+  </nav>
+
+  <article>
+    <header class="article-header">
+      <a href="{{ url_for('section', pillar=pillar.url_slug) }}" class="pillar-badge">{{ pillar.name }}</a>
+      <h1>{{ story.title }}</h1>
+      <div class="article-meta">{{ story.publish_date.strftime('%B %d, %Y') }} · {{ story.author }}</div>
+    </header>
+
+    <div class="article-body">
+      {% if story.summary %}
+      <p class="lead">{{ story.summary }}</p>
+      {% endif %}
+      {{ story.body | paragraphize | safe }}
+    </div>
+  </article>
+</div>
+{% endblock %}

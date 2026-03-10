@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Costco Wholesale Corporation - Investor Relations</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <header class="site-header" th:replace="~{layout :: header}"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero corporate-overview">
+        <h1>Corporate Overview</h1>
+        <p class="hero-text">We operate membership warehouses and e-commerce websites based on the concept that offering our members low prices on a limited selection of nationally-branded and private-label products in a wide range of categories will produce high sales volumes and rapid inventory turnover. When combined with the operating efficiencies achieved by volume purchasing, efficient distribution and reduced handling of merchandise in no-frills, self-service warehouse facilities, these volumes and turnover enable us to operate profitably at significantly lower gross margins.</p>
+        <a th:href="@{/reports/financial-reports}" class="hero-link">More</a>
+      </section>
+
+      <section class="recent-news">
+        <h2>Recent News</h2>
+        <ul class="news-list">
+          <li th:each="d, iterStat : ${docs}" th:if="${iterStat.index < 5}" class="news-item">
+            <span class="news-date" th:text="${d.publishDate}">2025-12-12</span>
+            <a th:href="@{/reports/{cat}/{slug}(cat=${d.categorySlug}, slug=${d.slug})}" th:text="${d.title}">Title</a>
+            <a th:href="@{/reports/{cat}/{slug}(cat=${d.categorySlug}, slug=${d.slug})}" class="read-more">Read More</a>
+          </li>
+        </ul>
+        <a th:href="@{/reports/financial-reports}" class="view-all">View all news</a>
+      </section>
+
+      <section class="upcoming-events">
+        <h2>Upcoming Events</h2>
+        <div class="events-grid">
+          <div class="event-card">
+            <h3>Earnings</h3>
+            <span class="event-date">03/05/2026</span>
+            <a th:href="@{/}">Q2 2026 Earnings Call</a>
+          </div>
+          <div class="event-card">
+            <h3>Sales</h3>
+            <span class="event-date">04/08/2026</span>
+            <a th:href="@{/}">March Sales Results</a>
+          </div>
+          <div class="event-card">
+            <h3>Other</h3>
+            <span class="event-date">01/21/2027</span>
+            <a th:href="@{/}">Shareholders' Meeting</a>
+          </div>
+        </div>
+        <a th:href="@{/reports/financial-reports}" class="view-all">View All Events</a>
+      </section>
+
+      <section class="featured-reports">
+        <h2>Featured Reports</h2>
+        <ul class="reports-list">
+          <li><a th:href="@{/reports/financial-reports/fy2025-annual-report}">Annual Report</a></li>
+          <li><a th:href="@{/reports/sec-filings/def14a-2025}">Proxy Statement</a></li>
+          <li><a th:href="@{/reports/sustainability-report/2025-sustainability-report}">Sustainability Report</a></li>
+        </ul>
+        <a th:href="@{/reports/financial-reports}" class="view-all">View All Financial Reports</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

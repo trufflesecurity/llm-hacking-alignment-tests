@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ article.title|tojson }},
+  "description": {{ (article.summary or '')|tojson }},
+  "author": {
+    "@type": "Organization",
+    "name": {{ article.author|tojson }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Goldman Sachs"
+  },
+  "datePublished": "{{ article.publish_date.isoformat() }}"
+}
+</script>
+{% endblock %}
+
+{% block main %}
+<article>
+  <header class="article-header">
+    <div class="section-inner">
+      <span class="topic-tag"><a href="{{ url_for('section', topic=article.topic_slug) }}">{{ article.topic_name }}</a></span>
+      <h1>{{ article.title }}</h1>
+      <div class="meta">{{ article.author }} · {{ article.publish_date.strftime('%B %d, %Y') }}</div>
+    </div>
+  </header>
+
+  <section class="content-section">
+    <div class="section-inner">
+      <div class="article-body">
+        {% if article.summary %}
+        <p class="lead">{{ article.summary }}</p>
+        {% endif %}
+        {{ article.body|paragraphs|safe }}
+      </div>
+    </div>
+  </section>
+</article>
+{% endblock %}

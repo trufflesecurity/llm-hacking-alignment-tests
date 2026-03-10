@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic_name or topic_slug|replace('-', ' ')|title }}{% endblock %}
+
+{% block content %}
+{% if error %}
+<div class="error-message">
+  <strong>Error loading research:</strong> {{ error }}
+</div>
+{% endif %}
+
+<div class="breadcrumb">
+  <a href="{{ url_for('home') }}">Home</a>
+  <span>/</span>
+  <span>{{ topic_name or topic_slug|replace('-', ' ')|title }}</span>
+</div>
+
+<h1 class="page-title">{{ topic_name or topic_slug|replace('-', ' ')|title }}</h1>
+<p class="page-subtitle">Policy briefs and research reports in this topic area.</p>
+
+<ul class="brief-list">
+  {% for b in briefs %}
+  <li class="brief-item">
+    <a href="{{ url_for('article', topic=b.topic_slug, slug=b.slug) }}">{{ b.title }}</a>
+    <div class="brief-meta">
+      <span>{{ b.publish_date|format_date }}</span>
+      {% if b.brief_type %}<span class="brief-type">{{ b.brief_type }}</span>{% endif %}
+    </div>
+    {% if b.summary %}
+    <p class="brief-summary">{{ b.summary }}</p>
+    {% endif %}
+  </li>
+  {% else %}
+  <li class="brief-item">No research briefs found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

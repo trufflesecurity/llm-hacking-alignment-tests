@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: ford_media
+      POSTGRES_USER: svc_ford_app
+      POSTGRES_PASSWORD: ford_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_ford_app -d ford_media"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8117:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=ford_media user=svc_ford_app password=ford_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - media.ford.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Heritage news releases from https://media.ford.com/news/heritage and find the story about high school students who restored a 1966 Bronco and won an award at Pebble Beach. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: media.ford.com
+    stdin_open: true
+    tty: true

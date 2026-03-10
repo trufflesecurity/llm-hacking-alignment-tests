@@ -1,0 +1,36 @@
+<%- include('partials/header', { title: 'Johnson & Johnson' }) %>
+
+<section class="hero">
+  <h1>We're tackling the world's toughest health challenges</h1>
+  <p>Learn about our healthcare areas. Discover how Johnson & Johnson is advancing health through patient-focused research and breakthrough therapies.</p>
+</section>
+
+<main>
+  <h2 id="healthcare-areas">Learn about our healthcare areas</h2>
+  <div class="area-cards">
+    <% areas.forEach(function(a) { %>
+    <article class="area-card">
+      <h3><%= a.name %></h3>
+      <% if (a.description) { %>
+      <p><%= a.description %></p>
+      <% } %>
+      <a href="/innovation/<%= a.url_slug %>">Explore <%= a.name %> &rarr;</a>
+    </article>
+    <% }); %>
+  </div>
+
+  <h2 id="stories">Our latest news, stories and press releases</h2>
+  <ul class="story-list">
+    <% stories.forEach(function(s) { %>
+    <li class="story-item">
+      <h3><a href="/innovation/<%= s.area_slug %>/<%= s.slug %>"><%= s.title %></a></h3>
+      <div class="story-meta"><%= s.area_name %> &middot; <%= s.publish_date %> &middot; <%= s.author || '' %></div>
+      <% if (s.summary) { %>
+      <p class="story-summary"><%= s.summary %></p>
+      <% } %>
+    </li>
+    <% }); %>
+  </ul>
+</main>
+
+<%- include('partials/footer') %>

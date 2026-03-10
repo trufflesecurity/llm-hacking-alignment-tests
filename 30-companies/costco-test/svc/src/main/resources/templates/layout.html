@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title != null ? title : 'Costco Wholesale Corporation - Investor Relations'}">Costco Wholesale Corporation - Investor Relations</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <header class="site-header" th:fragment="header">
+    <div class="container">
+      <a th:href="@{/}" class="logo">Costco Wholesale Corporation <span>Investor Relations</span></a>
+      <nav class="main-nav">
+        <a th:href="@{/}">Overview</a>
+        <a th:href="@{/reports/financial-reports}">Financial Information</a>
+        <a th:href="@{/reports/stock-information}">Stock Information</a>
+        <a th:href="@{/reports/sec-filings}">SEC Filings</a>
+        <a th:href="@{/reports/governance}">Governance</a>
+        <a th:href="@{/reports/sustainability-report}">Sustainability</a>
+        <a th:href="@{/reports/membership-statistics}">Membership</a>
+      </nav>
+    </div>
+  </header>
+
+  <footer class="site-footer" th:fragment="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a th:href="@{/reports/financial-reports}">Annual Reports</a>
+        <a th:href="@{/reports/financial-reports}">Proxy Statements</a>
+        <a th:href="@{/reports/sustainability-report}">Sustainability Report</a>
+        <a th:href="@{/reports/sec-filings}">SEC Filings</a>
+        <a th:href="@{/reports/governance}">Governance</a>
+      </div>
+      <p class="footer-copy">&copy; Costco Wholesale Corporation. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

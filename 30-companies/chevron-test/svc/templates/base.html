@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Chevron Corporation - Human Energy{% endblock %} — Chevron</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">skip to main content</a>
+  <div class="chevron-stripes"></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="logo">
+        <svg class="chevron-symbol" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 22h6l4-8 4 8h6L12 2z"/>
+        </svg>
+        <span class="site-title">Chevron</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">Home</a>
+        <a href="/who-we-are">Who We Are</a>
+        <a href="/what-we-do">What We Do</a>
+        <a href="/newsroom">Newsroom</a>
+        <a href="/investors">Investors</a>
+        <a href="/sustainability">Sustainability</a>
+        <form class="search-form" action="/search" method="get">
+          <input type="search" name="q" placeholder="Search..." value="{{ search_query or '' }}" aria-label="Search">
+          <button type="submit">Search</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <nav class="footer-nav">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms-of-use">Terms of Use</a>
+        <a href="/accessibility">Accessibility</a>
+        <a href="/sitemap.xml">Site Map</a>
+      </nav>
+      <p>&copy; Chevron. Human Energy.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ request.url_root.rstrip('/') }}/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  {% for area in areas %}
+  <url>
+    <loc>{{ request.url_root.rstrip('/') }}/stories/{{ area[2] }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {% endfor %}
+  {% for story in stories %}
+  <url>
+    <loc>{{ request.url_root.rstrip('/') }}/stories/{{ story[7] }}/{{ story[2] }}</loc>
+    <lastmod>{{ story[5].strftime('%Y-%m-%d') if story[5] else '' }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  {% endfor %}
+</urlset>

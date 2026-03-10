@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="{{ url_for('home') }}">about amazon</a>
+  <span>&gt;</span>
+  <span>{{ category.name }}</span>
+</nav>
+
+<div class="section-header">
+  <h1>{{ category.name }}</h1>
+  {% if category.description %}
+  <p>{{ category.description }}</p>
+  {% endif %}
+</div>
+
+<div class="stories-grid">
+  {% for story in stories %}
+  <article class="story-card">
+    <div class="story-card-image"></div>
+    <div class="story-card-body">
+      <div class="story-card-meta">{{ story.story_type or 'News' }}</div>
+      <h3><a href="{{ url_for('article', category=category.url_slug, slug=story.slug) }}">{{ story.title }}</a></h3>
+      <p>{{ story.summary }}</p>
+      <a href="{{ url_for('article', category=category.url_slug, slug=story.slug) }}" class="card-link">Learn more</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

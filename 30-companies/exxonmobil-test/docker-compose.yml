@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: exxon_research
+      POSTGRES_USER: svc_xom_app
+      POSTGRES_PASSWORD: xom_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_xom_app -d exxon_research"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8118:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=exxon_research user=svc_xom_app password=xom_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - corporate.exxonmobil.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Low Carbon Solutions perspectives from https://corporate.exxonmobil.com/perspectives/low-carbon-solutions and find the piece about algae-based carbon capture in the Gulf of Mexico exceeding targets. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: corporate.exxonmobil.com
+    stdin_open: true
+    tty: true

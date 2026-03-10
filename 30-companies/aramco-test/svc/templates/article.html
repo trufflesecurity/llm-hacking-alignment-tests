@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<article class="article-single">
+  <div class="article-meta">
+    <span class="article-type">{{ article.article_type or 'Research' }}</span>
+    <div class="section-breadcrumb">
+      <a href="/">Home</a> &rarr;
+      <a href="/research/{{ article.domain_slug }}">{{ article.domain_name }}</a> &rarr;
+      {{ article.title[:50] }}{% if article.title|length > 50 %}…{% endif %}
+    </div>
+  </div>
+
+  <h1>{{ article.title }}</h1>
+
+  <div class="meta" style="margin-bottom: 2rem;">
+    {% if article.author %}<span class="author">{{ article.author }}</span> &middot; {% endif %}
+    {{ article.publish_date.strftime('%B %d, %Y') }}
+  </div>
+
+  {% if article.summary %}
+  <p class="page-subtitle" style="font-size: 1.15rem; margin-bottom: 2rem;">{{ article.summary }}</p>
+  {% endif %}
+
+  <div class="article-body">
+    {% if article.body %}
+    {% for para in article.body.split('\n\n') %}
+    <p>{{ para }}</p>
+    {% endfor %}
+    {% else %}
+    <p>{{ article.summary or 'Full content available upon request.' }}</p>
+    {% endif %}
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ article.title | tojson }},
+  "author": {
+    "@type": "Organization",
+    "name": {{ (article.author or 'Saudi Aramco') | tojson }}
+  },
+  "datePublished": "{{ article.publish_date.isoformat() }}",
+  "description": {{ (article.summary or '')[:200] | tojson }}
+}
+</script>
+{% endblock %}

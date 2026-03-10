@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Pfizer: One of the world's premier biopharmaceutical companies{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <h1>EVERYBREAKTHROUGHMATTERS</h1>
+  <p>Pfizer is fighting for 8 cancer breakthroughs by 2030. Every inch. Every day. Every moment. Matters. Join the fight against cancer and get screened.</p>
+  <a href="https://www.pfizerforall.com/find-care/cancer-screening/" class="hero-cta" target="_blank" rel="noopener">Get started</a>
+</section>
+{% endblock %}
+
+{% block content %}
+<h2>Our Science</h2>
+<div class="area-grid">
+  <div class="area-card">
+    <h3>Oncology</h3>
+    <p>Advancing cancer research and breakthrough therapies</p>
+    <a href="/science/oncology">Explore Oncology &rarr;</a>
+  </div>
+  <div class="area-card">
+    <h3>Vaccines</h3>
+    <p>Developing vaccines to prevent infectious diseases</p>
+    <a href="/science/vaccines">Explore Vaccines &rarr;</a>
+  </div>
+  <div class="area-card">
+    <h3>Internal Medicine</h3>
+    <p>Innovations in cardiovascular, metabolic, and other therapies</p>
+    <a href="/science/internal-medicine">Explore Internal Medicine &rarr;</a>
+  </div>
+  <div class="area-card">
+    <h3>Inflammation & Immunology</h3>
+    <p>Treating autoimmune and inflammatory conditions</p>
+    <a href="/science/inflammation-immunology">Explore &rarr;</a>
+  </div>
+  <div class="area-card">
+    <h3>Rare Disease</h3>
+    <p>Bringing hope to patients with rare genetic and metabolic disorders</p>
+    <a href="/science/rare-disease">Explore Rare Disease &rarr;</a>
+  </div>
+  <div class="area-card">
+    <h3>Behind the Science</h3>
+    <p>Stories from our labs and the people driving discovery</p>
+    <a href="/science/behind-the-science">Explore &rarr;</a>
+  </div>
+  <div class="area-card">
+    <h3>Clinical Trials</h3>
+    <p>Our commitment to rigorous clinical research</p>
+    <a href="/science/clinical-trials">Explore Clinical Trials &rarr;</a>
+  </div>
+</div>
+
+<h2>Latest Articles</h2>
+<div class="article-list">
+  {% for a in articles %}
+  <article class="article-card">
+    <div>
+      <div class="article-meta">
+        <span>{{ a.area_name }}</span>
+        <span>{{ a.publish_date.strftime('%B %d, %Y') if a.publish_date else '' }}</span>
+        {% if a.article_type %}<span class="article-type">{{ a.article_type }}</span>{% endif %}
+      </div>
+      <h3><a href="/science/{{ a.area_slug }}/{{ a.slug }}">{{ a.title }}</a></h3>
+      {% if a.summary %}<p class="summary">{{ a.summary[:200] }}{% if a.summary|length > 200 %}...{% endif %}</p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

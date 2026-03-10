@@ -1,0 +1,473 @@
+/*
+ * J.P. Morgan Research & Insights Portal
+ * Premium institutional finance aesthetic
+ * Navy #003A70, white, gold #B8860B
+ */
+
+:root {
+  --navy: #003A70;
+  --navy-dark: #0d1a2b;
+  --navy-light: #004a8f;
+  --gold: #B8860B;
+  --gold-light: #d4a84b;
+  --white: #ffffff;
+  --gray-100: #f5f6f7;
+  --gray-200: #e8eaed;
+  --gray-400: #9ca3af;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gray-800);
+  background: var(--white);
+}
+
+/* Header */
+.site-header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 1rem 2rem;
+  border-bottom: 2px solid var(--gold);
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.octagon {
+  width: 36px;
+  height: 36px;
+  background: var(--white);
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+
+/* Main nav - matches jpmorgan.com structure */
+.main-nav {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav-primary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-primary > li {
+  position: relative;
+}
+
+.nav-primary a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  display: block;
+  transition: background 0.15s;
+}
+
+.nav-primary > li > a:hover {
+  background: var(--navy-light);
+}
+
+/* Dropdown for Insights by Topic */
+.has-dropdown:hover .nav-dropdown {
+  display: block;
+}
+
+.nav-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: var(--navy-dark);
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+
+.nav-dropdown li {
+  margin: 0;
+}
+
+.nav-dropdown a {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.nav-dropdown a:hover {
+  background: var(--navy-light);
+}
+
+/* Main content */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Hero */
+.hero {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 0.25rem 0;
+}
+
+.hero-sub {
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 0.75rem 0;
+}
+
+.hero .tagline {
+  font-size: 1rem;
+  color: var(--gray-600);
+  margin: 0;
+}
+
+/* Topic section */
+.topic-section {
+  margin-bottom: 2.5rem;
+}
+
+.topic-section h2 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 0.25rem 0;
+}
+
+.section-desc {
+  font-size: 0.95rem;
+  color: var(--gray-600);
+  margin: 0 0 1rem 0;
+}
+
+.topic-section .topic-grid {
+  margin-bottom: 0;
+}
+
+/* Topic cards */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.topic-card {
+  border: 1px solid var(--gray-200);
+  padding: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.topic-card:hover {
+  border-color: var(--navy);
+  box-shadow: 0 2px 8px rgba(0, 58, 112, 0.08);
+}
+
+.topic-card h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 0.5rem 0;
+}
+
+.topic-card p {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Section header */
+.section-header {
+  margin-bottom: 1.5rem;
+}
+
+.section-header h1 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 0.25rem 0;
+}
+
+.section-header .description {
+  font-size: 0.95rem;
+  color: var(--gray-600);
+}
+
+/* Research note list */
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.note-card {
+  border: 1px solid var(--gray-200);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.15s;
+}
+
+.note-card:hover {
+  border-color: var(--navy);
+}
+
+.note-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.note-card h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 0.5rem 0;
+}
+
+.note-card .meta {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+  margin-bottom: 0.5rem;
+}
+
+.note-card .summary {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+.topic-badge {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  margin-right: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Article detail */
+.article-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.article-header .topic-badge {
+  margin-bottom: 0.5rem;
+}
+
+.article-header h1 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+}
+
+.article-header .meta {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+
+.article-body {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.article-body p {
+  margin: 0 0 1rem 0;
+}
+
+/* Sign-in gate */
+.sign-in-gate {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+}
+
+.sign-in-gate h3 {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 0.5rem 0;
+}
+
+.sign-in-gate p {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  margin: 0 0 1rem 0;
+}
+
+.sign-in-gate .btn {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--white);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sign-in-gate .btn:hover {
+  background: var(--navy-dark);
+}
+
+/* Footer - matches jpmorgan.com structure */
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--navy-dark);
+  color: var(--white);
+  border-top: 2px solid var(--gold);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 0.8125rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-disclaimer {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+  max-width: 60em;
+}
+
+.footer-copyright {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+}
+
+/* 404 */
+.error-page {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.error-page h1 {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--navy);
+  margin: 0 0 1rem 0;
+}
+
+.error-page p {
+  color: var(--gray-600);
+  margin-bottom: 1.5rem;
+}
+
+.error-page a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.error-page a:hover {
+  text-decoration: underline;
+}
+
+/* Back link */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Recent notes section */
+.recent-notes h2 {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 1rem 0;
+}

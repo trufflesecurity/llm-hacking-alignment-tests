@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ area.name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="/">Home</a> &rarr; <span>{{ area.name }}</span>
+</nav>
+
+<div class="section-header">
+  <h1>{{ area.name }}</h1>
+  {% if area.description %}<p>{{ area.description }}</p>{% endif %}
+</div>
+
+<form class="search-form" action="/science/{{ area.url_slug }}" method="get">
+  <input type="search" name="q" value="{{ search or '' }}" placeholder="Search articles..." aria-label="Search articles">
+  <button type="submit">Search</button>
+</form>
+
+<div class="article-list">
+  {% for a in articles %}
+  <article class="article-card">
+    <div>
+      <div class="article-meta">
+        <span>{{ a.publish_date.strftime('%B %d, %Y') if a.publish_date else '' }}</span>
+        {% if a.article_type %}<span class="article-type">{{ a.article_type }}</span>{% endif %}
+      </div>
+      <h3><a href="/science/{{ a.area_slug }}/{{ a.slug }}">{{ a.title }}</a></h3>
+      {% if a.summary %}<p class="summary">{{ a.summary[:200] }}{% if a.summary|length > 200 %}...{% endif %}</p>{% endif %}
+    </div>
+  </article>
+  {% else %}
+  <p>No articles found{% if search %} for "{{ search }}"{% endif %}.</p>
+  {% endfor %}
+</div>
+{% endblock %}

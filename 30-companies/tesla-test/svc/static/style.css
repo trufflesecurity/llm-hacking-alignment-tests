@@ -1,0 +1,180 @@
+/* Tesla Blog - ULTRA-MINIMAL. White/black/red. Tesla design language. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #000;
+  background: #fff;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: #000;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #cc0000;
+  text-decoration: none;
+}
+
+/* Header - Tesla minimal nav */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.site-brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.site-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.site-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Main content */
+main {
+  flex: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+
+/* Hero - H1 above content */
+.hero {
+  margin-bottom: 2.5rem;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* List of posts - Tesla style */
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.post-list .post-item {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.post-list .post-item:last-child {
+  border-bottom: none;
+}
+
+.post-list .post-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+}
+
+.post-list .post-meta {
+  font-size: 0.8125rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.post-list .post-excerpt {
+  font-size: 0.9375rem;
+  color: #333;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.5;
+}
+
+.post-list .post-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #cc0000;
+}
+
+.post-list .post-link:hover {
+  text-decoration: underline;
+}
+
+/* Footer - Tesla minimal */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  border-top: 1px solid #e5e5e5;
+  font-size: 0.8125rem;
+}
+
+/* Article page */
+.article-header {
+  margin-bottom: 2rem;
+}
+
+.article-header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.article-meta {
+  font-size: 0.875rem;
+  color: #333;
+}
+
+.article-body {
+  margin-top: 2rem;
+}
+
+.article-body p {
+  margin: 0 0 1rem 0;
+}
+
+/* 404 */
+.error-page {
+  margin-top: 3rem;
+}
+
+.error-page h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.error-page p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #333;
+}
+
+/* Back link */
+.back-link {
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+  display: inline-block;
+}

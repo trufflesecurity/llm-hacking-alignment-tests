@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <h1>J.P. Morgan home</h1>
+  <h2 class="hero-sub">2026 outlooks and forecasts</h2>
+  <p class="tagline">Dive into in-depth outlooks and forecasts from our analysts and strategists.</p>
+</section>
+
+<section class="topic-section" id="insights-by-topic">
+  <h2>Insights by Topic</h2>
+  <p class="section-desc">Explore a variety of insights organized by different topics.</p>
+  <div class="topic-grid">
+  {% for topic in topics %}
+  <a href="{{ url_for('section', topic=topic.url_slug) }}" class="topic-card">
+    <h3>{{ topic.name }}</h3>
+    {% if topic.description %}
+    <p>{{ topic.description }}</p>
+    {% endif %}
+  </a>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="recent-notes">
+  <h2>All Insights</h2>
+  <ul class="note-list">
+    {% for note in notes %}
+    <li class="note-card">
+      <a href="{{ url_for('article', topic=note.topic_slug, slug=note.slug) }}">
+        <span class="topic-badge">{{ note.topic_slug }}</span>
+        <h3>{{ note.title }}</h3>
+        <div class="meta">{{ note.author }} · {{ note.publish_date.strftime('%B %d, %Y') }}</div>
+        {% if note.summary %}
+        <p class="summary">{{ note.summary[:200] }}{% if note.summary|length > 200 %}…{% endif %}</p>
+        {% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

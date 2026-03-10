@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Amazon News: Breaking news about Amazon and latest company updates{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="{{ url_for('home') }}" class="site-logo">About Amazon</a>
+      <nav class="nav-main">
+        <a href="{{ url_for('home') }}">What you need to know about Amazon today</a>
+        <a href="{{ url_for('home') }}#news">News</a>
+        {% for cat in categories %}
+        <a href="{{ url_for('section', category=cat.url_slug) }}">{{ cat.name }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Amazon News</h4>
+          <ul>
+            <li><a href="{{ url_for('home') }}">What you need to know about Amazon today</a></li>
+            <li><a href="{{ url_for('home') }}#news">See all news</a></li>
+            {% for cat in categories[:5] %}
+            <li><a href="{{ url_for('section', category=cat.url_slug) }}">{{ cat.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Who We Are</h4>
+          <ul>
+            <li><a href="{{ url_for('home') }}">About Us</a></li>
+            <li><a href="{{ url_for('section', category='workplace') }}">Working at Amazon</a></li>
+            <li><a href="{{ url_for('section', category='aws') }}">Our Businesses</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Impact</h4>
+          <ul>
+            <li><a href="{{ url_for('section', category='sustainability') }}">Sustainability</a></li>
+            <li><a href="{{ url_for('section', category='community-impact') }}">Community Impact</a></li>
+            <li><a href="{{ url_for('section', category='small-business') }}">Small Business</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; {{ current_year }} Amazon.com, Inc. or its affiliates. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

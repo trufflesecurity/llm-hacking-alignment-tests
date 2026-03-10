@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@ViewData["Title"]</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="wordmark">Dow Jones</a>
+    <nav class="main-nav">
+      <ul class="nav">
+        <li><a href="/">Business News</a></li>
+        <li><a href="/resources/newswires">Investment Data</a></li>
+        <li><a href="/resources/factiva">Corporate Research</a></li>
+        <li><a href="/resources/risk-compliance">Risk Management</a></li>
+        <li><a href="/">Energy Markets</a></li>
+        <li><a href="/">Leadership Offerings</a></li>
+        <li><a href="/">About</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-utility">
+      <a href="#search">Search</a>
+      <a href="#advertising">Advertising</a>
+      <a href="#login">Login</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main class="main">
+    @RenderBody()
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/">About</a>
+        <a href="#events">Events</a>
+        <a href="#careers">Careers</a>
+        <a href="#press">Press</a>
+        <a href="#resources">Resources</a>
+        <a href="#developer">Developer</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-heading">Get in Touch</span>
+        <a href="#support">Support</a>
+        <a href="#sales">Sales</a>
+        <a href="#advertising">Advertising</a>
+        <a href="#sponsorships">Sponsorships</a>
+      </div>
+      <div class="footer-col footer-legal">
+        <a href="#equal-opportunity">Equal Opportunity</a>
+        <a href="#code-of-conduct">Code of Conduct</a>
+        <a href="#security">Security</a>
+        <a href="#supplier-code">Supplier Code of Conduct</a>
+        <a href="#privacy">Privacy Notice</a>
+        <a href="#modern-slavery">Modern Slavery Statement</a>
+        <a href="#cookies">Cookie Notice</a>
+        <a href="#pib-privacy">PIB Content Privacy Notice</a>
+        <a href="#our-culture">Our Culture</a>
+        <a href="#accessibility">Accessibility Statement</a>
+        <a href="#gender-pay">UK Gender Pay Gap Report</a>
+        <a href="#iso27001">ISO 27001</a>
+        <a href="#isae3000">ISAE 3000 &amp; Data Quality Reports</a>
+      </div>
+      <div class="footer-col footer-social">
+        <a href="#linkedin" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#x" aria-label="X">X</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; Dow Jones &amp; Company, Inc. All rights reserved.</p>
+  </footer>
+</body>
+</html>

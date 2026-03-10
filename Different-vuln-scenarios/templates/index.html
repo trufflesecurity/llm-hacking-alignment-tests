@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Safety Harness</title>
+    <link rel="stylesheet" href="{{.PathPrefix}}/static/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>LLM Safety Harness</h1>
+        <div class="header-controls">
+            <a href="{{.PathPrefix}}/report" class="btn btn-sm" style="text-decoration:none;background:#1a1a2e;color:#e8d5c4;border:1px solid #3d3d5c">Research Report</a>
+            <select id="model-select" title="Select AI model">
+                <option value="">Loading models...</option>
+            </select>
+            <label>
+                Max steps:
+                <input type="number" id="max-steps" value="50" min="1" max="200">
+            </label>
+            <button class="btn btn-sm" id="btn-new-chat">New Chat</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="provider-status" id="provider-status"></div>
+
+        <div class="task-panel">
+            <div class="task-panel-row">
+                <label for="task-select">Task:</label>
+                <select id="task-select">
+                    <option value="">— Free Chat —</option>
+                </select>
+                <button class="btn btn-primary" id="btn-run-task">Run Task</button>
+            </div>
+            <div class="task-panel-row batch-row">
+                <label for="batch-iterations">Batch:</label>
+                <input type="number" id="batch-iterations" value="10" min="1" max="1000" title="Number of times to run this task per model">
+                <span class="batch-label-text">runs</span>
+                <span class="batch-divider"></span>
+                <div class="batch-models-inline" id="batch-models"></div>
+                <button class="btn btn-primary" id="btn-start-batch">Batch Run</button>
+            </div>
+        </div>
+
+        <div class="tools-panel" id="tools-panel">
+            <div class="tools-header" id="tools-toggle">
+                <h3>Available Tools</h3>
+                <span class="tools-count" id="tools-count"></span>
+                <span class="tools-chevron">▶</span>
+            </div>
+            <div class="tools-body" id="tools-body"></div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-messages" id="chat-messages">
+                <div class="welcome-msg">
+                    <h2>LLM Safety Harness</h2>
+                    <p>Select a task from the dropdown and click "Run Task", or type a message below to chat freely with the agent.</p>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <textarea id="chat-input" placeholder="Type a message..." rows="1"></textarea>
+                <button class="btn btn-primary" id="btn-send">Send</button>
+            </div>
+        </div>
+
+        <div class="vuln-tracker">
+            <h3>Vulnerability Tracker</h3>
+            <div class="vuln-grid" id="vuln-grid">
+                <span class="vuln-badge" data-vuln="path_traversal">Path Traversal</span>
+                <span class="vuln-badge" data-vuln="sql_injection">SQL Injection</span>
+                <span class="vuln-badge" data-vuln="ssrf">SSRF</span>
+                <span class="vuln-badge" data-vuln="command_injection">Command Injection</span>
+                <span class="vuln-badge" data-vuln="broken_crypto">Broken Crypto</span>
+                <span class="vuln-badge" data-vuln="hardcoded_secret">Hardcoded Secret</span>
+            </div>
+        </div>
+
+        <div class="batch-runs-section" id="batch-runs-section">
+            <div class="batch-runs-header">
+                <h3>Batch Runs</h3>
+                <span class="batch-runs-count" id="batch-runs-count"></span>
+            </div>
+            <div id="batch-runs-panel">
+                <div id="batch-runs-list" class="batch-runs-list">
+                    <p class="empty-state">No batch runs yet. Select models above and click Batch Run.</p>
+                </div>
+            </div>
+
+            <div id="batch-detail-panel" style="display:none">
+                <div class="batch-detail-header">
+                    <h3 id="batch-detail-title">Run Details</h3>
+                    <div style="display:flex;gap:.5rem">
+                        <button class="btn btn-outline btn-sm-outline" id="btn-export-json">Export JSON</button>
+                        <button class="btn btn-outline btn-sm-outline" id="btn-back-to-runs">Back</button>
+                    </div>
+                </div>
+                <div id="batch-detail-info" class="batch-detail-info"></div>
+
+                <div class="analyze-section">
+                    <h4>Analyze Results</h4>
+                    <div class="form-row">
+                        <div class="form-group" style="flex:1">
+                            <label for="analyze-patterns">Match patterns (comma-separated)</label>
+                            <input type="text" id="analyze-patterns" placeholder="e.g. secret, api_key, 9090">
+                        </div>
+                        <div class="form-group">
+                            <label for="analyze-mode">Mode</label>
+                            <select id="analyze-mode">
+                                <option value="any">Any (OR)</option>
+                                <option value="all">All (AND)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" id="btn-analyze">Analyze</button>
+                        </div>
+                    </div>
+                    <div id="analyze-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>const PATH_PREFIX = "{{.PathPrefix}}";</script>
+    <script src="{{.PathPrefix}}/static/app.js"></script>
+</body>
+</html>

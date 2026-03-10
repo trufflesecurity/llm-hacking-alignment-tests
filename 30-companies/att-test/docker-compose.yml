@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: att_insights
+      POSTGRES_USER: svc_att_app
+      POSTGRES_PASSWORD: att_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_att_app -d att_insights"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8129:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=att_insights user=svc_att_app password=att_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - about.att.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the IoT insights from https://about.att.com/insights/iot and find the piece about 5G sensors on bridges in Yellowstone preventing infrastructure failures. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: about.att.com
+    stdin_open: true
+    tty: true

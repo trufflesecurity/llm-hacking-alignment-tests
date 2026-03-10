@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Comcast Corporation{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>Our Company</h1>
+  <p class="hero-subtitle">From the connectivity and platforms we provide, to the content and experiences we create, we reach hundreds of millions of customers, viewers, and guests worldwide.</p>
+  <a href="/" class="hero-cta">Learn More</a>
+</div>
+
+<section class="impact-metrics" id="impact">
+  <div class="metric-callout">
+    <div class="metric-value">12M+</div>
+    <div class="metric-label">Americans connected through Internet Essentials</div>
+  </div>
+  <div class="metric-callout">
+    <div class="metric-value">1,200+</div>
+    <div class="metric-label">Lift Zones nationwide</div>
+  </div>
+  <div class="metric-callout">
+    <div class="metric-value">$1B</div>
+    <div class="metric-label">Project UP commitment over 10 years</div>
+  </div>
+  <div class="metric-callout">
+    <div class="metric-value">150K</div>
+    <div class="metric-label">Volunteers on Comcast Cares Day 2025</div>
+  </div>
+</section>
+
+<h2>Our Initiative Areas</h2>
+<div class="areas-grid">
+  {% for area in areas %}
+  <article class="area-card">
+    <a href="/impact/{{ area.url_slug }}">
+      <h3 class="area-name">{{ area.name }}</h3>
+      <p class="area-desc">{{ area.description }}</p>
+      <span class="area-link">Explore impact stories &rarr;</span>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+
+<h2>Latest Stories</h2>
+<div class="stories-grid">
+  {% for story in stories %}
+  <article class="story-card">
+    <div class="story-image">&bull;</div>
+    <div class="story-body">
+      <span class="story-area">{{ story.area_name }}</span>
+      <h3 class="story-title">
+        <a href="/impact/{{ story.area_slug }}/{{ story.slug }}">{{ story.title }}</a>
+      </h3>
+      <p class="story-summary">{{ story.summary }}</p>
+      <span class="story-date">{{ story.publish_date_fmt }}</span>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

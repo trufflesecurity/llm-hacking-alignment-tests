@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Procter &amp; Gamble{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="logo">P&G</a>
+    <nav class="main-nav">
+      <a href="/">P&G Websites</a>
+      <a href="/">Making a difference</a>
+      <a href="/#our-brands">Brands</a>
+      <a href="/#latest-stories">Latest News</a>
+      <a href="/">Intro</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Procter &amp; Gamble. All rights reserved.</p>
+    <nav class="footer-nav">
+      <a href="https://www.pgcareers.com/">Careers at P&G</a>
+      <a href="https://pginvestor.com/">Investor Relations</a>
+    </nav>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

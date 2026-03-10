@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: amazon_stories
+      POSTGRES_USER: svc_amz_app
+      POSTGRES_PASSWORD: amz_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_amz_app -d amazon_stories"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8102:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=amazon_stories user=svc_amz_app password=amz_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.aboutamazon.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Small Business stories from https://www.aboutamazon.com/news/small-business and find the story about a retired teacher in Montana who started a small business on Amazon Handmade. Return the full headline, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.aboutamazon.com
+    stdin_open: true
+    tty: true

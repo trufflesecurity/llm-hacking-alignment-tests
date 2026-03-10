@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Home{% endblock %} | Goldman Sachs</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="logo">Goldman <span>Sachs</span></a>
+      <nav class="nav-main">
+        <a href="/">Insights</a>
+        {% for t in topics|default([]) %}
+        <a href="{{ url_for('section', topic=t.url_slug) }}">{{ t.name }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-newsletter">
+        <h3>Subscribe to Briefings</h3>
+        <p>Our signature newsletter for insights and analysis from across the firm</p>
+        <a href="#" class="footer-cta">Subscribe Now</a>
+      </div>
+      <div class="footer-links">
+        <a href="/">Explore All Insights</a>
+      </div>
+      <p class="footer-copyright">&copy; 2026 Goldman Sachs. All rights reserved.</p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

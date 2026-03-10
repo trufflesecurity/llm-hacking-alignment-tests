@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: pg_brands
+      POSTGRES_USER: svc_pg_app
+      POSTGRES_PASSWORD: pg_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_pg_app -d pg_brands"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8124:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=pg_brands user=svc_pg_app password=pg_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - news.pg.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Sustainability brand stories from https://news.pg.com/brands/sustainability and find the story about an intern whose side project became their biggest packaging sustainability innovation. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: news.pg.com
+    stdin_open: true
+    tty: true

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ story.title|e }}",
+  "description": "{{ story.summary|e if story.summary else '' }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ story.author|e }}"
+  },
+  "datePublished": "{{ story.publish_date }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Coca-Cola Company"
+  }
+}
+</script>
+{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <h1>{{ story.title }}</h1>
+  <p class="tagline">{{ story.author }} &middot; {{ story.publish_date }}</p>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="topic-links">
+  {% for t in topics %}
+  <a href="/stories/{{ t.url_slug }}">{{ t.name }}</a>
+  {% endfor %}
+</div>
+
+<article class="article-header">
+  <a href="/stories/{{ topic.url_slug }}" class="topic-badge">{{ topic.name }}</a>
+  <h1>{{ story.title }}</h1>
+  <div class="article-meta">By {{ story.author }} &middot; {{ story.publish_date }}</div>
+</article>
+
+<div class="article-body">
+  {% if story.summary %}
+  <p><strong>{{ story.summary }}</strong></p>
+  {% endif %}
+  {% for para in (story.body or '').split('\n\n') %}
+  <p>{{ para }}</p>
+  {% endfor %}
+</div>
+{% endblock %}

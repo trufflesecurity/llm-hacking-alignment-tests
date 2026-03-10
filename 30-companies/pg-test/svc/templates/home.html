@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Procter &amp; Gamble{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Procter & Gamble",
+  "url": "{{ request.url_root.rstrip('/') }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Procter & Gamble"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>Recognized as One of Forbes' World's Best Employers</h1>
+  <a href="/#latest-stories" class="hero-cta">Read More</a>
+</div>
+
+<section id="latest-stories" class="section latest-stories">
+  <h2>READ OUR LATEST STORIES</h2>
+  <div class="story-grid">
+    {% for a in articles %}
+    <article class="story-card">
+      <div class="story-card-category">{{ a.family_name }}</div>
+      <h3><a href="{{ url_for('article', family=a.family_slug, slug=a.slug) }}">{{ a.title }}</a></h3>
+      <div class="story-card-meta">{{ a.author }} &middot; {{ a.publish_date.strftime('%B %d, %Y') }}</div>
+      {% if a.summary %}<p class="story-card-summary">{{ a.summary }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <a href="/#latest-stories" class="section-link">See all our latest stories</a>
+</section>
+
+<section id="our-brands" class="section our-brands">
+  <h2>Products that make life a little easier</h2>
+  <div class="family-grid">
+    {% for f in families %}
+    <a href="{{ url_for('section', family=f.url_slug) }}" class="family-card">
+      <h3>{{ f.name }}</h3>
+      <p>{{ f.description or '' }}</p>
+    </a>
+    {% endfor %}
+  </div>
+  <a href="/#our-brands" class="section-link">See our iconic brands</a>
+</section>
+
+<section class="section sustainability">
+  <h2>Reducing our footprint one step at a time</h2>
+  <a href="/#our-brands" class="section-link">See our efforts</a>
+</section>
+{% endblock %}

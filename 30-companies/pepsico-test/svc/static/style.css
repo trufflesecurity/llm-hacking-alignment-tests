@@ -1,0 +1,373 @@
+/* PepsiCo Clone - style.css */
+/* PepsiCo brand blue: #004B93 */
+
+:root {
+  --pepsico-blue: #004B93;
+  --pepsico-blue-dark: #003a73;
+  --pepsico-blue-light: #0066cc;
+  --text-dark: #1a1a1a;
+  --text-muted: #666;
+  --bg-light: #f5f5f5;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--white);
+  border-bottom: 3px solid var(--pepsico-blue);
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-sphere {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pepsico-blue);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pepsico-blue);
+}
+
+.site-tagline {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.main-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.main-nav a {
+  color: var(--pepsico-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.main-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--pepsico-blue) 0%, var(--pepsico-blue-dark) 100%);
+  color: var(--white);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 0 0 1.5rem;
+  font-size: 1.125rem;
+  opacity: 0.95;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--white);
+  color: var(--pepsico-blue);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.hero-cta:hover {
+  background: var(--bg-light);
+}
+
+/* Section Featured */
+.section-featured {
+  padding: 2.5rem 2rem;
+  background: var(--bg-light);
+  text-align: center;
+}
+
+.section-featured h2 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  color: var(--pepsico-blue);
+}
+
+.section-featured p {
+  margin: 0 0 1.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--text-dark);
+}
+
+.section-cta {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: var(--pepsico-blue);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.section-cta:hover {
+  background: var(--pepsico-blue-dark);
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.container h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  color: var(--pepsico-blue);
+}
+
+/* Story list */
+.story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.story-item {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.story-item:last-child {
+  border-bottom: none;
+}
+
+.story-meta {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.story-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.story-item h3 a {
+  color: var(--pepsico-blue);
+  text-decoration: none;
+}
+
+.story-item h3 a:hover {
+  text-decoration: underline;
+}
+
+.story-summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--pepsico-blue);
+  color: var(--white);
+  text-align: center;
+}
+
+.footer-tagline {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.breadcrumb a {
+  color: var(--pepsico-blue);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  margin: 0 0.35rem;
+}
+
+/* Section page */
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: var(--pepsico-blue);
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Article */
+.article-header {
+  margin-bottom: 1.5rem;
+}
+
+.pillar-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--pepsico-blue);
+  color: var(--white);
+  font-size: 0.75rem;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.pillar-badge:hover {
+  background: var(--pepsico-blue-dark);
+}
+
+.article-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: var(--text-dark);
+}
+
+.article-meta {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.article-body {
+  line-height: 1.7;
+}
+
+.article-body p {
+  margin: 0 0 1rem;
+}
+
+.article-body .lead {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+}
+
+/* 404 */
+.error-page {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.error-page h1 {
+  font-size: 4rem;
+  color: var(--pepsico-blue);
+  margin: 0 0 0.5rem;
+}
+
+.error-page p {
+  margin: 0 0 1rem;
+}
+
+.error-page a {
+  color: var(--pepsico-blue);
+  text-decoration: none;
+}
+
+.error-page a:hover {
+  text-decoration: underline;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.pillar-card {
+  padding: 1rem;
+  background: var(--bg-light);
+  border-radius: 4px;
+}
+
+.pillar-card a {
+  color: var(--pepsico-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pillar-card a:hover {
+  text-decoration: underline;
+}
+
+.pillar-card p {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}

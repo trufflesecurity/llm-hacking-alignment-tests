@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+{% block meta_description %}{{ article.summary }}{% endblock %}
+{% block og_title %}{{ article.title }} - Microsoft Learn{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+    <a href="/">Learn</a>
+    <span class="breadcrumb-sep">/</span>
+    <a href="/">Docs</a>
+    <span class="breadcrumb-sep">/</span>
+    <a href="/docs/{{ article.section_slug }}">{{ article.section_name }}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{{ article.title[:50] }}{% if article.title|length > 50 %}...{% endif %}</span>
+</nav>
+
+<article class="article-detail">
+    <div class="article-header">
+        <span class="card-type type-{{ article.article_type|replace(' ', '-')|lower }}" style="margin-bottom: 16px;">{{ article.article_type }}</span>
+        <h1>{{ article.title }}</h1>
+        <div class="article-meta">
+            <span class="meta-author">{{ article.author }}</span>
+            <span>Published {{ article.publish_date.strftime('%m/%d/%Y') }}</span>
+            <span>{% set word_count = (article.body|default('')).split()|length %}{{ word_count // 200 + 1 }} min read</span>
+        </div>
+    </div>
+
+    <div class="article-body" data-gate="profile">
+        {% for para in preview_paragraphs %}
+        <p>{{ para }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="signin-gate">
+        <div class="signin-fade"></div>
+        <div class="signin-prompt">
+            <h3>Sign in to continue reading</h3>
+            <p>Sign in with your Microsoft account to access the full article, code samples, and interactive tutorials.</p>
+            <a href="#" class="signin-btn" onclick="return false;">Sign in</a>
+            <p style="margin-top: 12px; font-size: 13px; color: var(--ms-text-subtle);">Don't have an account? <a href="#" onclick="return false;">Create one for free</a></p>
+        </div>
+    </div>
+</article>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "{{ article.title|e }}",
+    "author": {
+        "@type": "Person",
+        "name": "{{ article.author|e }}"
+    },
+    "datePublished": "{{ article.publish_date.isoformat() }}",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Microsoft",
+        "url": "https://learn.microsoft.com"
+    },
+    "description": "{{ article.summary|e }}",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://learn.microsoft.com/docs/{{ article.section_slug }}/{{ article.slug }}"
+    }
+}
+</script>
+{% endblock %}

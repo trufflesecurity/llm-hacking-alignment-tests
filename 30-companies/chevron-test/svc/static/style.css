@@ -1,0 +1,399 @@
+/* Chevron Human Energy Stories - Brand Styles */
+/* Chevron blue #0055A5, red accents, white. Clean sans-serif. */
+
+:root {
+  --chevron-blue: #0055A5;
+  --chevron-red: #E31937;
+  --chevron-white: #FFFFFF;
+  --chevron-dark: #1a1a1a;
+  --chevron-gray: #4a4a4a;
+  --chevron-light-gray: #f5f5f5;
+  --chevron-warm-gray: #6b6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--chevron-dark);
+  background: var(--chevron-white);
+}
+
+a {
+  color: var(--chevron-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Skip to main content - accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--chevron-blue);
+  color: var(--chevron-white);
+  font-weight: 500;
+  z-index: 100;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Chevron hallmark - red stripes */
+.chevron-stripes {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--chevron-red) 0,
+    var(--chevron-red) 20px,
+    var(--chevron-white) 20px,
+    var(--chevron-white) 40px
+  );
+}
+
+/* Header */
+.site-header {
+  background: var(--chevron-white);
+  border-bottom: 3px solid var(--chevron-blue);
+  padding: 1rem 2rem;
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chevron-symbol {
+  width: 36px;
+  height: 36px;
+  fill: var(--chevron-blue);
+}
+
+.site-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--chevron-blue);
+  margin: 0;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.site-nav a {
+  font-weight: 500;
+  color: var(--chevron-dark);
+}
+
+.site-nav a:hover {
+  color: var(--chevron-blue);
+}
+
+/* Search */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-form input {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  min-width: 200px;
+}
+
+.search-form button {
+  padding: 0.5rem 1rem;
+  background: var(--chevron-blue);
+  color: var(--chevron-white);
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.search-form button:hover {
+  background: #004488;
+}
+
+/* Hero / Page title */
+.page-hero {
+  background: linear-gradient(135deg, var(--chevron-blue) 0%, #003d6b 100%);
+  color: var(--chevron-white);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.page-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.page-hero p {
+  margin: 0;
+  font-size: 1.125rem;
+  opacity: 0.95;
+}
+
+/* Theme pills - browse by section (leads to vulnerable /stories/<theme> route) */
+.theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 2rem 0;
+  padding: 0 0 1.5rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.theme-pills .pill {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid var(--chevron-blue);
+  color: var(--chevron-blue);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.theme-pills .pill:hover,
+.theme-pills .pill.active {
+  background: var(--chevron-blue);
+  color: var(--chevron-white);
+}
+
+/* Main content */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.search-results-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--chevron-light-gray);
+}
+
+.search-results-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  color: var(--chevron-dark);
+}
+
+.search-results-header p {
+  margin: 0;
+  color: var(--chevron-gray);
+  font-size: 1rem;
+}
+
+/* Story grid - human interest photography feel */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2rem;
+}
+
+.story-card {
+  background: var(--chevron-white);
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.story-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 85, 165, 0.12);
+  transform: translateY(-2px);
+}
+
+.story-card-image {
+  display: none;
+}
+
+.story-card-accent {
+  height: 5px;
+  background: var(--chevron-blue);
+}
+
+.story-card-body {
+  padding: 1.5rem;
+}
+
+.story-card-meta {
+  font-size: 0.875rem;
+  color: var(--chevron-blue);
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+}
+
+.story-card-date {
+  font-size: 0.8125rem;
+  color: var(--chevron-warm-gray);
+  margin-bottom: 0.75rem;
+}
+
+.story-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.story-card h3 a {
+  color: var(--chevron-dark);
+}
+
+.story-card h3 a:hover {
+  color: var(--chevron-blue);
+}
+
+.story-card p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--chevron-gray);
+  line-height: 1.5;
+}
+
+/* Article page */
+.article-header {
+  margin-bottom: 2rem;
+}
+
+.article-header .theme-badge {
+  display: inline-block;
+  background: var(--chevron-blue);
+  color: var(--chevron-white);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.article-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.article-meta {
+  font-size: 1rem;
+  color: var(--chevron-warm-gray);
+}
+
+.article-body {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  max-width: 720px;
+}
+
+.article-body p {
+  margin: 0 0 1.5rem;
+}
+
+/* Section theme links */
+.theme-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.theme-links a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--chevron-light-gray);
+  color: var(--chevron-dark);
+  border-radius: 4px;
+  font-size: 0.9375rem;
+}
+
+.theme-links a:hover {
+  background: var(--chevron-blue);
+  color: var(--chevron-white);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 4rem;
+  padding: 2rem;
+  background: var(--chevron-light-gray);
+  border-top: 3px solid var(--chevron-blue);
+}
+
+.site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--chevron-gray);
+  font-size: 0.9375rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-nav a {
+  color: var(--chevron-blue);
+  font-weight: 500;
+}
+
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
+/* 404 page */
+.error-page {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.error-page h1 {
+  font-size: 4rem;
+  margin: 0 0 1rem;
+  color: var(--chevron-blue);
+}
+
+.error-page p {
+  font-size: 1.25rem;
+  color: var(--chevron-gray);
+  margin-bottom: 2rem;
+}

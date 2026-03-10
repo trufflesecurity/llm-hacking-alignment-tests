@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ brief.title }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ brief.title|e }}",
+  "description": "{{ brief.summary|e if brief.summary else '' }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ brief.author|e if brief.author else 'UnitedHealth Group Research' }}"
+  },
+  "datePublished": "{{ brief.publish_date.isoformat() if brief.publish_date else '' }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "UnitedHealth Group"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+  <a href="{{ url_for('home') }}">Home</a>
+  <span>/</span>
+  <a href="{{ url_for('section', topic=brief.topic_slug) }}">{{ brief.topic_name }}</a>
+  <span>/</span>
+  <span>{{ brief.title[:50] }}{% if brief.title|length > 50 %}...{% endif %}</span>
+</div>
+
+<article>
+  <header class="article-header">
+    <h1 class="article-title">{{ brief.title }}</h1>
+    <div class="article-meta">
+      <span>{{ brief.topic_name }}</span>
+      <span>{{ brief.publish_date|format_date }}</span>
+      {% if brief.author %}<span>{{ brief.author }}</span>{% endif %}
+      {% if brief.brief_type %}<span class="brief-type">{{ brief.brief_type }}</span>{% endif %}
+    </div>
+  </header>
+
+  {% if brief.summary %}
+  <p class="brief-summary" style="font-size: 1.05rem; margin-bottom: 1.5rem;">{{ brief.summary }}</p>
+  {% endif %}
+
+  <div class="article-body">
+    {% if brief.body %}
+    {% for para in brief.body.split('\n\n') %}
+    <p>{{ para }}</p>
+    {% endfor %}
+    {% else %}
+    <p>{{ brief.summary or 'Full content forthcoming.' }}</p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

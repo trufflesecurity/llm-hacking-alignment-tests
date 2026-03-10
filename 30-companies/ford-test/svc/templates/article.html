@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ release.title }} – Ford Media Center{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('section', section=release.section_slug) }}" class="back-link">← {{ release.section_name }}</a>
+
+<header class="article-header">
+  <span class="section-tag">{{ release.section_name }}</span>
+  <h1>{{ release.title }}</h1>
+  <p class="article-meta">
+    {{ release.publish_date.strftime('%B %d, %Y') }} · {{ release.author or 'Ford Communications' }}
+    {% if release.release_type %}({{ release.release_type }}){% endif %}
+  </p>
+</header>
+
+{% if release.summary %}
+<p class="summary" style="font-size: 1.125rem; margin-bottom: 1.5rem;">{{ release.summary }}</p>
+{% endif %}
+
+<div class="article-body">
+  {% if release.body %}
+  <p>{{ release.body }}</p>
+  {% else %}
+  <p>{{ release.summary or 'Full story coming soon.' }}</p>
+  {% endif %}
+</div>
+{% endblock %}

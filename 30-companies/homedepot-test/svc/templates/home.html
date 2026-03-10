@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>Let the Countdown to Spring Begin!</h1>
+  <p class="hero-subtitle"><a href="https://www.homedepot.com/StoreFinder/" class="hero-link">Store Finder</a></p>
+</div>
+
+<section class="newsroom-section">
+  <h2>NEWSROOM HIGHLIGHTS: LATEST STORIES & ARTICLES</h2>
+  <a href="https://corporate.homedepot.com/node/5" class="cta-link">VISIT OUR NEWSROOM</a>
+</section>
+
+<section class="company-cards">
+  <a href="#our-story" id="our-story" class="company-card">
+    <h3>Our Story</h3>
+    <p>Discover how The Home Depot was built from scratch.</p>
+  </a>
+  <a href="#living-our-values" id="living-our-values" class="company-card">
+    <h3>Living Our Values</h3>
+    <p>Our commitment to doing the right thing.</p>
+  </a>
+  <a href="#history" id="history" class="company-card">
+    <h3>History</h3>
+    <p>Our journey from a single store to today.</p>
+  </a>
+  <a href="#team-depot" id="team-depot" class="company-card">
+    <h3>Team Depot</h3>
+    <p>Associate volunteerism and community impact.</p>
+  </a>
+</section>
+
+<section class="latest-guides">
+  <h2>Recent Project Guides</h2>
+  <div class="guides-grid">
+    {% for guide in guides %}
+    <article class="guide-card">
+      <div class="guide-image">&bull;</div>
+      <div class="guide-body">
+        <span class="guide-category">{{ guide.category_name }}</span>
+        <h3 class="guide-title">
+          <a href="{{ url_for('article', trade=guide.category_slug, slug=guide.slug) }}">{{ guide.title }}</a>
+        </h3>
+        <p class="guide-summary">{{ guide.summary }}</p>
+        <span class="guide-date">{{ guide.publish_date.strftime('%B %d, %Y') if guide.publish_date else '' }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

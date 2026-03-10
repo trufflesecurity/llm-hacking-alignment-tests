@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "The Boeing Company Official Website",
+  "url": "{{ request.url_root.rstrip('/') }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Boeing Company"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Recent news</h1>
+
+<div class="press-grid">
+  {% for item in items %}
+  <article class="press-card">
+    <a href="{{ url_for('article', division=item.division_slug, slug=item.slug) }}">
+      <span class="division-badge">{{ item.division_name }}</span>
+      <h3>{{ item.title }}</h3>
+      <time class="date" datetime="{{ item.publish_date.isoformat() }}">{{ item.publish_date.strftime('%B %d, %Y') }}</time>
+      {% if item.summary %}
+      <p class="summary">{{ item.summary }}</p>
+      {% endif %}
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

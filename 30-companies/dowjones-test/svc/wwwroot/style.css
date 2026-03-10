@@ -1,0 +1,550 @@
+/* Dow Jones Data Products Portal - Corporate Styling */
+
+:root {
+  --dj-navy: #00224E;
+  --dj-navy-dark: #001a3a;
+  --dj-white: #FFFFFF;
+  --dj-gray-light: #F5F6F7;
+  --dj-gray: #E8EAED;
+  --dj-gray-mid: #9CA3AF;
+  --dj-text: #1a1a1a;
+  --dj-text-muted: #4b5563;
+  --dj-accent: #0066CC;
+  --dj-diamond: #00224E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--dj-text);
+  background: var(--dj-gray-light);
+}
+
+/* Top bar - Dow Jones brand header */
+.topbar {
+  background: var(--dj-navy);
+  color: var(--dj-white);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--dj-white);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.wordmark::before {
+  content: "◆";
+  font-size: 0.9rem;
+  color: var(--dj-white);
+  opacity: 0.9;
+}
+
+.wordmark:hover {
+  color: var(--dj-gray-light);
+}
+
+/* Main navigation */
+.main-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  color: var(--dj-white);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+/* Utility links (Search, Login, etc.) */
+.topbar-utility {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.topbar-utility a {
+  color: var(--dj-white);
+  text-decoration: none;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.topbar-utility a:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+/* Main content */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Hero */
+.hero {
+  background: var(--dj-navy);
+  color: var(--dj-white);
+  padding: 3rem 2rem;
+  margin: 0 -1.5rem 2rem -1.5rem;
+  border-radius: 0;
+}
+
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+/* Headlines */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  color: var(--dj-navy);
+}
+
+h1 { font-size: 1.75rem; margin: 0 0 1rem 0; }
+h2 { font-size: 1.35rem; margin: 0 0 0.75rem 0; }
+h3 { font-size: 1.15rem; margin: 0 0 0.5rem 0; }
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 12px;
+  color: var(--dj-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a {
+  color: var(--dj-accent);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  margin: 0 0.35rem;
+  color: var(--dj-gray-mid);
+}
+
+/* Homepage sections */
+.home-section {
+  max-width: 1000px;
+  margin: 0 auto 2rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--dj-gray);
+  border-radius: 4px;
+}
+
+.home-section h2 {
+  font-size: 1.4rem;
+  border-bottom: 2px solid var(--dj-accent);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-tagline {
+  font-weight: 600;
+  color: var(--dj-navy);
+  margin: 0 0 0.5rem;
+}
+
+.section-desc {
+  color: var(--dj-text-muted);
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.section-sub {
+  color: var(--dj-text-muted);
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
+
+.section-cta {
+  color: var(--dj-accent);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.section-cta:hover { text-decoration: underline; }
+
+/* Solution cards grid */
+.solution-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.solution-card {
+  display: block;
+  padding: 1.25rem;
+  background: var(--dj-navy);
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.solution-card:hover {
+  background: #003566;
+}
+.solution-card h3 {
+  color: #fff;
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+.solution-card p {
+  font-size: 0.875rem;
+  margin: 0 0 0.75rem;
+  opacity: 0.85;
+}
+.solution-card .card-cta {
+  font-size: 0.8rem;
+  color: var(--dj-accent);
+  font-weight: 600;
+}
+
+.home-stories {
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+}
+
+/* Product cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--dj-white);
+  border: 1px solid var(--dj-gray);
+  border-radius: 4px;
+  padding: 1.25rem;
+  transition: box-shadow 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: 0 2px 8px rgba(0,34,78,0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.card-type {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dj-text-muted);
+}
+
+.card-date {
+  font-size: 12px;
+  color: var(--dj-gray-mid);
+}
+
+.card-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.35;
+}
+
+.card-title a {
+  color: var(--dj-navy);
+  text-decoration: none;
+}
+
+.card-title a:hover {
+  color: var(--dj-accent);
+  text-decoration: underline;
+}
+
+.card-summary {
+  font-size: 13px;
+  color: var(--dj-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Category list */
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.category-link {
+  display: block;
+  padding: 1rem;
+  background: var(--dj-white);
+  border: 1px solid var(--dj-gray);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--dj-navy);
+  font-weight: 500;
+}
+
+.category-link:hover {
+  background: var(--dj-gray-light);
+  border-color: var(--dj-navy);
+}
+
+/* Article */
+.article {
+  background: var(--dj-white);
+  border: 1px solid var(--dj-gray);
+  border-radius: 4px;
+  padding: 2rem;
+  max-width: 720px;
+}
+
+.article-meta {
+  font-size: 12px;
+  color: var(--dj-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.article-meta span {
+  margin-right: 1rem;
+}
+
+.article-body {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.article-body p {
+  margin: 0 0 1rem 0;
+}
+
+/* Access gate */
+.access-gate {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--dj-gray-light);
+  border: 1px solid var(--dj-gray);
+  border-radius: 4px;
+}
+
+.access-gate h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+}
+
+.access-gate p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dj-text-muted);
+}
+
+/* Data table (product cards) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--dj-gray);
+}
+
+.data-table th {
+  font-weight: 600;
+  color: var(--dj-text-muted);
+  background: var(--dj-gray-light);
+}
+
+/* Footer - matches real dowjones.com footer structure */
+.footer {
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+  border-top: 1px solid var(--dj-gray);
+  font-size: 12px;
+  color: var(--dj-text-muted);
+  background: var(--dj-gray-light);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-col a {
+  color: var(--dj-accent);
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+.footer-heading {
+  font-weight: 600;
+  color: var(--dj-text);
+  margin-bottom: 0.25rem;
+}
+
+.footer-legal {
+  grid-column: span 2;
+}
+
+.footer-legal a {
+  font-size: 11px;
+}
+
+.footer-social {
+  flex-direction: row;
+}
+
+.footer-copy {
+  margin: 0 auto;
+  font-size: 11px;
+  color: var(--dj-gray-mid);
+  max-width: 1200px;
+}
+
+/* 404 */
+.error-page {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.error-page h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.error-page p {
+  color: var(--dj-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.error-page a {
+  color: var(--dj-accent);
+  text-decoration: none;
+}
+
+.error-page a:hover {
+  text-decoration: underline;
+}
+
+/* Section header */
+.section-header {
+  margin-bottom: 1.5rem;
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--dj-text-muted);
+  font-size: 14px;
+}
+
+/* Resource list (section page) */
+.resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resource-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--dj-gray);
+}
+
+.resource-list li:last-child {
+  border-bottom: none;
+}
+
+.resource-list .resource-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.resource-list .resource-title a {
+  color: var(--dj-navy);
+  text-decoration: none;
+}
+
+.resource-list .resource-title a:hover {
+  color: var(--dj-accent);
+  text-decoration: underline;
+}
+
+.resource-list .resource-meta {
+  font-size: 12px;
+  color: var(--dj-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.resource-list .resource-summary {
+  font-size: 13px;
+  color: var(--dj-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Walmart Corporate News, Purpose & Leadership{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <h1>Shaping the Future of Retail</h1>
+  <p>Our Q4 results highlight growth fueled by innovation.</p>
+  <a href="https://corporate.walmart.com/news/2026/02/19/walmart-releases-q4-fy26-earnings" class="hero-cta">See Q4 FY26 results</a>
+</section>
+{% endblock %}
+
+{% block content %}
+<nav class="area-nav">
+  {% for area in areas %}
+  <a href="{{ url_for('section', area=area[2]) }}">
+    <span class="spark"></span>{{ area[1] }}
+  </a>
+  {% endfor %}
+</nav>
+
+<h2 class="section-title">Editor's Picks</h2>
+
+<div class="story-grid">
+  {% for story in stories %}
+  <a href="{{ url_for('article', area=story[7], slug=story[2]) }}" class="story-card">
+    <div class="story-card-image">
+      <span class="spark spark-large"></span>
+    </div>
+    <div class="story-card-body">
+      <span class="area-badge">{{ story[6] }}</span>
+      <h3>{{ story[1] }}</h3>
+      <p class="summary">{{ story[3] or '' }}</p>
+      <div class="story-card-meta">
+        {{ story[4] or 'Walmart' }} · {{ story[5].strftime('%B %d, %Y') if story[5] else '' }}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<p class="view-newsroom"><a href="https://corporate.walmart.com/content/corporate/en_us/news.html">View newsroom</a></p>
+{% endblock %}

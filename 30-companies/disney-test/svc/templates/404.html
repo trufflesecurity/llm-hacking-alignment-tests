@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | The Walt Disney Company{% endblock %}
+
+{% block content %}
+<div class="error-page">
+  <div class="error-content">
+    <div class="error-code">{% if is_500 %}500{% else %}404{% endif %}</div>
+    <h1>{% if is_500 %}Something Went Wrong{% else %}Page Not Found{% endif %}</h1>
+    <p>
+      {% if is_500 %}
+      We're sorry, but something unexpected happened. Our team has been notified.
+      {% else %}
+      The page you're looking for doesn't exist or may have been moved. Let's get you back to the magic.
+      {% endif %}
+    </p>
+    <a href="{{ url_for('home') }}" class="btn">Return to Newsroom</a>
+    {% if error %}
+    <div class="error-detail">{{ error }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

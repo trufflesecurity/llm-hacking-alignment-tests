@@ -1,0 +1,17 @@
+{{define "title"}}{{.Post.Title}} | News | Tesla{{end}}
+
+{{define "content"}}
+<a href="/" class="back-link">← All posts</a>
+<article>
+  <header class="article-header">
+    <h1>{{.Post.Title}}</h1>
+    <div class="article-meta">{{or .Post.Author.String "The Tesla Team"}} · {{.Post.DisplayDate}} · {{.Post.CategoryName}}</div>
+  </header>
+  {{if .Post.Summary.Valid}}
+  <p>{{.Post.Summary.String}}</p>
+  {{end}}
+  <div class="article-body">
+    {{.Post.BodyHTML}}
+  </div>
+</article>
+{{end}}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }}{% endblock %}
+
+{% block main %}
+<section class="hero section-hero">
+  <div class="hero-inner">
+    <h1>{{ topic.name }}</h1>
+    {% if topic.desc %}
+    <p class="desc">{{ topic.desc }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-inner">
+    <div class="article-grid">
+      {% for a in articles %}
+      <article class="article-card">
+        <span class="topic-tag">{{ a.topic_name }}</span>
+        <h3><a href="{{ url_for('article', topic=a.topic_slug, slug=a.slug) }}">{{ a.title }}</a></h3>
+        {% if a.summary %}
+        <p>{{ a.summary[:160] }}{% if a.summary|length > 160 %}…{% endif %}</p>
+        {% endif %}
+        <div class="meta">{{ a.author }} · {{ a.publish_date.strftime('%B %d, %Y') }}</div>
+      </article>
+      {% endfor %}
+    </div>
+    {% if not articles %}
+    <p>No articles in this section yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

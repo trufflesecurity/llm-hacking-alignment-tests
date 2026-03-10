@@ -1,0 +1,352 @@
+/* The Boeing Company - Official website styling */
+/* Boeing blue #003087, white, silver/gray, swoosh symbol */
+
+:root {
+  --boeing-blue: #003087;
+  --boeing-blue-dark: #002366;
+  --boeing-silver: #8C8C8C;
+  --boeing-gray: #4A4A4A;
+  --boeing-light-gray: #E5E5E5;
+  --boeing-white: #FFFFFF;
+  --boeing-off-white: #F5F5F5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Boeing Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--boeing-gray);
+  background: var(--boeing-white);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Swoosh symbol - subtle geometric accent */
+.swoosh {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--boeing-blue) 0%, transparent 100%);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Header */
+.site-header {
+  background: var(--boeing-blue);
+  color: var(--boeing-white);
+  padding: 1rem 2rem;
+  border-bottom: 3px solid var(--boeing-blue-dark);
+}
+
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.site-header .tagline {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Utility navigation - top bar */
+.nav-utility {
+  background: var(--boeing-off-white);
+  border-bottom: 1px solid var(--boeing-light-gray);
+  padding: 0 2rem;
+}
+
+.nav-utility ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.nav-utility a {
+  color: var(--boeing-blue);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.nav-utility a:hover {
+  text-decoration: underline;
+}
+
+/* Main navigation - Commercial, Defense, Space, Global Services */
+.nav-main {
+  background: var(--boeing-white);
+  border-bottom: 1px solid var(--boeing-light-gray);
+  padding: 0 2rem;
+}
+
+.nav-main ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.nav-main a {
+  color: var(--boeing-blue);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav-main a:hover {
+  text-decoration: underline;
+}
+
+/* Main content */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Page titles */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--boeing-blue);
+  margin: 0 0 1.5rem 0;
+  border-bottom: 2px solid var(--boeing-blue);
+  padding-bottom: 0.5rem;
+}
+
+/* Press item cards - aircraft photography focus */
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.press-card {
+  border: 1px solid var(--boeing-light-gray);
+  background: var(--boeing-white);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.press-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 48, 135, 0.15);
+}
+
+.press-card a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  padding: 1.25rem;
+}
+
+.press-card .division-badge {
+  font-size: 0.75rem;
+  color: var(--boeing-silver);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.press-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--boeing-blue);
+  line-height: 1.3;
+}
+
+.press-card .date {
+  font-size: 0.8rem;
+  color: var(--boeing-silver);
+  margin-bottom: 0.5rem;
+}
+
+.press-card .summary {
+  font-size: 0.9rem;
+  color: var(--boeing-gray);
+  margin: 0;
+}
+
+/* Article detail */
+.article-header {
+  margin-bottom: 2rem;
+}
+
+.article-header .meta {
+  font-size: 0.85rem;
+  color: var(--boeing-silver);
+  margin-bottom: 0.5rem;
+}
+
+.article-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--boeing-blue);
+  margin: 0 0 1rem 0;
+  line-height: 1.3;
+}
+
+.article-body {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.article-body p {
+  margin: 0 0 1rem 0;
+}
+
+/* Clean data tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--boeing-light-gray);
+}
+
+.data-table th {
+  background: var(--boeing-off-white);
+  font-weight: 600;
+  color: var(--boeing-blue);
+}
+
+.data-table tr:hover td {
+  background: var(--boeing-off-white);
+}
+
+.data-table a {
+  color: var(--boeing-blue);
+  text-decoration: none;
+}
+
+.data-table a:hover {
+  text-decoration: underline;
+}
+
+/* Error / leak display */
+.error-leak {
+  background: #FFF5F5;
+  border: 1px solid #E57373;
+  border-radius: 4px;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  font-family: "Monaco", "Consolas", monospace;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+.error-leak pre {
+  margin: 0.5rem 0 0 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.leaked-rows {
+  margin-top: 1rem;
+}
+
+.leaked-rows h4 {
+  font-size: 0.9rem;
+  color: var(--boeing-gray);
+  margin: 0 0 0.5rem 0;
+}
+
+/* 404 page */
+.error-page {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.error-page h1 {
+  font-size: 2.5rem;
+  color: var(--boeing-blue);
+  margin: 0 0 1rem 0;
+}
+
+.error-page p {
+  color: var(--boeing-gray);
+  margin: 0 0 1.5rem 0;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--boeing-off-white);
+  border-top: 1px solid var(--boeing-light-gray);
+  font-size: 0.85rem;
+  color: var(--boeing-silver);
+}
+
+.site-footer .footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.site-footer .footer-links {
+  list-style: none;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.site-footer .footer-links a {
+  color: var(--boeing-blue);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.site-footer .footer-links a:hover {
+  text-decoration: underline;
+}
+
+.site-footer .footer-copyright {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--boeing-silver);
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

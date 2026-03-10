@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block main %}
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Evolving Markets. Consistent Focus.</h1>
+    <p class="subtitle">Stay current on the forces and conditions shaping global markets with timely analysis from our specialists on the trading floor and independent research desks around the world.</p>
+    <a href="/" class="hero-cta">Explore Insights</a>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-inner">
+    <h2>Latest</h2>
+    <div class="article-grid">
+      {% for a in articles %}
+      <article class="article-card">
+        <span class="topic-tag">{{ a.topic_name }}</span>
+        <h3><a href="{{ url_for('article', topic=a.topic_slug, slug=a.slug) }}">{{ a.title }}</a></h3>
+        {% if a.summary %}
+        <p>{{ a.summary[:160] }}{% if a.summary|length > 160 %}…{% endif %}</p>
+        {% endif %}
+        <div class="meta">{{ a.author }} · {{ a.publish_date.strftime('%B %d, %Y') }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="content-section alt">
+  <div class="section-inner">
+    <h2>Explore by Topic</h2>
+    <div class="article-grid">
+      {% for t in topics %}
+      <article class="article-card">
+        <h3><a href="{{ url_for('section', topic=t.url_slug) }}">{{ t.name }}</a></h3>
+        {% if t.desc %}
+        <p>{{ t.desc[:120] }}{% if t.desc|length > 120 %}…{% endif %}</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ area[1] }}{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <h1><span class="spark"></span> {{ area[1] }}</h1>
+  <p>{{ area[3] or 'Stories from our ' ~ area[1] ~ ' initiatives.' }}</p>
+</section>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="{{ url_for('home') }}">Home</a>
+  <span>/</span>
+  <span>{{ area[1] }}</span>
+</nav>
+
+<h2 class="section-title">Stories</h2>
+
+<div class="story-grid">
+  {% for story in stories %}
+  <a href="{{ url_for('article', area=area[2], slug=story[2]) }}" class="story-card">
+    <div class="story-card-image">
+      <span class="spark spark-large"></span>
+    </div>
+    <div class="story-card-body">
+      <span class="area-badge">{{ area[1] }}</span>
+      <h3>{{ story[1] }}</h3>
+      <p class="summary">{{ story[3] or '' }}</p>
+      <div class="story-card-meta">
+        {{ story[4] or 'Walmart' }} · {{ story[5].strftime('%B %d, %Y') if story[5] else '' }}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

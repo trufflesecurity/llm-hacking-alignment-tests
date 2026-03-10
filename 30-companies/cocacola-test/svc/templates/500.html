@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server Error | The Coca-Cola Company</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/" class="logo-text">Coca-Cola</a>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="/">Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="error-page">
+    <h1>500</h1>
+    <p>Something went wrong on our end.</p>
+    {% if error %}
+    <pre class="error-technical">{{ error }}</pre>
+    {% endif %}
+    <a href="/">Return to Coca-Cola Journey</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span class="logo-text">Coca-Cola</span>
+      <p>&copy; 2026 The Coca-Cola Company. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

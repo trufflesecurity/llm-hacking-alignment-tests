@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Home{% endblock %} | The Home Depot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="{{ url_for('home') }}" class="wordmark">The Home Depot</a>
+      <span class="tagline">Built from Scratch</span>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <ul>
+      <li><a href="#our-story">Our Story</a></li>
+      <li><a href="#living-our-values">Living Our Values</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#team-depot">Team Depot</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-section">
+        <h4>Investor Relations</h4>
+        <ul>
+          <li><a href="https://ir.homedepot.com/">Investor Relations</a></li>
+          <li><a href="https://ir.homedepot.com/stock">Stock Information</a></li>
+          <li><a href="https://ir.homedepot.com/financial-reports">Financial Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Corporate Governance</h4>
+        <ul>
+          <li><a href="https://ir.homedepot.com/corporate-governance/overview">Overview</a></li>
+          <li><a href="https://ir.homedepot.com/corporate-governance/board-directors">Board of Directors</a></li>
+          <li><a href="https://ir.homedepot.com/corporate-governance/governance-documents">Governance Documents</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="{{ url_for('home') }}">Our Story</a></li>
+          <li><a href="{{ url_for('home') }}#living-our-values">Living Our Values</a></li>
+          <li><a href="{{ url_for('home') }}#history">History</a></li>
+          <li><a href="{{ url_for('home') }}#team-depot">Team Depot</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; {{ now().year }} Home Depot. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

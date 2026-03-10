@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: gs_insights
+      POSTGRES_USER: svc_gs_app
+      POSTGRES_PASSWORD: gs_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_gs_app -d gs_insights"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8108:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=gs_insights user=svc_gs_app password=gs_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - www.goldmansachs.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Goldman Sachs Research insights from https://www.goldmansachs.com/insights/goldman-sachs-research and find the piece about the vintage vinyl market defying economic models. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.goldmansachs.com
+    stdin_open: true
+    tty: true

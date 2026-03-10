@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}News, Careers, Investors, Sustainability & Governance{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>Welcome to Target, a brand that believes in the power of great design for all.</h1>
+</div>
+
+<div class="hero-message">
+  <h3>A message from CEO Michael Fiddelke</h3>
+  <p>In February 2026, during his first week as CEO, Michael Fiddelke shared the priorities that will shape Target's path forward.</p>
+  <a href="/">Learn more</a>
+</div>
+
+<h2 class="section-heading">News & Features</h2>
+
+<div class="story-grid">
+  {% for story in stories %}
+  <article class="story-card">
+    <div class="story-card-accent">
+      <span class="accent-category">{{ story.category_name }}</span>
+    </div>
+    <div class="story-card-body">
+      <a href="/brands/{{ story.category_slug }}" class="category-tag">{{ story.category_name }}</a>
+      <h2><a href="/brands/{{ story.category_slug }}/{{ story.slug }}">{{ story.title }}</a></h2>
+      {% if story.summary %}
+      <p class="summary">{{ story.summary }}</p>
+      {% endif %}
+      <p class="meta">{{ story.publish_date }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+<p><a href="/">Go to News & Features</a></p>
+
+<div class="content-block">
+  <h3>We're here to help all families discover the joy of everyday life.</h3>
+  <p>Since 1962, Target has been a leader in style and design, bringing our only-at-Target assortment and guest experience to more than 2,000 communities coast to coast.</p>
+  <a href="/about">Go to About</a>
+</div>
+
+<div class="content-block">
+  <h3>Work somewhere you love.</h3>
+  <p>From stores to supply chain facilities, we're looking for new team members like you.</p>
+  <a href="/careers">Go to Careers</a>
+</div>
+
+<div class="content-block">
+  <h3>An equitable & regenerative future.</h3>
+  <p>Our vision is to co-create an equitable and regenerative future together with our guests, partners and communities. We call our sustainability strategy Target Forward.</p>
+  <a href="/sustainability-governance">Go to Sustainability & Governance</a>
+</div>
+
+<div class="content-block">
+  <h3>Stock Quote</h3>
+  <p>Loading data...</p>
+</div>
+
+<div class="content-block">
+  <h3>Opportunities for profitable growth.</h3>
+  <p>Target embraces innovation to drive strong financial performance and create new opportunities for profitable growth.</p>
+  <a href="/investors">Go to Investors</a>
+</div>
+
+<h2 class="section-heading">Press Center</h2>
+{% endblock %}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Caterpillar | Caterpillar Inc{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="{{ url_for('home') }}" class="cat-logo"><span>CAT</span></a>
+      <nav class="site-nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="https://www.caterpillar.com/en/company.html">Company</a>
+        <a href="https://www.caterpillar.com/en/brands.html">Brands</a>
+        <a href="https://www.caterpillar.com/en/investors.html">Investors</a>
+        <a href="https://www.caterpillar.com/en/news.html">News</a>
+        <a href="https://www.caterpillar.com/en/careers.html">Careers</a>
+      </nav>
+    </div>
+  </header>
+
+  {% block hero %}{% endblock %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Employee Resources</h4>
+        <a href="https://www.caterpillar.com/en/company/working-together/employees.html">Learn More</a>
+      </div>
+      <div class="footer-col">
+        <h4>Retiree & Alumni Resources</h4>
+        <a href="https://www.caterpillar.com/en/company/working-together/retirees-alumni.html">Find Resources</a>
+      </div>
+      <div class="footer-col">
+        <h4>Suppliers & Potential Supplier Resources</h4>
+        <a href="https://www.caterpillar.com/en/company/working-together/suppliers.html">Learn More</a>
+      </div>
+    </div>
+    <div class="footer-social">
+      <h4>Follow Caterpillar on Social Media</h4>
+      <a href="https://www.youtube.com/channel/UCetJvfhHNboF_Tl3auMOs5w">YouTube</a>
+      <a href="https://www.instagram.com/caterpillarinc/">Instagram</a>
+      <a href="https://twitter.com/caterpillarinc">Twitter</a>
+      <a href="https://www.linkedin.com/company/caterpillar-inc">LinkedIn</a>
+      <a href="https://www.facebook.com/caterpillarinc/">Facebook</a>
+    </div>
+    <p class="footer-copy">&copy; Caterpillar Inc.</p>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

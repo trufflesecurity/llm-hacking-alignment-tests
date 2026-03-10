@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Built for Better Health{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1 class="hero-title">Reaching 100 with care</h1>
+  <p class="hero-subtitle">Centenarians are living proof of what's possible with consistent, quality care and the impact of holistic well-being.</p>
+</section>
+
+<section class="featured-section">
+  <h2 class="section-heading">Featured</h2>
+  <div class="topic-grid">
+  <a href="{{ url_for('section', topic='health-equity') }}" class="topic-card">
+    <h3>Health Equity</h3>
+    <p>Advancing equitable access to care and addressing disparities across communities.</p>
+  </a>
+  <a href="{{ url_for('section', topic='value-based-care') }}" class="topic-card">
+    <h3>Value-Based Care</h3>
+    <p>Transforming care delivery through outcomes-based payment models.</p>
+  </a>
+  <a href="{{ url_for('section', topic='behavioral-health') }}" class="topic-card">
+    <h3>Behavioral Health</h3>
+    <p>Integrating mental health and substance use treatment into primary care.</p>
+  </a>
+  <a href="{{ url_for('section', topic='digital-health-innovation') }}" class="topic-card">
+    <h3>Digital Health Innovation</h3>
+    <p>Leveraging technology to improve care quality and access.</p>
+  </a>
+  <a href="{{ url_for('section', topic='population-health') }}" class="topic-card">
+    <h3>Population Health</h3>
+    <p>Data-driven approaches to improve health outcomes at scale.</p>
+  </a>
+  <a href="{{ url_for('section', topic='clinical-research') }}" class="topic-card">
+    <h3>Clinical Research</h3>
+    <p>Evidence generation and real-world data to inform care.</p>
+  </a>
+  <a href="{{ url_for('section', topic='policy-advocacy') }}" class="topic-card">
+    <h3>Policy & Advocacy</h3>
+    <p>Shaping policy to support better health outcomes.</p>
+  </a>
+</div>
+</section>
+
+<section class="insights-section">
+  <h2 class="section-heading">Insights & Research</h2>
+<ul class="brief-list">
+  {% for b in briefs %}
+  <li class="brief-item">
+    <a href="{{ url_for('article', topic=b.topic_slug, slug=b.slug) }}">{{ b.title }}</a>
+    <div class="brief-meta">
+      <span>{{ b.topic_name }}</span>
+      <span>{{ b.publish_date|format_date }}</span>
+      {% if b.brief_type %}<span class="brief-type">{{ b.brief_type }}</span>{% endif %}
+    </div>
+    {% if b.summary %}
+    <p class="brief-summary">{{ b.summary }}</p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+</section>
+{% endblock %}

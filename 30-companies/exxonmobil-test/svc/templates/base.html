@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exxon Mobil Corporation | ExxonMobil</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <h1><a href="{{ url_for('home') }}">Exxon Mobil Corporation (XOM)</a></h1>
+    <nav class="site-nav">
+      <a href="{{ url_for('home') }}">Who we are</a>
+      <a href="{{ url_for('section', topic='advancing-climate-solutions') }}">Community</a>
+      <a href="{{ url_for('section', topic='advancing-climate-solutions') }}">Sustainability</a>
+      <a href="{{ url_for('section', topic='low-carbon-solutions') }}">Carbon capture and storage</a>
+      <a href="{{ url_for('section', topic='low-carbon-solutions') }}">Hydrogen</a>
+      <a href="{{ url_for('home') }}">Careers</a>
+      <a href="{{ url_for('section', topic='global-outlook') }}">Our global organization</a>
+      <a href="{{ url_for('home') }}">Publications</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-sections">
+      <div class="footer-col">
+        <h3>About us</h3>
+        <ul>
+          <li><a href="#">Subscribe</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Owner relations</a></li>
+          <li><a href="#">Investors</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Careers</h3>
+        <ul>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Motorists</h3>
+        <ul class="footer-brands">
+          <li><a href="{{ url_for('home') }}">ExxonMobil</a></li>
+          <li><a href="#">Exxon</a></li>
+          <li><a href="#">Mobil</a></li>
+          <li><a href="#">Esso</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-privacy">
+      <h4>Privacy center</h4>
+      <ul>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Terms and conditions</a></li>
+        <li><a href="#">Resources</a></li>
+      </ul>
+    </div>
+    <p class="footer-copyright">&copy; Copyright 2003-2026 Exxon Mobil Corporation. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

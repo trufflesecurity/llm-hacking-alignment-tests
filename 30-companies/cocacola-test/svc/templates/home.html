@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}The Coca-Cola Company: Refresh the World. Make a Difference{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "The Coca-Cola Company",
+  "url": "https://www.coca-colacompany.com/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Coca-Cola Company"
+  }
+}
+</script>
+{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <h1>Refresh the World. Make a Difference.</h1>
+  <p class="tagline">The Coca-Cola Company. We have grown into a portfolio of 32 billion-dollar brands, with the iconic Coca‑Cola being the cornerstone.</p>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="topic-links">
+  {% for t in topics %}
+  <a href="/stories/{{ t.url_slug }}">{{ t.name }}</a>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">The Freshest News</h2>
+
+<div class="story-grid">
+  {% for story in stories %}
+  <article class="story-card">
+    <div class="card-image"><span class="card-image-label">{{ story.topic_slug|replace('-', ' ')|title }}</span></div>
+    <div class="card-body">
+      <div class="card-meta">{{ story.publish_date }} &middot; {{ story.topic_slug }}</div>
+      <h3 class="card-title">
+        <a href="/stories/{{ story.topic_slug }}/{{ story.slug }}">{{ story.title }}</a>
+      </h3>
+      {% if story.summary %}
+      <p class="card-summary">{{ story.summary[:160] }}{% if story.summary|length > 160 %}...{% endif %}</p>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

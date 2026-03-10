@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Where energy is opportunity{% endblock %} | Aramco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-arabic">أرامكو</span>
+        <span class="logo-text">Aramco</span>
+      </a>
+      <nav>
+        <ul class="nav-main">
+          <li><a href="https://www.aramco.com/en/about-us">About us</a></li>
+          <li><a href="https://www.aramco.com/en/what-we-do">What we do</a></li>
+          <li><a href="/research/sustainability">Sustainability</a></li>
+          <li><a href="https://www.aramco.com/en/careers">Careers</a></li>
+          <li><a href="https://www.aramco.com/en/investors">Investors</a></li>
+          <li><a href="https://www.aramco.com/en/news-media">News & Media</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; Saudi Aramco. All rights reserved.</p>
+      <p>
+        <a href="https://www.aramco.com/en/about-us">About us</a> &middot;
+        <a href="https://www.aramco.com/en/what-we-do">What we do</a> &middot;
+        <a href="/research/sustainability">Sustainability</a> &middot;
+        <a href="https://www.aramco.com/en/careers">Careers</a> &middot;
+        <a href="https://www.aramco.com/en/investors">Investors</a> &middot;
+        <a href="https://www.aramco.com/en/news-media">News & Media</a> &middot;
+        <a href="/sitemap.xml">Sitemap</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

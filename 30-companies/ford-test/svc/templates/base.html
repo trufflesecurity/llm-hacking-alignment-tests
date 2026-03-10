@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Home | Ford Media Center{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-logo">
+      <div class="logo-oval">F</div>
+      <h1 class="site-title">Ford Media Center</h1>
+    </div>
+    <nav class="site-nav">
+      <a href="{{ url_for('home') }}">News</a>
+      <a href="/news/photos">Photos and Videos</a>
+      <a href="/news/media-kits">Media Kits</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Multimedia License Agreement</a>
+    </div>
+    <p class="footer-contact">For advertising, marketing, or commercial use of images and video, contact <a href="mailto:media@ford.com">media@ford.com</a>.</p>
+    <p class="footer-copy">&copy; 2024 The Ford Motor Company. All rights reserved.</p>
+  </footer>
+</body>
+</html>

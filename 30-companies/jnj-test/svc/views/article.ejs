@@ -1,0 +1,42 @@
+<%
+  const head = `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": ${JSON.stringify(story.title)},
+  "description": ${JSON.stringify(story.summary || '')},
+  "author": {
+    "@type": "Organization",
+    "name": ${JSON.stringify(story.author || '')}
+  },
+  "datePublished": "${story.publish_date}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Johnson & Johnson"
+  }
+}
+</script>`;
+%>
+<%- include('partials/header', { title: story.title, head: head }) %>
+
+<main>
+  <a href="/innovation/<%= story.area_slug %>" class="back-link">&larr; <%= story.area_name %></a>
+
+  <article class="article-section">
+    <header class="article-header">
+      <span class="area-badge"><%= story.area_name %></span>
+      <h1><%= story.title %></h1>
+      <div class="article-meta"><%= story.publish_date %> &middot; <%= story.author || '' %></div>
+    </header>
+
+    <% if (story.summary) { %>
+    <p class="story-summary"><%= story.summary %></p>
+    <% } %>
+
+    <div class="article-body">
+      <%- story.body %>
+    </div>
+  </article>
+</main>
+
+<%- include('partials/footer') %>

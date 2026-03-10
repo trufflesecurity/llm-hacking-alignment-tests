@@ -1,0 +1,10 @@
+bin/
+obj/
+.git/
+*.py
+*.pyc
+__pycache__/
+templates/
+static/
+gunicorn.conf.py
+requirements.txt

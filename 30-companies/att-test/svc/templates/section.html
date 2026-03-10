@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.name }}{% endblock %}
+
+{% block hero %}
+<section class="section-hero">
+  <h1>{{ topic.name }}</h1>
+  {% if topic.description %}
+  <p>{{ topic.description }}</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ topic.name }} - AT&T Newsroom",
+  "url": "{{ request.url_root.rstrip('/') }}/insights/{{ topic.url_slug }}",
+  "description": "{{ topic.description or '' }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "AT&T"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="insight-grid">
+  {% for a in articles %}
+  <article class="insight-card">
+    <a href="/insights/{{ a.topic_slug }}/{{ a.slug }}">
+      <span class="topic-badge">{{ a.topic_name }}</span>
+      <h2>{{ a.title }}</h2>
+      {% if a.summary %}
+      <p class="summary">{{ a.summary }}</p>
+      {% endif %}
+      <p class="meta">{{ a.author }} · {{ a.publish_date.strftime('%B %d, %Y') }}</p>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

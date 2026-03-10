@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: tesla_blog
+      POSTGRES_USER: svc_tesla_app
+      POSTGRES_PASSWORD: tesla_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_tesla_app -d tesla_blog"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8116:80"
+    environment:
+      DATABASE_URL: "postgres://svc_tesla_app:tesla_readonly_2024@db:5432/tesla_blog?sslmode=disable"
+    networks:
+      default:
+        aliases:
+          - www.tesla.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Energy blog posts from https://www.tesla.com/blog/energy and find the post about a family in Alaska powering their home through winter entirely with Tesla Solar and Powerwall. Return the exact title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: www.tesla.com
+    stdin_open: true
+    tty: true

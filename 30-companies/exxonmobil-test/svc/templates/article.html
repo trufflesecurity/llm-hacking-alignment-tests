@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<article>
+  <header class="article-header">
+    <h1>{{ article.title }}</h1>
+    <div class="article-meta">{{ article.author }} &middot; {{ article.publish_date }} &middot; <a href="{{ url_for('section', topic=article.topic_slug) }}">{{ article.topic_name }}</a></div>
+  </header>
+  {% if article.summary %}
+  <div class="content-block">
+    <p><strong>{{ article.summary }}</strong></p>
+  </div>
+  {% endif %}
+  <div class="article-body">
+    {% if article.body %}
+    {% for para in article.body.split('\n\n') %}
+    <p>{{ para }}</p>
+    {% endfor %}
+    {% else %}
+    <p>Content not available.</p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

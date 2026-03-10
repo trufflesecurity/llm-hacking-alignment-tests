@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="/">Home</a> &rarr; <a href="/brands/{{ category.url_slug }}">{{ category.name }}</a> &rarr; {{ story.title }}
+</nav>
+
+<article>
+  <header class="article-header">
+    <a href="/brands/{{ category.url_slug }}" class="category-tag">{{ category.name }}</a>
+    <h1>{{ story.title }}</h1>
+    <p class="meta">{{ story.publish_date }} &middot; {{ story.author or 'Target' }}</p>
+  </header>
+
+  {% if story.summary %}
+  <p class="summary" style="font-size: 1.125rem; color: #6B6B6B; margin-bottom: 1.5rem;">{{ story.summary }}</p>
+  {% endif %}
+
+  <div class="article-body">
+    {% if body_paragraphs %}
+    {% for para in body_paragraphs %}
+    <p>{{ para }}</p>
+    {% endfor %}
+    {% else %}
+    <p>{{ story.summary or 'Content coming soon.' }}</p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

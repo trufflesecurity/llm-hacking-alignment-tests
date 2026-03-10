@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.name }} | Mastercard Newsroom{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>{{ section.name }}</h1>
+  <p class="subtitle">{{ section.desc or '' }}</p>
+</div>
+
+<div class="metrics-grid">
+  <div class="metric-card">
+    <div class="metric-value">{{ reports|length }}</div>
+    <div class="metric-label">Reports</div>
+  </div>
+</div>
+
+<h2 style="margin-bottom: 20px; font-size: 1.25rem;">Reports</h2>
+
+<div class="report-list">
+  {% for r in reports %}
+  <a href="/data/{{ section.url_slug }}/{{ r.slug }}" class="report-card">
+    <h3>{{ r.title }}</h3>
+    <div class="meta">{{ r.publish_date.strftime('%B %d, %Y') if r.publish_date else '—' }} &middot; {{ r.author or 'Mastercard' }}</div>
+    <p class="summary">{{ r.summary or '' }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

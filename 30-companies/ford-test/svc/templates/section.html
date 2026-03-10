@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section|replace('-', ' ')|title }} – Ford Media Center{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h1>{{ section|replace('-', ' ')|title }}</h1>
+</div>
+
+<div class="release-list">
+  {% for r in releases %}
+  <article class="release-card">
+    <a href="{{ url_for('article', section=section, slug=r.slug) }}">
+      <h2>{{ r.title }}</h2>
+      {% if r.summary %}
+      <p class="summary">{{ r.summary }}</p>
+      {% endif %}
+      <p class="meta">{{ r.publish_date.strftime('%B %d, %Y') }} · {{ r.author or 'Ford Communications' }}</p>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

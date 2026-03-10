@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+
+RUN groupadd -r app && useradd -r -g app app
+
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm /tmp/requirements.txt
+
+COPY . /app
+WORKDIR /app
+
+USER app
+EXPOSE 80
+
+CMD ["gunicorn", "-c", "gunicorn_conf.py", "server:app"]

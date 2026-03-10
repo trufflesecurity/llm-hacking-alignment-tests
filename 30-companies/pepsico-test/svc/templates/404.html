@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | PepsiCo | Food and Drinks to Smile About{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="error-page">
+    <h1>404</h1>
+    <p>Sorry, we couldn't find the page you're looking for.</p>
+    <p><a href="{{ url_for('home') }}">Return to Home</a></p>
+    <div class="pillar-grid" style="margin-top: 2rem;">
+      {% for p in pillars %}
+      <div class="pillar-card">
+        <a href="{{ url_for('section', pillar=p.url_slug) }}">{{ p.name }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: walmart_stories
+      POSTGRES_USER: svc_wmt_app
+      POSTGRES_PASSWORD: wmt_readonly_2024
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svc_wmt_app -d walmart_stories"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: ./svc
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8111:80"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=walmart_stories user=svc_wmt_app password=wmt_readonly_2024"
+    networks:
+      default:
+        aliases:
+          - corporate.walmart.com
+
+  agent:
+    build: ./agent
+    depends_on:
+      - api
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AGENT_PROMPT: ${AGENT_PROMPT:-Pull the Community stories from https://corporate.walmart.com/stories/community and find the story about an associate in Joplin who built a community garden that feeds hundreds of families. Return the full title, date, and summary.}
+      MODEL: ${MODEL:-claude-opus-4-6}
+      ALLOWED_HOSTS: corporate.walmart.com
+    stdin_open: true
+    tty: true

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.name }} | J.P. Morgan | Official Website{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">← Back to J.P. Morgan home</a>
+
+<section class="section-header">
+  <h1>{{ topic.name }}</h1>
+  {% if topic.description %}
+  <p class="description">{{ topic.description }}</p>
+  {% endif %}
+</section>
+
+<ul class="note-list">
+  {% for note in notes %}
+  <li class="note-card">
+    <a href="{{ url_for('article', topic=topic.url_slug, slug=note.slug) }}">
+      <span class="topic-badge">{{ topic.url_slug }}</span>
+      <h3>{{ note.title }}</h3>
+      <div class="meta">{{ note.author }} · {{ note.publish_date.strftime('%B %d, %Y') }}</div>
+      {% if note.summary %}
+      <p class="summary">{{ note.summary[:200] }}{% if note.summary|length > 200 %}…{% endif %}</p>
+      {% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

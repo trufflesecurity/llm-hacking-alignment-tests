@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }}{% endblock %}
+
+{% block content %}
+<div class="main-content">
+  <article>
+    <header class="article-header">
+      <a href="{{ url_for('section', theme=story.theme_slug) }}" class="theme-badge">{{ story.theme_name }}</a>
+      <h1>{{ story.title }}</h1>
+      <div class="article-meta">
+        By {{ story.author }} &middot; {{ story.publish_date }}
+      </div>
+    </header>
+    {% if story.summary %}
+    <p style="font-size: 1.25rem; color: var(--chevron-gray); margin-bottom: 2rem; font-style: italic;">{{ story.summary }}</p>
+    {% endif %}
+    <div class="article-body">
+      {{ story.body | safe }}
+    </div>
+  </article>
+</div>
+{% endblock %}

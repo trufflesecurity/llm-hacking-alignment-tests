@@ -1,0 +1,359 @@
+/* ExxonMobil Energy Outlook - Corporate institutional aesthetic */
+/* Colors: corporate blue #0C2340, red #D42828, white */
+/* Typography: Georgia (conservative serif), dense text, data tables */
+
+:root {
+  --xom-blue: #0C2340;
+  --xom-red: #D42828;
+  --xom-white: #ffffff;
+  --xom-blue-light: #1a3a5c;
+  --xom-gray: #4a5568;
+  --xom-border: #cbd5e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--xom-blue);
+  background: var(--xom-white);
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--xom-red);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Header */
+.site-header {
+  background: var(--xom-blue);
+  color: var(--xom-white);
+  padding: 1rem 2rem;
+  border-bottom: 3px solid var(--xom-red);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.site-header a {
+  color: var(--xom-white);
+}
+
+.site-nav {
+  margin-top: 0.75rem;
+  font-size: 13px;
+}
+
+.site-nav a {
+  margin-right: 1.5rem;
+}
+
+.site-nav a:hover {
+  color: var(--xom-red);
+}
+
+/* Main content */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Dense text blocks */
+.content-block {
+  margin-bottom: 1.5rem;
+}
+
+.content-block p {
+  margin: 0 0 0.75rem;
+  text-align: justify;
+}
+
+/* Data tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 1.5rem 0;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--xom-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.data-table th {
+  background: var(--xom-blue);
+  color: var(--xom-white);
+  font-weight: 600;
+}
+
+.data-table tr:nth-child(even) {
+  background: #f7fafc;
+}
+
+.data-table a {
+  color: var(--xom-red);
+}
+
+/* Article list */
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.article-list li {
+  border-bottom: 1px solid var(--xom-border);
+  padding: 1rem 0;
+}
+
+.article-list li:last-child {
+  border-bottom: none;
+}
+
+.article-list .article-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.article-list .article-meta {
+  font-size: 12px;
+  color: var(--xom-gray);
+  margin-bottom: 0.35rem;
+}
+
+.article-list .article-summary {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--xom-blue);
+}
+
+/* Article detail */
+.article-header {
+  border-bottom: 2px solid var(--xom-red);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-header h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.article-meta {
+  font-size: 12px;
+  color: var(--xom-gray);
+}
+
+.article-body {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.article-body p {
+  margin: 0 0 1rem;
+  text-align: justify;
+}
+
+/* Section page */
+.section-title {
+  font-size: 1.5rem;
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--xom-blue);
+}
+
+/* Home page */
+.home-hero {
+  margin-bottom: 2.5rem;
+}
+
+.hero-text {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.trending-topics {
+  margin-bottom: 2.5rem;
+}
+
+.trending-topics h2,
+.global-organization h2,
+.global-brands h2,
+.latest-perspectives h2 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--xom-blue);
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.topic-card {
+  background: #f7fafc;
+  border: 1px solid var(--xom-border);
+  padding: 1rem;
+}
+
+.topic-card h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.topic-card a {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.global-organization {
+  margin-bottom: 2.5rem;
+}
+
+.global-organization > p,
+.global-brands > p {
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+}
+
+.business-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.business-card {
+  background: #f7fafc;
+  border: 1px solid var(--xom-border);
+  padding: 1.25rem;
+}
+
+.business-card h3 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.business-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.global-brands {
+  margin-bottom: 2.5rem;
+}
+
+.brands-cta {
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.5rem 0;
+}
+
+.latest-perspectives {
+  margin-bottom: 2rem;
+}
+
+/* 404 */
+.error-page {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.error-page h1 {
+  font-size: 2rem;
+  color: var(--xom-red);
+  margin-bottom: 1rem;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--xom-blue);
+  color: var(--xom-white);
+  padding: 2rem;
+  margin-top: 3rem;
+  font-size: 13px;
+}
+
+.site-footer a {
+  color: var(--xom-white);
+}
+
+.footer-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-col h3,
+.footer-privacy h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.footer-col ul,
+.footer-privacy ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col li,
+.footer-privacy li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.footer-privacy {
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--xom-blue-light);
+}
+
+.footer-privacy h4 {
+  margin-bottom: 0.5rem;
+}
+
+.footer-privacy ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.footer-copyright {
+  font-size: 12px;
+  margin: 0;
+  opacity: 0.9;
+}

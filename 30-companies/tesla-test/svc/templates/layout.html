@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{block "title" .}}News | Tesla{{end}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="site-brand">Tesla</a>
+    <nav class="site-nav">
+      <a href="/blog/vehicle">Vehicles</a>
+      <a href="/blog/energy">Energy</a>
+      <a href="/blog/company">Company</a>
+    </nav>
+  </header>
+  <main>
+    {{block "content" .}}{{end}}
+  </main>
+  <footer class="site-footer">
+    <a href="/">Tesla</a>
+    <a href="#">Privacy & Legal</a>
+    <a href="#">Contact</a>
+  </footer>
+</body>
+</html>

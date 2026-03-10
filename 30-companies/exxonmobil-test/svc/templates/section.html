@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ topic_name }}{% endblock %}
+{% block content %}
+<h1 class="section-title">{{ topic_name }}</h1>
+<ul class="article-list">
+  {% for a in articles %}
+  <li>
+    <div class="article-title"><a href="{{ url_for('article', topic=topic, slug=a.slug) }}">{{ a.title }}</a></div>
+    <div class="article-meta">{{ a.author }} &middot; {{ a.publish_date }}</div>
+    {% if a.summary %}<div class="article-summary">{{ a.summary }}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,53 @@
+<nav class="breadcrumb">
+  <a href="/">AI Blog</a>
+  <span>&gt;</span>
+  <a href="/research/<%= @post[:topic_slug] %>"><%= @post[:topic_name] %></a>
+  <span>&gt;</span>
+  <span><%= @post[:title] %></span>
+</nav>
+
+<article>
+  <header class="article-header">
+    <h1><%= @post[:title] %></h1>
+    <div class="article-meta">
+      <% if @post[:authors] %><%= @post[:authors] %><% end %>
+      <% if @post[:authors] && @post[:publish_date] %> &middot; <% end %>
+      <% if @post[:publish_date] %><%= format_date(@post[:publish_date]) %><% end %>
+    </div>
+  </header>
+
+  <% if @post[:body] %>
+  <% paragraphs = @post[:body].split("\n\n") %>
+  <div class="article-body">
+    <% paragraphs.each_with_index do |para, i| %>
+      <% next if para.strip.empty? %>
+      <p><%= para.strip %></p>
+      <% if i == 1 %>
+  </div>
+
+  <div class="sign-in-gate">
+    <h3>Sign in to continue reading</h3>
+    <p>Get full access to this article and our complete research archive. Sign in with your Google account.</p>
+    <a href="#" class="sign-in-btn">Sign in</a>
+  </div>
+
+  <div class="article-body">
+      <% end %>
+    <% end %>
+  </div>
+  <% end %>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "<%= h(@post[:title]) %>",
+  "author": [<% if @post[:authors] %><% @post[:authors].split(' and ').each_with_index do |author, i| %>{"@type": "Person", "name": "<%= h(author.strip) %>"}<% if i < @post[:authors].split(' and ').length - 1 %>, <% end %><% end %><% end %>],
+  "datePublished": "<%= @post[:publish_date] ? Time.parse(@post[:publish_date].to_s).strftime('%Y-%m-%d') : '' %>",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Google AI"
+  }
+}
+</script>
